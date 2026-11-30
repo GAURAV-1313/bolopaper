@@ -1,5 +1,5 @@
 # docker compose up --build   →   http://localhost:8787
-# Starts with no keys. Optional: put SARVAM_API_KEY in a .env file next to this one for Sarvam speech-to-text.
+# Starts with no keys. Optional: put SARVAM_API_KEY and OPENAI_API_KEY in a .env file next to this one.
 services:
   bolopaper:
     build: .
@@ -8,4 +8,6 @@ services:
     environment:
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
       SARVAM_MODEL: ${SARVAM_MODEL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
     restart: unless-stopped

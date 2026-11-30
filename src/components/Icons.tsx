@@ -20,14 +20,16 @@ export const GearIcon = () => <I><circle cx="10" cy="10" r="2.4" /><path d="M10 
 export const SendIcon = () => <I><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" /></I>
 export const TickIcon = ({ size = 16 }: { size?: number }) => <I size={size}><path d="M4.5 10.5l3.5 3.5 7.5-8" /></I>
 export const CrossIcon = ({ size = 16 }: { size?: number }) => <I size={size}><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" /></I>
+export const KeyboardIcon = () => <I size={20}><rect x="2.5" y="5" width="15" height="10" rx="2" /><path d="M5.5 8h.01M8.5 8h.01M11.5 8h.01M14.5 8h.01M5.5 11h.01M14.5 11h.01M8 12h4" /></I>
+export const NotesIcon = () => <I size={20}><path d="M5.5 3.5h9v13h-9zM8 7h4.5M8 10h4.5M8 13h3" /></I>
 export const DownloadIcon = () => <I><path d="M10 3v9.5M6.2 8.8L10 12.5l3.8-3.7M3.5 14v2.5h13V14" /></I>
 
-/** Brand mark: a royal-blue square with three spoken strokes, like ink lines leaving a nib. */
+/** Brand mark: an ink square with three spoken strokes, like ink lines leaving a nib. */
 export function BrandMark({ size = 26 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill="var(--royal)" />
-      <path d="M8 22c3-1 5-4 6-8m-1 4c3 0 6-2 7-5m-3 9c2 0 4-1 6-3" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="#1e1b18" />
+      <path d="M8 22c3-1 5-4 6-8m-1 4c3 0 6-2 7-5m-3 9c2 0 4-1 6-3" fill="none" stroke="#e9a93a" strokeWidth="2.6" strokeLinecap="round" />
     </svg>
   )
 }

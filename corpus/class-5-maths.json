@@ -1,0 +1,1273 @@
+{
+ "classLevel": 5,
+ "subject": "maths",
+ "subjectLabel": {
+  "en": "Mathematics",
+  "hi": "गणित"
+ },
+ "chapters": [
+  {
+   "n": 5,
+   "title": {
+    "en": "Lines and Angles",
+    "hi": "रेखाएँ और कोण"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-5-maths-c5-m1",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of the following is a line segment?",
+    "hi": "निम्नलिखित में से कौन-सा रेखाखंड है?"
+   },
+   "answer": {
+    "en": "A line with two fixed endpoints",
+    "hi": "दो निश्चित अंत बिंदुओं वाली रेखा"
+   },
+   "options": [
+    {
+     "en": "A line with two fixed endpoints",
+     "hi": "दो निश्चित अंत बिंदुओं वाली रेखा"
+    },
+    {
+     "en": "A line that goes on forever in both directions",
+     "hi": "एक रेखा जो दोनों दिशाओं में अनंत तक जाती है"
+    },
+    {
+     "en": "A part of a line with one endpoint",
+     "hi": "एक रेखा का भाग जिसमें एक अंत बिंदु हो"
+    },
+    {
+     "en": "Two intersecting lines",
+     "hi": "दो प्रतिच्छेद करने वाली रेखाएँ"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m2",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which angle is smaller than a right angle?",
+    "hi": "कौन-सा कोण समकोण से छोटा होता है?"
+   },
+   "answer": {
+    "en": "Acute angle",
+    "hi": "तीक्ष्ण कोण"
+   },
+   "options": [
+    {
+     "en": "Acute angle",
+     "hi": "तीक्ष्ण कोण"
+    },
+    {
+     "en": "Right angle",
+     "hi": "समकोण"
+    },
+    {
+     "en": "Straight angle",
+     "hi": "सरल कोण"
+    },
+    {
+     "en": "Reflex angle",
+     "hi": "प्रतिवर्त कोण"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m3",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Two lines crossing each other at one point are called",
+    "hi": "दो रेखाएँ जो एक बिंदु पर एक-दूसरे को काटती हैं, कहलाती हैं"
+   },
+   "answer": {
+    "en": "Intersecting lines",
+    "hi": "प्रतिच्छेद करने वाली रेखाएँ"
+   },
+   "options": [
+    {
+     "en": "Parallel lines",
+     "hi": "समांतर रेखाएँ"
+    },
+    {
+     "en": "Intersecting lines",
+     "hi": "प्रतिच्छेद करने वाली रेखाएँ"
+    },
+    {
+     "en": "Curved lines",
+     "hi": "वक्र रेखाएँ"
+    },
+    {
+     "en": "Perpendicular lines",
+     "hi": "लंबवत रेखाएँ"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m4",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which pair of lines always meet at 90°?",
+    "hi": "कौन-सी रेखाओं की जोड़ी हमेशा 90° पर मिलती है?"
+   },
+   "answer": {
+    "en": "Perpendicular lines",
+    "hi": "लंबवत रेखाएँ"
+   },
+   "options": [
+    {
+     "en": "Parallel lines",
+     "hi": "समांतर रेखाएँ"
+    },
+    {
+     "en": "Perpendicular lines",
+     "hi": "लंबवत रेखाएँ"
+    },
+    {
+     "en": "Intersecting lines",
+     "hi": "प्रतिच्छेद करने वाली रेखाएँ"
+    },
+    {
+     "en": "Curved lines",
+     "hi": "वक्र रेखाएँ"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m5",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "A complete turn around a point is equal to",
+    "hi": "एक बिंदु के चारों ओर एक पूरा चक्कर बराबर होता है"
+   },
+   "answer": {
+    "en": "360°",
+    "hi": "360°"
+   },
+   "options": [
+    {
+     "en": "90°",
+     "hi": "90°"
+    },
+    {
+     "en": "180°",
+     "hi": "180°"
+    },
+    {
+     "en": "270°",
+     "hi": "270°"
+    },
+    {
+     "en": "360°",
+     "hi": "360°"
+    }
+   ],
+   "answerIndex": 3,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-s1",
+   "chapter": 5,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Define a ray in your own words.",
+    "hi": "किरण की परिभाषा अपने शब्दों में लिखिए।"
+   },
+   "answer": {
+    "en": "A ray is a part of a line that has one fixed endpoint and extends endlessly in one direction.",
+    "hi": "किरण रेखा का वह भाग है जिसमें एक निश्चित अंत बिंदु होता है और वह एक दिशा में अनंत तक जाती है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying that a ray has one endpoint.",
+      "hi": "1 अंक यदि लिखा है कि किरण का एक अंत बिंदु होता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying that it extends in one direction endlessly.",
+      "hi": "1 अंक यदि लिखा है कि यह एक दिशा में अनंत तक जाती है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-s2",
+   "chapter": 5,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Write one difference between a line and a line segment.",
+    "hi": "रेखा और रेखाखंड में एक अंतर लिखिए।"
+   },
+   "answer": {
+    "en": "A line extends endlessly in both directions, while a line segment has two fixed endpoints and a fixed length.",
+    "hi": "रेखा दोनों दिशाओं में अनंत तक जाती है, जबकि रेखाखंड के दो निश्चित अंत बिंदु होते हैं और उसकी लंबाई निश्चित होती है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for stating that a line goes on forever in both directions.",
+      "hi": "1 अंक यदि लिखा है कि रेखा दोनों दिशाओं में अनंत तक जाती है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for stating that a line segment has two endpoints and a fixed length.",
+      "hi": "1 अंक यदि लिखा है कि रेखाखंड के दो अंत बिंदु होते हैं और लंबाई निश्चित होती है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-s3",
+   "chapter": 5,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "What is an angle?",
+    "hi": "कोण क्या है?"
+   },
+   "answer": {
+    "en": "An angle is formed when two rays meet at a common endpoint called the vertex.",
+    "hi": "जब दो किरणें एक समान अंत बिंदु पर मिलती हैं, तो कोण बनता है। उस समान अंत बिंदु को शीर्ष कहते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for mentioning two rays meet at a common endpoint.",
+      "hi": "1 अंक यदि लिखा है कि दो किरणें एक समान अंत बिंदु पर मिलती हैं।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming the common endpoint as the vertex/top.",
+      "hi": "1 अंक यदि समान अंत बिंदु को शीर्ष कहा गया है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-s4",
+   "chapter": 5,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "Name the type of angle that is exactly 180° and explain it briefly.",
+    "hi": "उस कोण का नाम लिखिए जो ठीक 180° होता है और उसे संक्षेप में समझाइए।"
+   },
+   "answer": {
+    "en": "It is a straight angle. It forms a straight line and opens fully in opposite directions.",
+    "hi": "यह सरल कोण है। यह एक सीधी रेखा बनाता है और विपरीत दिशाओं में पूरा खुलता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming it as a straight angle.",
+      "hi": "1 अंक यदि इसे सरल कोण कहा है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining that it forms a straight line.",
+      "hi": "1 अंक यदि समझाया है कि यह सीधी रेखा बनाता है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-n1",
+   "chapter": 5,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A right angle is how many degrees? Write the answer with unit.",
+    "hi": "एक समकोण कितने डिग्री का होता है? उत्तर इकाई सहित लिखिए।"
+   },
+   "answer": {
+    "en": "A right angle is 90°.",
+    "hi": "समकोण 90° होता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for identifying the correct value as 90.",
+      "hi": "1 अंक यदि सही मान 90 लिखा है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for using the degree unit correctly.",
+      "hi": "1 अंक यदि डिग्री की इकाई सही लिखी है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the final correct answer 90°.",
+      "hi": "1 अंक यदि अंतिम सही उत्तर 90° है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-n2",
+   "chapter": 5,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A straight angle is divided into 2 equal parts. How many degrees is each part?",
+    "hi": "एक सरल कोण को 2 बराबर भागों में बाँटा गया है। प्रत्येक भाग कितने डिग्री का होगा?"
+   },
+   "answer": {
+    "en": "Each part is 90°.",
+    "hi": "प्रत्येक भाग 90° होगा।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for using the formula 180° ÷ 2.",
+      "hi": "1 अंक यदि 180° ÷ 2 का सूत्र लिखा है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for correct substitution and division: 180° ÷ 2 = 90°.",
+      "hi": "1 अंक यदि सही प्रतिस्थापन और भाग दिया: 180° ÷ 2 = 90°।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing the answer with unit, 90°.",
+      "hi": "1 अंक यदि उत्तर इकाई सहित 90° लिखा है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-n3",
+   "chapter": 5,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A classroom clock shows 3 o'clock. How many degrees is the angle between the hour hand and the minute hand?",
+    "hi": "कक्षा की घड़ी में 3 बजे हैं। घंटे की सुई और मिनट की सुई के बीच का कोण कितने डिग्री का होगा?"
+   },
+   "answer": {
+    "en": "The angle is 90°.",
+    "hi": "कोण 90° होगा।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for knowing that a clock face is a full turn of 360° divided into 12 equal parts.",
+      "hi": "1 अंक यदि लिखा है कि घड़ी का पूरा चक्कर 360° होता है और 12 बराबर भागों में बँटा होता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for finding one hour gap as 360° ÷ 12 = 30° and 3 hour gaps as 3 × 30° = 90°.",
+      "hi": "1 अंक यदि 360° ÷ 12 = 30° और 3 घंटे के लिए 3 × 30° = 90° निकाला है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the final answer with unit: 90°.",
+      "hi": "1 अंक यदि अंतिम उत्तर इकाई सहित 90° है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-l1",
+   "chapter": 5,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Explain the difference between parallel lines, intersecting lines, and perpendicular lines. Give one example of each from daily life.",
+    "hi": "समांतर रेखाओं, प्रतिच्छेद करने वाली रेखाओं और लंबवत रेखाओं में अंतर समझाइए। दैनिक जीवन से प्रत्येक का एक उदाहरण दीजिए।"
+   },
+   "answer": {
+    "en": "Parallel lines never meet, no matter how far they are extended. Intersecting lines meet at one point. Perpendicular lines meet at one point and make a right angle of 90°. Examples: railway tracks are parallel, crossing roads are intersecting, and the corner of a book or notebook pages can show perpendicular lines.",
+    "hi": "समांतर रेखाएँ कितनी भी बढ़ा दें, कभी नहीं मिलतीं। प्रतिच्छेद करने वाली रेखाएँ एक बिंदु पर मिलती हैं। लंबवत रेखाएँ एक बिंदु पर मिलकर 90° का समकोण बनाती हैं। उदाहरण: रेलवे की पटरियाँ समांतर हैं, सड़क का चौराहा प्रतिच्छेद करने वाली रेखाओं जैसा है, और किताब का कोना या कॉपी के पन्ने लंबवत रेखाओं के उदाहरण हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for correctly defining parallel lines.",
+      "hi": "1 अंक यदि समांतर रेखाओं की सही परिभाषा दी है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for correctly defining intersecting lines.",
+      "hi": "1 अंक यदि प्रतिच्छेद करने वाली रेखाओं की सही परिभाषा दी है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for correctly defining perpendicular lines.",
+      "hi": "1 अंक यदि लंबवत रेखाओं की सही परिभाषा दी है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving suitable daily-life examples.",
+      "hi": "1 अंक यदि उपयुक्त दैनिक जीवन के उदाहरण दिए हैं।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for clear and complete presentation.",
+      "hi": "1 अंक यदि उत्तर स्पष्ट और पूर्ण है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-l2",
+   "chapter": 5,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "A square has 4 corners. What type of angles are found at each corner? Explain why. Also write the total of all 4 angles.",
+    "hi": "एक वर्ग के 4 कोने होते हैं। प्रत्येक कोने पर किस प्रकार का कोण होता है? कारण बताइए। साथ ही चारों कोणों का कुल योग लिखिए।"
+   },
+   "answer": {
+    "en": "Each corner of a square has a right angle. This is because the sides of a square meet at 90° at every corner. The total of all 4 angles is 360°.",
+    "hi": "वर्ग के प्रत्येक कोने पर समकोण होता है। ऐसा इसलिए है क्योंकि वर्ग की भुजाएँ प्रत्येक कोने पर 90° पर मिलती हैं। चारों कोणों का कुल योग 360° होता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for identifying the angles as right angles.",
+      "hi": "1 अंक यदि कोणों को समकोण बताया है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving the reason that the sides meet at 90°.",
+      "hi": "1 अंक यदि कारण दिया है कि भुजाएँ 90° पर मिलती हैं।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for stating the total of 4 angles is 360°.",
+      "hi": "1 अंक यदि 4 कोणों का कुल योग 360° लिखा है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for connecting the idea clearly to a square.",
+      "hi": "1 अंक यदि विचार को वर्ग से स्पष्ट रूप से जोड़ा है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a complete and correct explanation.",
+      "hi": "1 अंक यदि उत्तर पूर्ण और सही है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-l3",
+   "chapter": 5,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Draw or imagine two lines meeting at a point to form 4 angles. If one of the angles is a right angle, what can you say about the other angle opposite to it? Explain in simple words.",
+    "hi": "दो रेखाओं को एक बिंदु पर मिलाकर 4 कोण बनाइए या कल्पना कीजिए। यदि उनमें से एक कोण समकोण है, तो उसके सामने वाला कोण कैसा होगा? सरल शब्दों में समझाइए।"
+   },
+   "answer": {
+    "en": "The angle opposite to a right angle is also a right angle. When two lines intersect, opposite angles are equal. So if one angle is 90°, the angle opposite to it is also 90°.",
+    "hi": "समकोण के सामने वाला कोण भी समकोण होता है। जब दो रेखाएँ एक-दूसरे को काटती हैं, तो सामने वाले कोण बराबर होते हैं। इसलिए यदि एक कोण 90° है, तो उसके सामने वाला कोण भी 90° होगा।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for stating that opposite angles are equal.",
+      "hi": "1 अंक यदि लिखा है कि सामने वाले कोण बराबर होते हैं।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for stating that a right angle is 90°.",
+      "hi": "1 अंक यदि समकोण 90° बताया है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for concluding the opposite angle is also 90°.",
+      "hi": "1 अंक यदि निष्कर्ष दिया है कि सामने वाला कोण भी 90° होगा।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for using simple and correct reasoning.",
+      "hi": "1 अंक यदि सरल और सही तर्क दिया है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a clear final explanation.",
+      "hi": "1 अंक यदि अंतिम उत्तर स्पष्ट है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m6",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of the following is an example of a ray?",
+    "hi": "निम्नलिखित में से कौन-सा किरण का उदाहरण है?"
+   },
+   "answer": {
+    "en": "The path of a sunbeam",
+    "hi": "सूर्य की किरण का मार्ग"
+   },
+   "options": [
+    {
+     "en": "A chalk piece",
+     "hi": "एक चॉक का टुकड़ा"
+    },
+    {
+     "en": "The path of a sunbeam",
+     "hi": "सूर्य की किरण का मार्ग"
+    },
+    {
+     "en": "The edge of a book",
+     "hi": "किताब का किनारा"
+    },
+    {
+     "en": "A round coin",
+     "hi": "एक गोल सिक्का"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m7",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which pair of lines can never meet, no matter how far they are extended?",
+    "hi": "कौन-सी रेखाओं की जोड़ी कभी नहीं मिलती, चाहे उन्हें जितना भी बढ़ाया जाए?"
+   },
+   "answer": {
+    "en": "Parallel lines",
+    "hi": "समांतर रेखाएँ"
+   },
+   "options": [
+    {
+     "en": "Intersecting lines",
+     "hi": "प्रतिच्छेदी रेखाएँ"
+    },
+    {
+     "en": "Perpendicular lines",
+     "hi": "लंब रेखाएँ"
+    },
+    {
+     "en": "Parallel lines",
+     "hi": "समांतर रेखाएँ"
+    },
+    {
+     "en": "Curved lines",
+     "hi": "वक्र रेखाएँ"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m8",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which angle is greater than a right angle but less than a straight angle?",
+    "hi": "कौन-सा कोण समकोण से बड़ा लेकिन सरल कोण से छोटा होता है?"
+   },
+   "answer": {
+    "en": "Obtuse angle",
+    "hi": "अधिक कोण"
+   },
+   "options": [
+    {
+     "en": "Acute angle",
+     "hi": "तीक्ष्ण कोण"
+    },
+    {
+     "en": "Obtuse angle",
+     "hi": "अधिक कोण"
+    },
+    {
+     "en": "Right angle",
+     "hi": "समकोण"
+    },
+    {
+     "en": "Complete angle",
+     "hi": "पूर्ण कोण"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m9",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Two angles on a straight line add up to 180°. If one angle is 65°, what is the other angle?",
+    "hi": "एक सीधी रेखा पर बने दो कोणों का योग 180° होता है। यदि एक कोण 65° है, तो दूसरा कोण कितना होगा?"
+   },
+   "answer": {
+    "en": "105°",
+    "hi": "105°"
+   },
+   "options": [
+    {
+     "en": "105°",
+     "hi": "105°"
+    },
+    {
+     "en": "115°",
+     "hi": "115°"
+    },
+    {
+     "en": "125°",
+     "hi": "125°"
+    },
+    {
+     "en": "145°",
+     "hi": "145°"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m10",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these shows a pair of perpendicular lines?",
+    "hi": "इनमें से कौन-सा लंबवत रेखाओं का एक युग्म दिखाता है?"
+   },
+   "answer": {
+    "en": "The sides of a square corner",
+    "hi": "वर्ग के कोने की भुजाएँ"
+   },
+   "options": [
+    {
+     "en": "Railway tracks",
+     "hi": "रेल की पटरियाँ"
+    },
+    {
+     "en": "The sides of a square corner",
+     "hi": "वर्ग के कोने की भुजाएँ"
+    },
+    {
+     "en": "A straight road",
+     "hi": "सीधी सड़क"
+    },
+    {
+     "en": "Two circles",
+     "hi": "दो वृत्त"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m11",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "What is the name of an angle formed by two rays with a common endpoint?",
+    "hi": "एक ही अंत बिंदु वाली दो किरणों से बनने वाले कोण को क्या कहते हैं?"
+   },
+   "answer": {
+    "en": "Angle",
+    "hi": "कोण"
+   },
+   "options": [
+    {
+     "en": "Line segment",
+     "hi": "रेखाखंड"
+    },
+    {
+     "en": "Angle",
+     "hi": "कोण"
+    },
+    {
+     "en": "Point",
+     "hi": "बिंदु"
+    },
+    {
+     "en": "Curve",
+     "hi": "वक्र"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m12",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which angle is greater than 0° but less than 90°?",
+    "hi": "कौन-सा कोण 0° से बड़ा लेकिन 90° से छोटा होता है?"
+   },
+   "answer": {
+    "en": "Acute angle",
+    "hi": "न्यून कोण"
+   },
+   "options": [
+    {
+     "en": "Acute angle",
+     "hi": "न्यून कोण"
+    },
+    {
+     "en": "Right angle",
+     "hi": "समकोण"
+    },
+    {
+     "en": "Straight angle",
+     "hi": "सरल कोण"
+    },
+    {
+     "en": "Reflex angle",
+     "hi": "अधिक कोण"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m13",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of the following is a correct example of a pair of intersecting lines?",
+    "hi": "निम्न में से कौन-सा प्रतिच्छेदी रेखाओं का सही उदाहरण है?"
+   },
+   "answer": {
+    "en": "Two roads crossing each other",
+    "hi": "दो सड़कें एक-दूसरे को काटती हुईं"
+   },
+   "options": [
+    {
+     "en": "Two roads crossing each other",
+     "hi": "दो सड़कें एक-दूसरे को काटती हुईं"
+    },
+    {
+     "en": "The edges of a ruler",
+     "hi": "एक स्केल के किनारे"
+    },
+    {
+     "en": "Two pages of a book lying flat",
+     "hi": "खुली किताब के दो पन्ने"
+    },
+    {
+     "en": "A circle and a square",
+     "hi": "एक वृत्त और एक वर्ग"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m14",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "How many degrees are there in one full turn?",
+    "hi": "एक पूर्ण चक्कर में कितने डिग्री होते हैं?"
+   },
+   "answer": {
+    "en": "360°",
+    "hi": "360°"
+   },
+   "options": [
+    {
+     "en": "90°",
+     "hi": "90°"
+    },
+    {
+     "en": "180°",
+     "hi": "180°"
+    },
+    {
+     "en": "270°",
+     "hi": "270°"
+    },
+    {
+     "en": "360°",
+     "hi": "360°"
+    }
+   ],
+   "answerIndex": 3,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m15",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which object best shows a line segment in daily life?",
+    "hi": "रोज़मर्रा की वस्तुओं में रेखाखंड का सबसे अच्छा उदाहरण कौन-सा है?"
+   },
+   "answer": {
+    "en": "A stretched rubber band with fixed ends",
+    "hi": "दोनों सिरों पर बंधी खिंची हुई रबर बैंड"
+   },
+   "options": [
+    {
+     "en": "A stretched rubber band with fixed ends",
+     "hi": "दोनों सिरों पर बंधी खिंची हुई रबर बैंड"
+    },
+    {
+     "en": "A road going on forever",
+     "hi": "अनंत तक जाती सड़क"
+    },
+    {
+     "en": "The path of sunlight",
+     "hi": "सूरज की रोशनी का मार्ग"
+    },
+    {
+     "en": "The hands of a clock",
+     "hi": "घड़ी की सुइयाँ"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m16",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "If two angles on a straight line are equal, what is the measure of each angle?",
+    "hi": "यदि एक सीधी रेखा पर बने दो कोण बराबर हों, तो प्रत्येक कोण का माप कितना होगा?"
+   },
+   "answer": {
+    "en": "90°",
+    "hi": "90°"
+   },
+   "options": [
+    {
+     "en": "45°",
+     "hi": "45°"
+    },
+    {
+     "en": "60°",
+     "hi": "60°"
+    },
+    {
+     "en": "90°",
+     "hi": "90°"
+    },
+    {
+     "en": "180°",
+     "hi": "180°"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m17",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which of these is a correct statement about parallel lines?",
+    "hi": "निम्न में से समानांतर रेखाओं के बारे में कौन-सा सही कथन है?"
+   },
+   "answer": {
+    "en": "They never meet even if extended.",
+    "hi": "उन्हें बढ़ाने पर भी वे कभी नहीं मिलतीं।"
+   },
+   "options": [
+    {
+     "en": "They meet at one point.",
+     "hi": "वे एक बिंदु पर मिलती हैं।"
+    },
+    {
+     "en": "They never meet even if extended.",
+     "hi": "उन्हें बढ़ाने पर भी वे कभी नहीं मिलतीं।"
+    },
+    {
+     "en": "They always form a right angle.",
+     "hi": "वे हमेशा समकोण बनाती हैं।"
+    },
+    {
+     "en": "They are curved lines.",
+     "hi": "वे वक्र रेखाएँ होती हैं।"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-m18",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "A clock shows 6 o'clock. What type of angle is formed between the hour and minute hands?",
+    "hi": "घड़ी में 6 बजे हैं। घंटे और मिनट की सुइयों के बीच कौन-सा कोण बनता है?"
+   },
+   "answer": {
+    "en": "Straight angle",
+    "hi": "सरल कोण"
+   },
+   "options": [
+    {
+     "en": "Acute angle",
+     "hi": "न्यून कोण"
+    },
+    {
+     "en": "Right angle",
+     "hi": "समकोण"
+    },
+    {
+     "en": "Straight angle",
+     "hi": "सरल कोण"
+    },
+    {
+     "en": "Complete angle",
+     "hi": "पूर्ण कोण"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-s5",
+   "chapter": 5,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Write two differences between a ray and a line segment.",
+    "hi": "किरण और रेखाखंड में दो अंतर लिखिए।"
+   },
+   "answer": {
+    "en": "A ray has one endpoint and goes on forever in one direction. A line segment has two endpoints and a fixed length. A ray cannot be measured completely, but a line segment can be measured.",
+    "hi": "किरण का एक अंत बिंदु होता है और वह एक दिशा में अनंत तक जाती है। रेखाखंड के दो अंत बिंदु होते हैं और उसकी निश्चित लंबाई होती है। किरण को पूरी तरह मापा नहीं जा सकता, लेकिन रेखाखंड को मापा जा सकता है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "State one property of a ray and one property of a line segment.",
+      "hi": "किरण का एक गुण और रेखाखंड का एक गुण लिखिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Write a second clear difference, such as number of endpoints or whether the length is fixed.",
+      "hi": "एक दूसरा स्पष्ट अंतर लिखिए, जैसे अंत बिंदुओं की संख्या या लंबाई निश्चित है या नहीं।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-s6",
+   "chapter": 5,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Why is the corner of a book called a right angle?",
+    "hi": "किताब का कोना समकोण क्यों कहलाता है?"
+   },
+   "answer": {
+    "en": "The corner of a book makes an angle of 90°. An angle of 90° is called a right angle. So the corner of a book is a right angle.",
+    "hi": "किताब का कोना 90° का कोण बनाता है। 90° के कोण को समकोण कहते हैं। इसलिए किताब का कोना समकोण कहलाता है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Say that the corner makes 90°.",
+      "hi": "बताइए कि कोना 90° बनाता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "State that 90° is called a right angle.",
+      "hi": "बताइए कि 90° को समकोण कहते हैं।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-n4",
+   "chapter": 5,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A straight angle is 180°. It is divided equally into 3 parts. What is the measure of each part?",
+    "hi": "एक सरल कोण 180° होता है। इसे 3 बराबर भागों में बाँटा गया है। प्रत्येक भाग का माप कितना होगा?"
+   },
+   "answer": {
+    "en": "Each part = 60°.",
+    "hi": "प्रत्येक भाग = 60°."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use the formula: angle of each part = total angle ÷ number of parts.",
+      "hi": "सूत्र लिखिए: प्रत्येक भाग का कोण = कुल कोण ÷ भागों की संख्या."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute: 180° ÷ 3 = 60°.",
+      "hi": "मान रखिए: 180° ÷ 3 = 60°."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Therefore, each part is 60°.",
+      "hi": "अतः प्रत्येक भाग 60° है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-n5",
+   "chapter": 5,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "The smaller angle on a straight line is 35°. Find the other angle on the same straight line.",
+    "hi": "एक सीधी रेखा पर छोटा कोण 35° है। उसी सीधी रेखा पर दूसरा कोण ज्ञात कीजिए।"
+   },
+   "answer": {
+    "en": "The other angle is 145°.",
+    "hi": "दूसरा कोण 145° है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use the fact that angles on a straight line add up to 180°.",
+      "hi": "तथ्य लिखिए कि सीधी रेखा पर बने कोणों का योग 180° होता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute: 180° − 35° = 145°.",
+      "hi": "मान रखिए: 180° − 35° = 145°."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "So, the other angle is 145°.",
+      "hi": "अतः दूसरा कोण 145° है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-l4",
+   "chapter": 5,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Explain the different types of angles: acute angle, right angle, obtuse angle, and straight angle. Write the measure of each type and give one example or description for each.",
+    "hi": "अलग-अलग प्रकार के कोणों को समझाइए: न्यून कोण, समकोण, अधिक कोण और सरल कोण। प्रत्येक प्रकार का माप लिखिए और प्रत्येक के लिए एक उदाहरण या वर्णन दीजिए।"
+   },
+   "answer": {
+    "en": "An acute angle is greater than 0° and less than 90°; for example, the corner of a slice of pizza can be acute. A right angle is exactly 90°; for example, the corner of a book. An obtuse angle is greater than 90° and less than 180°; for example, the opening of a partly opened door. A straight angle is exactly 180°; it looks like a straight line.",
+    "hi": "न्यून कोण 0° से बड़ा और 90° से छोटा होता है; जैसे पिज़्ज़ा के टुकड़े का कोण। समकोण ठीक 90° होता है; जैसे किताब का कोना। अधिक कोण 90° से बड़ा और 180° से छोटा होता है; जैसे आधी खुली दरवाज़े की चौड़ाई। सरल कोण ठीक 180° होता है; यह एक सीधी रेखा जैसा दिखता है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Define acute angle and right angle with their measures.",
+      "hi": "न्यून कोण और समकोण को उनके माप सहित परिभाषित कीजिए।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Define obtuse angle and straight angle with their measures.",
+      "hi": "अधिक कोण और सरल कोण को उनके माप सहित परिभाषित कीजिए।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Give one correct example or description for each type.",
+      "hi": "प्रत्येक प्रकार के लिए एक सही उदाहरण या वर्णन दीजिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-maths-c5-l5",
+   "chapter": 5,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "A clock shows 9 o'clock. Answer the following: (i) What is the angle between the hands? (ii) What type of angle is it? (iii) If the clock shows 3 o'clock instead, what type of angle would it form? Explain briefly.",
+    "hi": "घड़ी में 9 बजे हैं। निम्न प्रश्नों के उत्तर दीजिए: (i) सुइयों के बीच का कोण कितना है? (ii) यह कौन-सा कोण है? (iii) यदि घड़ी 3 बजे दिखाए, तो कौन-सा कोण बनेगा? संक्षेप में समझाइए।"
+   },
+   "answer": {
+    "en": "At 9 o'clock, the minute hand points to 12 and the hour hand points to 9. The angle between them is 90°, so it is a right angle. At 3 o'clock also, the hands form 90°, so it is again a right angle.",
+    "hi": "9 बजे मिनट की सुई 12 पर और घंटे की सुई 9 पर होती है। उनके बीच का कोण 90° होता है, इसलिए यह समकोण है। 3 बजे भी सुइयाँ 90° बनाती हैं, इसलिए वह भी समकोण होता है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Find the angle between the hands at 9 o'clock as 90°.",
+      "hi": "9 बजे सुइयों के बीच का कोण 90° ज्ञात कीजिए।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Identify the type of angle as right angle.",
+      "hi": "कोण का प्रकार समकोण बताइए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "State what happens at 3 o'clock and explain that it is also 90°.",
+      "hi": "3 बजे क्या होता है यह बताइए और समझाइए कि वह भी 90° होता है।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

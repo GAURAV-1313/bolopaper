@@ -1,0 +1,520 @@
+{
+ "classLevel": 6,
+ "subject": "science",
+ "subjectLabel": {
+  "en": "Science",
+  "hi": "विज्ञान"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": {
+    "en": "Food: Where Does It Come From?",
+    "hi": "भोजन: यह कहाँ से आता है?"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-6-science-c1-m1",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of the following is a source of food from plants?",
+    "hi": "निम्नलिखित में से भोजन का स्रोत पौधों से कौन-सा है?"
+   },
+   "answer": {
+    "en": "Wheat",
+    "hi": "गेहूँ"
+   },
+   "options": [
+    {
+     "en": "Milk",
+     "hi": "दूध"
+    },
+    {
+     "en": "Wheat",
+     "hi": "गेहूँ"
+    },
+    {
+     "en": "Egg",
+     "hi": "अंडा"
+    },
+    {
+     "en": "Fish",
+     "hi": "मछली"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-m2",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which part of a mustard plant is commonly eaten as a vegetable?",
+    "hi": "सरसों के पौधे का कौन-सा भाग सामान्यतः सब्जी के रूप में खाया जाता है?"
+   },
+   "answer": {
+    "en": "Leaves",
+    "hi": "पत्तियाँ"
+   },
+   "options": [
+    {
+     "en": "Root",
+     "hi": "जड़"
+    },
+    {
+     "en": "Stem",
+     "hi": "तना"
+    },
+    {
+     "en": "Leaves",
+     "hi": "पत्तियाँ"
+    },
+    {
+     "en": "Flower",
+     "hi": "फूल"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-m3",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which of these is a food obtained from animals?",
+    "hi": "निम्नलिखित में से कौन-सा भोजन पशुओं से प्राप्त होता है?"
+   },
+   "answer": {
+    "en": "Curd",
+    "hi": "दही"
+   },
+   "options": [
+    {
+     "en": "Rice",
+     "hi": "चावल"
+    },
+    {
+     "en": "Pulse",
+     "hi": "दाल"
+    },
+    {
+     "en": "Curd",
+     "hi": "दही"
+    },
+    {
+     "en": "Carrot",
+     "hi": "गाजर"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-m4",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which animal gives us honey?",
+    "hi": "कौन-सा जानवर हमें शहद देता है?"
+   },
+   "answer": {
+    "en": "Bee",
+    "hi": "मधुमक्खी"
+   },
+   "options": [
+    {
+     "en": "Ant",
+     "hi": "चींटी"
+    },
+    {
+     "en": "Bee",
+     "hi": "मधुमक्खी"
+    },
+    {
+     "en": "Butterfly",
+     "hi": "तितली"
+    },
+    {
+     "en": "Mosquito",
+     "hi": "मच्छर"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-m5",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which one is an example of food from seeds?",
+    "hi": "बीजों से प्राप्त भोजन का उदाहरण कौन-सा है?"
+   },
+   "answer": {
+    "en": "Peas",
+    "hi": "मटर"
+   },
+   "options": [
+    {
+     "en": "Potato",
+     "hi": "आलू"
+    },
+    {
+     "en": "Peas",
+     "hi": "मटर"
+    },
+    {
+     "en": "Spinach",
+     "hi": "पालक"
+    },
+    {
+     "en": "Cabbage",
+     "hi": "पत्तागोभी"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-m6",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which of the following groups contains only plant products?",
+    "hi": "निम्नलिखित में से किस समूह में केवल पौधों से प्राप्त पदार्थ हैं?"
+   },
+   "answer": {
+    "en": "Rice, potato, tomato",
+    "hi": "चावल, आलू, टमाटर"
+   },
+   "options": [
+    {
+     "en": "Milk, curd, butter",
+     "hi": "दूध, दही, मक्खन"
+    },
+    {
+     "en": "Rice, potato, tomato",
+     "hi": "चावल, आलू, टमाटर"
+    },
+    {
+     "en": "Egg, fish, meat",
+     "hi": "अंडा, मछली, मांस"
+    },
+    {
+     "en": "Honey, milk, ghee",
+     "hi": "शहद, दूध, घी"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-s1",
+   "chapter": 1,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Write any two sources from which we get food.",
+    "hi": "ऐसे किन्हीं दो स्रोतों के नाम लिखिए जिनसे हमें भोजन मिलता है।"
+   },
+   "answer": {
+    "en": "We get food from plants and animals. Wheat, rice and fruits come from plants, while milk, eggs and meat come from animals.",
+    "hi": "हमें भोजन पौधों और जानवरों से मिलता है। गेहूँ, चावल और फल पौधों से मिलते हैं, जबकि दूध, अंडे और मांस जानवरों से मिलते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming both sources: plants and animals.",
+      "hi": "पौधों और जानवरों—दोनों स्रोतों के नाम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving suitable examples from each source.",
+      "hi": "प्रत्येक स्रोत से उपयुक्त उदाहरण देने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-s2",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Why do people who live near the sea often eat more fish?",
+    "hi": "समुद्र के पास रहने वाले लोग अक्सर अधिक मछली क्यों खाते हैं?"
+   },
+   "answer": {
+    "en": "People living near the sea have easy access to fish because fishing is common there. Fish is a regular part of their local food habits.",
+    "hi": "समुद्र के पास रहने वाले लोगों को मछली आसानी से मिल जाती है क्योंकि वहाँ मछली पकड़ना आम होता है। मछली उनके स्थानीय भोजन का एक नियमित भाग होती है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for stating that fish is easily available near the sea.",
+      "hi": "यह बताने के लिए 1 अंक कि समुद्र के पास मछली आसानी से उपलब्ध होती है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining that local food habits and fishing influence eating fish.",
+      "hi": "यह समझाने के लिए 1 अंक कि स्थानीय भोजन की आदतें और मछली पकड़ना मछली खाने को प्रभावित करते हैं।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-s3",
+   "chapter": 1,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "How are seeds useful to us as food? Give two examples.",
+    "hi": "बीज हमारे लिए भोजन के रूप में कैसे उपयोगी हैं? दो उदाहरण दीजिए।"
+   },
+   "answer": {
+    "en": "Seeds are eaten directly by us and are also used to make many food items. For example, rice and wheat grains are seeds, and peas and grams are also eaten as seeds.",
+    "hi": "बीजों को हम सीधे खाते हैं और उनसे कई खाद्य पदार्थ भी बनाए जाते हैं। उदाहरण के लिए, चावल और गेहूँ के दाने बीज हैं, और मटर तथा चना भी बीज के रूप में खाए जाते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying that some seeds are eaten directly as food.",
+      "hi": "यह बताने के लिए 1 अंक कि कुछ बीज सीधे भोजन के रूप में खाए जाते हैं।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving two correct examples of edible seeds.",
+      "hi": "खाने योग्य बीजों के दो सही उदाहरण देने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-n1",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A family bought 2 kg of rice and 3 kg of wheat. What is the total mass of food grains bought?",
+    "hi": "एक परिवार ने 2 kg चावल और 3 kg गेहूँ खरीदा। खरीदे गए खाद्यान्नों का कुल द्रव्यमान कितना है?"
+   },
+   "answer": {
+    "en": "Total mass = 2 kg + 3 kg = 5 kg.",
+    "hi": "कुल द्रव्यमान = 2 kg + 3 kg = 5 kg।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing the correct addition formula.",
+      "hi": "सही जोड़ का सूत्र लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for correct substitution of values.",
+      "hi": "मानों को सही ढंग से रखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the correct answer with unit, 5 kg.",
+      "hi": "सही उत्तर इकाई सहित 5 kg के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-n2",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "There are 4 children in a group. Each child has 1 fruit. How many fruits are there in all?",
+    "hi": "एक समूह में 4 बच्चे हैं। प्रत्येक बच्चे के पास 1 फल है। कुल कितने फल हैं?"
+   },
+   "answer": {
+    "en": "Number of fruits = 4 × 1 = 4 fruits.",
+    "hi": "फलों की संख्या = 4 × 1 = 4 फल।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing the multiplication formula.",
+      "hi": "गुणा का सूत्र लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for substituting the values correctly.",
+      "hi": "मानों को सही ढंग से रखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the correct answer with unit, 4 fruits.",
+      "hi": "सही उत्तर इकाई सहित 4 फल के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-n3",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A farmer collected 6 baskets of vegetables. Each basket has 2 kg of vegetables. What is the total weight of vegetables?",
+    "hi": "एक किसान ने सब्जियों की 6 टोकरियाँ इकट्ठी कीं। प्रत्येक टोकरी में 2 kg सब्जियाँ हैं। सब्जियों का कुल वजन कितना है?"
+   },
+   "answer": {
+    "en": "Total weight = 6 × 2 kg = 12 kg.",
+    "hi": "कुल वजन = 6 × 2 kg = 12 kg।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for choosing multiplication to find the total weight.",
+      "hi": "कुल वजन निकालने के लिए गुणा चुनने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for correct substitution: 6 × 2.",
+      "hi": "सही प्रतिस्थापन: 6 × 2 के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the correct answer with unit, 12 kg.",
+      "hi": "सही उत्तर इकाई सहित 12 kg के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-l1",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Explain how food comes from both plants and animals. Give at least two examples from each.",
+    "hi": "बताइए कि भोजन पौधों और जानवरों दोनों से कैसे मिलता है। दोनों से कम से कम दो-दो उदाहरण दीजिए।"
+   },
+   "answer": {
+    "en": "Food comes from plants and animals. From plants, we get grains like rice and wheat, fruits, vegetables, pulses and oils. From animals, we get milk, curd, butter, eggs, fish and meat. Some people also get honey from bees. Thus, many different foods come from these two main sources.",
+    "hi": "भोजन हमें पौधों और जानवरों दोनों से मिलता है। पौधों से हमें चावल और गेहूँ जैसे अनाज, फल, सब्जियाँ, दालें और तेल मिलते हैं। जानवरों से दूध, दही, मक्खन, अंडे, मछली और मांस मिलता है। कुछ लोग मधुमक्खियों से शहद भी प्राप्त करते हैं। इस प्रकार, कई प्रकार के भोजन इन दो मुख्य स्रोतों से मिलते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for explaining that food comes from both plants and animals.",
+      "hi": "यह समझाने के लिए 1 अंक कि भोजन पौधों और जानवरों दोनों से मिलता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for giving correct examples from plants.",
+      "hi": "पौधों से सही उदाहरण देने के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "2 marks for giving correct examples from animals, including honey or any other correct animal product.",
+      "hi": "जानवरों से सही उदाहरण देने के लिए 2 अंक, जिसमें शहद या कोई अन्य सही पशु-उत्पाद शामिल हो।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-science-c1-l2",
+   "chapter": 1,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "Name different food items obtained from plants and explain how plants provide food in more than one way.",
+    "hi": "पौधों से प्राप्त विभिन्न खाद्य पदार्थों के नाम लिखिए और समझाइए कि पौधे एक से अधिक तरीकों से भोजन कैसे देते हैं।"
+   },
+   "answer": {
+    "en": "Plants provide food in many ways. We eat roots like carrot and radish, stems like potato and sugarcane, leaves like spinach and cabbage, flowers like cauliflower, fruits like mango and tomato, seeds like wheat, rice, gram and peas, and oils from seeds like mustard and groundnut. So, plants give us food in the form of roots, stems, leaves, flowers, fruits, seeds and oils.",
+    "hi": "पौधे हमें कई तरीकों से भोजन देते हैं। हम गाजर और मूली जैसी जड़ें, आलू और गन्ना जैसे तने, पालक और पत्तागोभी जैसी पत्तियाँ, फूलगोभी जैसे फूल, आम और टमाटर जैसे फल, गेहूँ, चावल, चना और मटर जैसे बीज, तथा सरसों और मूंगफली जैसे बीजों से तेल खाते हैं। इस प्रकार पौधे हमें जड़, तना, पत्ती, फूल, फल, बीज और तेल के रूप में भोजन देते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for stating that plants give food in different parts such as roots, stems, leaves, flowers, fruits and seeds.",
+      "hi": "यह बताने के लिए 1 अंक कि पौधे जड़, तना, पत्ती, फूल, फल और बीज जैसे विभिन्न भागों के रूप में भोजन देते हैं।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for correctly naming food items from plant parts.",
+      "hi": "पौधों के भागों से प्राप्त खाद्य पदार्थों के सही नाम लिखने के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "2 marks for explaining that seeds can also give oil and that plants provide food in more than one way.",
+      "hi": "यह समझाने के लिए 2 अंक कि बीजों से तेल भी मिलता है और पौधे एक से अधिक तरीकों से भोजन देते हैं।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

@@ -59,7 +59,21 @@ function QBlock({ x, lang, showKey, mark }: { x: Numbered; lang: Paper['meta']['
   )
 }
 
-export function PaperSheet({ paper, pending, touchedUid, showKey, variant = 'screen' }: { paper: Paper; pending?: Pending; touchedUid?: string; showKey: boolean; variant?: 'screen' | 'print' | 'key' }) {
+type MetaEdit = Partial<Pick<Paper['meta'], 'school' | 'title' | 'date'>>
+
+/** Text on the paper the teacher can click and change, or dictate into with Wispr Flow. */
+function Editable({ value, onSave, label, className }: { value: string; onSave: (v: string) => void; label: string; className?: string }) {
+  return (
+    <span
+      className={`editable ${className ?? ''}`} role="textbox" aria-label={label} title={`${label}: click to change, or dictate with Wispr Flow`}
+      contentEditable suppressContentEditableWarning spellCheck={false}
+      onBlur={e => { const v = e.currentTarget.textContent?.trim() ?? ''; if (v !== value) onSave(v) }}
+      onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); (e.currentTarget as HTMLElement).blur() } }}
+    >{value}</span>
+  )
+}
+
+export function PaperSheet({ paper, pending, touchedUid, showKey, variant = 'screen', onMeta }: { paper: Paper; pending?: Pending; touchedUid?: string; showKey: boolean; variant?: 'screen' | 'print' | 'key'; onMeta?: (m: MetaEdit) => void }) {
   const list = numbered(paper)
   const lang = paper.meta.lang
   const L = (en: string, hi: string) => (lang === 'en' ? en : lang === 'hi' ? hi : `${hi} / ${en}`)
@@ -79,11 +93,20 @@ export function PaperSheet({ paper, pending, touchedUid, showKey, variant = 'scr
   return (
     <article className={`sheet lang-${lang}`} aria-label="Question paper">
       <header className="sheet-head">
-        <div className="school">{paper.meta.school}</div>
-        <h1>{L(paper.meta.title, 'इकाई परीक्षा')}</h1>
+        {onMeta
+          ? <div className="school"><Editable value={paper.meta.school} label="School name" onSave={v => onMeta({ school: v || paper.meta.school })} /></div>
+          : <div className="school">{paper.meta.school}</div>}
+        {onMeta
+          ? <h1><Editable value={paper.meta.titleEdited ? paper.meta.title : L(paper.meta.title, 'इकाई परीक्षा')} label="Exam name" onSave={v => onMeta({ title: v || paper.meta.title })} /></h1>
+          : <h1>{paper.meta.titleEdited ? paper.meta.title : L(paper.meta.title, 'इकाई परीक्षा')}</h1>}
+        {(onMeta || paper.meta.date) && (
+          <div className="sheet-date">{L('Date', 'दिनांक')}: {onMeta
+            ? <Editable value={paper.meta.date ?? ''} label="Exam date" className={paper.meta.date ? '' : 'empty'} onSave={v => onMeta({ date: v })} />
+            : paper.meta.date}</div>
+        )}
         <div className="sheet-row">
           <span>{L(`Class ${paper.meta.classLevel}`, `कक्षा ${paper.meta.classLevel}`)}</span>
-          <span>{L(BOOK.subject.en, BOOK.subject.hi)}</span>
+          <span>{L(paper.meta.subjectLabel.en, paper.meta.subjectLabel.hi)}</span>
         </div>
         <div className="sheet-row">
           <span>{L(`Time: ${paper.meta.durationMin} minutes`, `समय: ${paper.meta.durationMin} मिनट`)}</span>
@@ -161,11 +184,11 @@ export function EmptySheet({ onSpeak, canSpeak }: { onSpeak: () => void; canSpea
       <svg className="empty-art" viewBox="0 0 120 96" width="120" height="96" aria-hidden>
         <rect x="30" y="8" width="60" height="80" rx="3" fill="#fff" stroke="currentColor" strokeWidth="1.5" />
         <path d="M40 22h40M40 32h28M40 46h40M40 56h22" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 4" strokeLinecap="round" />
-        <path d="M84 62c8 0 14 5 14 12s-6 12-14 12" fill="none" stroke="#2443b5" strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M90 56c13 1 22 9 22 19s-9 18-22 19" fill="none" stroke="#2443b5" strokeWidth="1.8" strokeLinecap="round" opacity=".55" />
+        <path d="M84 62c8 0 14 5 14 12s-6 12-14 12" fill="none" stroke="#1e1b18" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M90 56c13 1 22 9 22 19s-9 18-22 19" fill="none" stroke="#1e1b18" strokeWidth="1.8" strokeLinecap="round" opacity=".55" />
       </svg>
       <p className="empty-msg">No paper yet. Say the class, chapters and pattern, and it appears here.</p>
-      <p className="empty-eg">For example: “Class 8 Science, chapters 5 and 6, 20 marks, Hindi aur English dono”</p>
+      <p className="empty-eg">For example: “Class 5 Maths, chapter 2, 20 marks”</p>
       <p className="empty-act">{canSpeak ? <button className="btn primary lg" onClick={onSpeak}>Start speaking</button> : 'Type it in the box on the left, or use Wispr Flow.'}</p>
     </article>
   )

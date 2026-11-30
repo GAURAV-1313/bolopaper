@@ -1,7 +1,7 @@
 // The paper is plain data. Every edit is a pure function that returns a new paper plus a diff.
 // Totals, numbering and sections are always computed here in code, never by a language model.
 
-import { BANK, DEFAULT_MARKS, type Level, type QType, type Question } from '../data/bank'
+import { ALL, BANK, BOOK, DEFAULT_MARKS, type Bilingual, type Level, type QType, type Question } from '../data/bank'
 
 export type PaperLang = 'en' | 'hi' | 'bi'
 
@@ -14,7 +14,12 @@ export interface Item {
 export interface PaperMeta {
   school: string
   classLevel: number
-  subject: 'science'
+  subject: string
+  subjectLabel: Bilingual
+  /** Exam date, as the teacher wrote it. */
+  date?: string
+  /** Set when the teacher renamed the paper, so the title is the same in both languages. */
+  titleEdited?: boolean
   title: string
   durationMin: number
   lang: PaperLang
@@ -53,8 +58,7 @@ export interface Numbered {
 }
 
 export const TYPE_ORDER: QType[] = ['mcq', 'short', 'numerical', 'long']
-const byId = new Map(BANK.map(q => [q.id, q]))
-export const getQ = (id: string) => byId.get(id)!
+export const getQ = (id: string) => ALL.get(id)!
 
 let uidCounter = 0
 const uid = () => `i${Date.now().toString(36)}${(uidCounter++).toString(36)}`
@@ -141,7 +145,8 @@ export function buildPaper(spec: Spec, seed = Date.now()): BuildResult {
       meta: {
         school: 'Government Senior Secondary School',
         classLevel: spec.classLevel,
-        subject: 'science',
+        subject: BOOK.slug,
+        subjectLabel: { ...BOOK.subject },
         title: 'Unit Test',
         durationMin: spec.durationMin ?? defaultDuration(sumCounts(spec.counts)),
         lang: spec.lang,

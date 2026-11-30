@@ -26,6 +26,7 @@ export interface Question {
   answerIndex?: number // MCQ only
   steps?: Step[] // marking scheme for 2+ mark questions
   verified: false
+  source?: 'ai' // written by the language model on a teacher's request, then stored
 }
 
 export interface Chapter {
@@ -33,10 +34,12 @@ export interface Chapter {
   title: Bilingual
 }
 
+/** The class and subject the bank is currently serving. Changes when another pack is loaded. */
 export const BOOK = {
   board: 'CBSE',
   classLevel: 8,
-  subject: { en: 'Science', hi: 'विज्ञान' },
+  slug: 'science',
+  subject: { en: 'Science', hi: 'विज्ञान' } as Bilingual,
   book: 'NCERT Curiosity (2025-26)',
 }
 
@@ -227,3 +230,59 @@ export const BANK: Question[] = [
 ]
 
 export const chapterTitle = (n: number) => CHAPTERS.find(c => c.n === n)?.title
+
+// ───────────── A bank that grows ─────────────
+// The hand-written questions above are the starting bank. When a teacher asks for a class, subject
+// or chapter that is not here, the server asks a language model to write questions once, stores
+// them, and sends them back as a pack. BANK, CHAPTERS and BOOK then hold that pack.
+
+export interface Pack {
+  classLevel: number
+  subject: string // slug, like "maths"
+  subjectLabel: Bilingual
+  chapters: Chapter[]
+  questions: Question[]
+}
+
+const BUILTIN: Pack = { classLevel: 8, subject: 'science', subjectLabel: { ...BOOK.subject }, chapters: [...CHAPTERS], questions: [...BANK] }
+
+/** Every question ever loaded, so a paper can always find its questions. */
+export const ALL = new Map<string, Question>(BANK.map(q => [q.id, q]))
+
+const SUBJECTS: [RegExp, string][] = [
+  [/^(science|vigyan|विज्ञान|sci)$/, 'science'],
+  [/^(maths?|mathematics|ganit|गणित)$/, 'maths'],
+  [/^(hindi|हिंदी|हिन्दी)$/, 'hindi'],
+  [/^(english|angrezi|अंग्रेज़ी|अंग्रेजी)$/, 'english'],
+  [/^(sst|social|social science|social studies|samajik vigyan|सामाजिक विज्ञान)$/, 'social-science'],
+]
+/** "Mathematics", "ganit" and "Maths" are one subject. */
+export function subjectSlug(s: string): string {
+  const t = s.trim().toLowerCase()
+  for (const [re, slug] of SUBJECTS) if (re.test(t)) return slug
+  return t.replace(/[^a-z0-9\u0900-\u097f]+/g, '-').replace(/^-|-$/g, '') || 'science'
+}
+
+export const packKey = (classLevel: number, subject: string) => `${classLevel}-${subject}`
+export const builtinCounts = () => {
+  const out: Record<number, Record<QType, number>> = {}
+  for (const q of BUILTIN.questions) (out[q.chapter] ??= { mcq: 0, short: 0, numerical: 0, long: 0 })[q.type]++
+  return out
+}
+
+/** Make a pack the active bank. The hand-written questions stay part of Class 8 Science. */
+export function loadPack(p: Pack) {
+  const builtin = packKey(p.classLevel, p.subject) === packKey(BUILTIN.classLevel, BUILTIN.subject)
+  const questions = builtin ? [...BUILTIN.questions, ...p.questions.filter(q => !BUILTIN.questions.some(b => b.id === q.id))] : p.questions
+  const chapters = builtin ? [...BUILTIN.chapters, ...p.chapters.filter(c => !BUILTIN.chapters.some(b => b.n === c.n))] : p.chapters
+  BOOK.classLevel = p.classLevel
+  BOOK.slug = p.subject
+  BOOK.subject = builtin ? BUILTIN.subjectLabel : p.subjectLabel
+  BOOK.book = builtin ? 'NCERT Curiosity (2025-26)' : 'Written on request'
+  CHAPTERS.splice(0, CHAPTERS.length, ...[...chapters].sort((a, b) => a.n - b.n))
+  BANK.splice(0, BANK.length, ...questions)
+  for (const q of questions) ALL.set(q.id, q)
+}
+
+/** Back to the starting bank (used by tests). */
+export const resetBank = () => loadPack({ ...BUILTIN, questions: [], chapters: [] })

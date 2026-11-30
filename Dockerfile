@@ -13,6 +13,7 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=8787
 COPY --from=build /app/dist ./dist
 COPY server ./server
+COPY corpus ./corpus
 USER node
 EXPOSE 8787
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost:8787/api/health || exit 1

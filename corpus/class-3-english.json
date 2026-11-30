@@ -1,0 +1,1483 @@
+{
+ "classLevel": 3,
+ "subject": "english",
+ "subjectLabel": {
+  "en": "English",
+  "hi": "अंग्रेज़ी"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": {
+    "en": "Animals",
+    "hi": "जानवर"
+   }
+  },
+  {
+   "n": 2,
+   "title": {
+    "en": "The Magic Garden",
+    "hi": "द मैजिक गार्डन"
+   }
+  },
+  {
+   "n": 5,
+   "title": {
+    "en": "Chapter 5",
+    "hi": "अध्याय 5"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-3-english-c2-m1",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Who came to the magic garden every morning?",
+    "hi": "हर सुबह जादुई बगीचे में कौन आता था?"
+   },
+   "answer": {
+    "en": "Children",
+    "hi": "बच्चे"
+   },
+   "options": [
+    {
+     "en": "Children",
+     "hi": "बच्चे"
+    },
+    {
+     "en": "Shopkeepers",
+     "hi": "दुकानदार"
+    },
+    {
+     "en": "Fishermen",
+     "hi": "मछुआरे"
+    },
+    {
+     "en": "Drivers",
+     "hi": "ड्राइवर"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-m2",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "What did the flowers and trees do when the children came?",
+    "hi": "जब बच्चे आते थे, तो फूल और पेड़ क्या करते थे?"
+   },
+   "answer": {
+    "en": "They talked to the children",
+    "hi": "वे बच्चों से बात करते थे"
+   },
+   "options": [
+    {
+     "en": "They slept",
+     "hi": "वे सोते थे"
+    },
+    {
+     "en": "They talked to the children",
+     "hi": "वे बच्चों से बात करते थे"
+    },
+    {
+     "en": "They ran away",
+     "hi": "वे भाग जाते थे"
+    },
+    {
+     "en": "They turned into stones",
+     "hi": "वे पत्थर बन जाते थे"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-m3",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Who lived in the magic garden among the flowers?",
+    "hi": "फूलों के बीच जादुई बगीचे में कौन रहते थे?"
+   },
+   "answer": {
+    "en": "Fairies",
+    "hi": "परियाँ"
+   },
+   "options": [
+    {
+     "en": "Fairies",
+     "hi": "परियाँ"
+    },
+    {
+     "en": "Lions",
+     "hi": "शेर"
+    },
+    {
+     "en": "Crows",
+     "hi": "कौवे"
+    },
+    {
+     "en": "Cats",
+     "hi": "बिल्लियाँ"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-m4",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "What did the fairies use to make in the garden?",
+    "hi": "परियाँ बगीचे में क्या बनाती थीं?"
+   },
+   "answer": {
+    "en": "Sand castles",
+    "hi": "रेत के महल"
+   },
+   "options": [
+    {
+     "en": "Mud houses",
+     "hi": "कीचड़ के घर"
+    },
+    {
+     "en": "Sand castles",
+     "hi": "रेत के महल"
+    },
+    {
+     "en": "Toys",
+     "hi": "खिलौने"
+    },
+    {
+     "en": "Books",
+     "hi": "किताबें"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-m5",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which creatures helped the garden look lively and colourful?",
+    "hi": "कौन से जीव बगीचे को जीवंत और रंग-बिरंगा बनाते थे?"
+   },
+   "answer": {
+    "en": "Butterflies and bees",
+    "hi": "तितलियाँ और मधुमक्खियाँ"
+   },
+   "options": [
+    {
+     "en": "Butterflies and bees",
+     "hi": "तितलियाँ और मधुमक्खियाँ"
+    },
+    {
+     "en": "Dogs and horses",
+     "hi": "कुत्ते और घोड़े"
+    },
+    {
+     "en": "Snakes and rats",
+     "hi": "साँप और चूहे"
+    },
+    {
+     "en": "Tigers and elephants",
+     "hi": "बाघ और हाथी"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-s1",
+   "chapter": 2,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Why was the garden called a magic garden?",
+    "hi": "बगीचे को जादुई बगीचा क्यों कहा गया?"
+   },
+   "answer": {
+    "en": "It was called a magic garden because it seemed to talk, sing, and dance with the children, flowers, trees, and fairies. It was full of joy and wonder.",
+    "hi": "इसे जादुई बगीचा इसलिए कहा गया क्योंकि वहाँ बच्चे, फूल, पेड़ और परियाँ जैसे बात करते, गाते और नाचते थे। वह खुशी और आश्चर्य से भरा था।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Mentions the garden seemed magical and lively.",
+      "hi": "बताता है कि बगीचा जादुई और जीवंत लगता था।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Explains that children, flowers, trees and fairies made it special.",
+      "hi": "समझाता है कि बच्चे, फूल, पेड़ और परियाँ इसे खास बनाते थे।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-s2",
+   "chapter": 2,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "What did the children enjoy doing in the garden?",
+    "hi": "बच्चे बगीचे में क्या करना पसंद करते थे?"
+   },
+   "answer": {
+    "en": "The children enjoyed playing in the garden and talking to the flowers and trees. They were happy to hear the birds and see the fairies and butterflies.",
+    "hi": "बच्चे बगीचे में खेलना और फूलों तथा पेड़ों से बात करना पसंद करते थे। उन्हें पक्षियों की आवाज़ सुनकर और परियों व तितलियों को देखकर खुशी होती थी।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "States that the children played or spent time in the garden.",
+      "hi": "बताता है कि बच्चे बगीचे में खेलते या समय बिताते थे।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Adds that they enjoyed the flowers, trees, birds and fairies.",
+      "hi": "जोड़ता है कि उन्हें फूल, पेड़, पक्षी और परियाँ पसंद थीं।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-s3",
+   "chapter": 2,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "How did the flowers and trees make the garden feel friendly?",
+    "hi": "फूल और पेड़ों ने बगीचे को दोस्ताना कैसे बनाया?"
+   },
+   "answer": {
+    "en": "The flowers and trees welcomed the children and seemed to talk to them. This made the garden feel warm, friendly, and full of life.",
+    "hi": "फूल और पेड़ों ने बच्चों का स्वागत किया और ऐसा लगा जैसे वे उनसे बात कर रहे हों। इससे बगीचा गर्मजोशी भरा, दोस्ताना और जीवन से भरा लगने लगा।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Explains that the flowers and trees welcomed or spoke to the children.",
+      "hi": "समझाता है कि फूल और पेड़ बच्चों का स्वागत करते थे या उनसे बात करते थे।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Shows how this made the garden friendly and lively.",
+      "hi": "बताता है कि इससे बगीचा दोस्ताना और जीवंत बन गया।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-n1",
+   "chapter": 2,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "There were 4 flowers in one row and 3 rows in the garden. How many flowers were there in all?",
+    "hi": "बगीचे में एक पंक्ति में 4 फूल थे और 3 पंक्तियाँ थीं। कुल कितने फूल थे?"
+   },
+   "answer": {
+    "en": "Total flowers = 4 × 3 = 12 flowers.",
+    "hi": "कुल फूल = 4 × 3 = 12 फूल।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use the multiplication formula: number of flowers in one row × number of rows.",
+      "hi": "गुणा का सूत्र लिखो: एक पंक्ति में फूलों की संख्या × पंक्तियों की संख्या।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute the values: 4 × 3.",
+      "hi": "मान रखो: 4 × 3।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 12 flowers.",
+      "hi": "उत्तर: 12 फूल।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-n2",
+   "chapter": 2,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "If 5 butterflies and 2 bees were seen in the garden, how many insects were there altogether?",
+    "hi": "अगर बगीचे में 5 तितलियाँ और 2 मधुमक्खियाँ दिखीं, तो कुल कितने कीट थे?"
+   },
+   "answer": {
+    "en": "There were 7 insects altogether.",
+    "hi": "कुल 7 कीट थे।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Add the number of butterflies and bees.",
+      "hi": "तितलियों और मधुमक्खियों की संख्या जोड़ो।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute: 5 + 2.",
+      "hi": "मान रखो: 5 + 2।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 7 insects.",
+      "hi": "उत्तर: 7 कीट।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-l1",
+   "chapter": 2,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Describe the magic garden in your own words.",
+    "hi": "अपने शब्दों में जादुई बगीचे का वर्णन कीजिए।"
+   },
+   "answer": {
+    "en": "The magic garden was a happy and beautiful place. Children came there to play, and the flowers and trees seemed to talk to them. Fairies, butterflies, and bees made the garden colourful and full of life. It was a place of joy, friendship, and wonder.",
+    "hi": "जादुई बगीचा एक खुशहाल और सुंदर जगह थी। बच्चे वहाँ खेलने आते थे, और फूल तथा पेड़ उनसे बात करते हुए लगते थे। परियाँ, तितलियाँ और मधुमक्खियाँ बगीचे को रंग-बिरंगा और जीवन से भरा बनाती थीं। यह आनंद, मित्रता और आश्चर्य की जगह थी।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Mentions the garden as beautiful and happy.",
+      "hi": "बगीचे को सुंदर और खुशहाल बताता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Describes the children, flowers and trees in the garden.",
+      "hi": "बगीचे में बच्चों, फूलों और पेड़ों का वर्णन करता है।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Adds fairies, butterflies and the feeling of joy or wonder.",
+      "hi": "परियों, तितलियों और खुशी या आश्चर्य की भावना जोड़ता है।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c2-l2",
+   "chapter": 2,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "What makes the garden magical in the chapter? Give at least three reasons.",
+    "hi": "इस अध्याय में बगीचे को जादुई क्या बनाता है? कम से कम तीन कारण दीजिए।"
+   },
+   "answer": {
+    "en": "The garden is magical because the flowers and trees seem to talk, the children are welcomed there, and fairies live among the flowers. Butterflies and bees also make it colourful and lively. All these things make the garden feel special and magical.",
+    "hi": "बगीचा जादुई इसलिए है क्योंकि फूल और पेड़ जैसे बात करते हैं, बच्चों का वहाँ स्वागत होता है, और फूलों के बीच परियाँ रहती हैं। तितलियाँ और मधुमक्खियाँ भी इसे रंग-बिरंगा और जीवंत बनाती हैं। ये सब मिलकर बगीचे को खास और जादुई बनाते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Gives the first reason from the chapter.",
+      "hi": "अध्याय से पहला कारण देता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Gives the second reason from the chapter.",
+      "hi": "अध्याय से दूसरा कारण देता है।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Gives the third reason and shows the magical feeling.",
+      "hi": "तीसरा कारण देता है और जादुई भावना दिखाता है।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-m1",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "What colour is the butterfly in the poem?",
+    "hi": "कविता में तितली का रंग क्या है?"
+   },
+   "answer": {
+    "en": "Yellow",
+    "hi": "पीला"
+   },
+   "options": [
+    {
+     "en": "Yellow",
+     "hi": "पीला"
+    },
+    {
+     "en": "Blue",
+     "hi": "नीला"
+    },
+    {
+     "en": "Red",
+     "hi": "लाल"
+    },
+    {
+     "en": "Green",
+     "hi": "हरा"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-m2",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "What does the poet want to know from the butterfly?",
+    "hi": "कवि तितली से क्या जानना चाहता है?"
+   },
+   "answer": {
+    "en": "Where it lives",
+    "hi": "वह कहाँ रहती है"
+   },
+   "options": [
+    {
+     "en": "Where it lives",
+     "hi": "वह कहाँ रहती है"
+    },
+    {
+     "en": "How old it is",
+     "hi": "वह कितनी बड़ी है"
+    },
+    {
+     "en": "What it eats for dinner",
+     "hi": "वह रात के खाने में क्या खाती है"
+    },
+    {
+     "en": "How fast it can run",
+     "hi": "वह कितनी तेज दौड़ सकती है"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-m3",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "What is the butterfly doing in the poem?",
+    "hi": "कविता में तितली क्या कर रही है?"
+   },
+   "answer": {
+    "en": "Flying from flower to flower",
+    "hi": "फूल-फूल पर उड़ रही है"
+   },
+   "options": [
+    {
+     "en": "Flying from flower to flower",
+     "hi": "फूल-फूल पर उड़ रही है"
+    },
+    {
+     "en": "Sleeping on a tree",
+     "hi": "पेड़ पर सो रही है"
+    },
+    {
+     "en": "Swimming in a pond",
+     "hi": "तालाब में तैर रही है"
+    },
+    {
+     "en": "Hiding under a rock",
+     "hi": "पत्थर के नीचे छिप रही है"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-m4",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which object is mentioned in the poem along with the butterfly?",
+    "hi": "कविता में तितली के साथ किस वस्तु का उल्लेख है?"
+   },
+   "answer": {
+    "en": "Flowers",
+    "hi": "फूल"
+   },
+   "options": [
+    {
+     "en": "Flowers",
+     "hi": "फूल"
+    },
+    {
+     "en": "Books",
+     "hi": "किताबें"
+    },
+    {
+     "en": "Cars",
+     "hi": "गाड़ियाँ"
+    },
+    {
+     "en": "Boats",
+     "hi": "नावें"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-m5",
+   "chapter": 5,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "The poem mainly shows the poet's feeling of:",
+    "hi": "कविता मुख्य रूप से कवि की किस भावना को दिखाती है?"
+   },
+   "answer": {
+    "en": "Curiosity and wonder",
+    "hi": "जिज्ञासा और आश्चर्य"
+   },
+   "options": [
+    {
+     "en": "Curiosity and wonder",
+     "hi": "जिज्ञासा और आश्चर्य"
+    },
+    {
+     "en": "Anger and fear",
+     "hi": "क्रोध और डर"
+    },
+    {
+     "en": "Sadness and tiredness",
+     "hi": "दुःख और थकान"
+    },
+    {
+     "en": "Dislike and boredom",
+     "hi": "नापसंद और ऊब"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-s1",
+   "chapter": 5,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Who is the poem about? Write in 2 or 3 sentences.",
+    "hi": "कविता किसके बारे में है? 2 या 3 वाक्यों में लिखिए।"
+   },
+   "answer": {
+    "en": "The poem is about a yellow butterfly. The poet watches it moving from one flower to another and wonders about it.",
+    "hi": "कविता एक पीली तितली के बारे में है। कवि उसे एक फूल से दूसरे फूल पर जाते हुए देखता है और उसके बारे में सोचता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for correctly identifying the butterfly as the subject of the poem.",
+      "hi": "कविता का विषय तितली बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying what the poet notices or feels about the butterfly.",
+      "hi": "कवि ने तितली के बारे में क्या देखा या महसूस किया, यह बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-s2",
+   "chapter": 5,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Why does the poet ask questions to the butterfly? Answer in 2 or 3 sentences.",
+    "hi": "कवि तितली से प्रश्न क्यों पूछता है? 2 या 3 वाक्यों में उत्तर दीजिए।"
+   },
+   "answer": {
+    "en": "The poet asks questions because he is curious about the butterfly. He wants to know more about its life and where it goes.",
+    "hi": "कवि प्रश्न इसलिए पूछता है क्योंकि वह तितली के बारे में जिज्ञासु है। वह उसके जीवन और उसके जाने की जगह के बारे में और जानना चाहता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for showing that the poet is curious.",
+      "hi": "कवि की जिज्ञासा दिखाने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining that he wants to know more about the butterfly's life or journey.",
+      "hi": "तितली के जीवन या उसकी यात्रा के बारे में और जानना चाहता है, यह बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-s3",
+   "chapter": 5,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "Describe the movement of the butterfly as shown in the poem. Answer in 2 or 3 sentences.",
+    "hi": "कविता में तितली की गति का वर्णन कीजिए। 2 या 3 वाक्यों में उत्तर दीजिए।"
+   },
+   "answer": {
+    "en": "The butterfly moves lightly and quickly from one flower to another. It seems free and gentle as it flies around the garden.",
+    "hi": "तितली हल्के और तेज़ी से एक फूल से दूसरे फूल पर जाती है। वह बगीचे में उड़ते हुए स्वतंत्र और कोमल लगती है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for describing the butterfly's movement as light/quick from flower to flower.",
+      "hi": "तितली की गति को हल्की/तेज़ और फूल-फूल पर जाने वाली बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for adding a suitable idea such as free, gentle, or graceful movement.",
+      "hi": "स्वतंत्र, कोमल या सुंदर गति जैसी उपयुक्त बात जोड़ने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-n1",
+   "chapter": 5,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "The poet sees 3 flowers in one line and 2 more flowers in the next line. How many flowers are there in all?",
+    "hi": "कवि एक पंक्ति में 3 फूल और अगली पंक्ति में 2 और फूल देखता है। कुल कितने फूल हैं?"
+   },
+   "answer": {
+    "en": "3 + 2 = 5 flowers.",
+    "hi": "3 + 2 = 5 फूल।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use addition to combine the two groups.",
+      "hi": "दोनों समूहों को जोड़ने के लिए जोड़ का प्रयोग करें।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "3 + 2 = 5.",
+      "hi": "3 + 2 = 5."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 5 flowers.",
+      "hi": "उत्तर: 5 फूल।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-n2",
+   "chapter": 5,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A butterfly visits 4 flowers in the morning and 3 flowers in the afternoon. How many flowers does it visit in all?",
+    "hi": "एक तितली सुबह 4 फूलों पर जाती है और दोपहर में 3 फूलों पर जाती है। वह कुल कितने फूलों पर जाती है?"
+   },
+   "answer": {
+    "en": "4 + 3 = 7 flowers.",
+    "hi": "4 + 3 = 7 फूल।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use addition to find the total number of flowers visited.",
+      "hi": "कुल फूलों की संख्या ज्ञात करने के लिए जोड़ का प्रयोग करें।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "4 + 3 = 7.",
+      "hi": "4 + 3 = 7."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 7 flowers.",
+      "hi": "उत्तर: 7 फूल।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-l1",
+   "chapter": 5,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Write about the yellow butterfly in the poem. What does it do, and why does the poet notice it? Answer in 4 to 5 sentences.",
+    "hi": "कविता में पीली तितली के बारे में लिखिए। वह क्या करती है, और कवि उस पर ध्यान क्यों देता है? 4 से 5 वाक्यों में उत्तर दीजिए।"
+   },
+   "answer": {
+    "en": "The yellow butterfly flies beautifully from flower to flower. It looks soft, light, and graceful. The poet notices it because it is bright and lovely to watch. He is also curious about where it goes and what it does.",
+    "hi": "पीली तितली सुंदरता से एक फूल से दूसरे फूल पर उड़ती है। वह कोमल, हल्की और मनमोहक लगती है। कवि उस पर इसलिए ध्यान देता है क्योंकि वह चमकीली और देखने में सुंदर है। वह यह भी जानना चाहता है कि वह कहाँ जाती है और क्या करती है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for describing the butterfly's movement or appearance.",
+      "hi": "तितली के रूप या गति का वर्णन करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying why the poet notices it.",
+      "hi": "कवि उस पर ध्यान क्यों देता है, यह बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for mentioning curiosity about its actions or destination.",
+      "hi": "उसकी गतिविधियों या गंतव्य के बारे में जिज्ञासा बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for a complete, well-formed response in 4 to 5 sentences.",
+      "hi": "4 से 5 वाक्यों में पूरा और सही उत्तर देने के लिए 2 अंक।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c5-l2",
+   "chapter": 5,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "How does the poem make the butterfly seem special? Explain in 4 to 5 sentences.",
+    "hi": "कविता तितली को विशेष कैसे बनाती है? 4 से 5 वाक्यों में समझाइए।"
+   },
+   "answer": {
+    "en": "The poem makes the butterfly seem special by describing it as yellow, bright, and beautiful. It is shown moving gently from flower to flower. The poet watches it with interest, which makes the butterfly feel important. The questions in the poem also show that the butterfly is something wonderful and worth noticing.",
+    "hi": "कविता तितली को पीली, चमकीली और सुंदर बताकर उसे विशेष बनाती है। उसे फूल-फूल पर कोमलता से जाते हुए दिखाया गया है। कवि उसे रुचि से देखता है, जिससे तितली महत्वपूर्ण लगती है। कविता में पूछे गए प्रश्न भी दिखाते हैं कि तितली एक अद्भुत और देखने योग्य जीव है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for describing the butterfly as bright or beautiful.",
+      "hi": "तितली को चमकीली या सुंदर बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining its gentle movement from flower to flower.",
+      "hi": "फूल-फूल पर उसकी कोमल गति समझाने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining the poet's interest or curiosity.",
+      "hi": "कवि की रुचि या जिज्ञासा समझाने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for a complete explanation in 4 to 5 sentences.",
+      "hi": "4 से 5 वाक्यों में पूरा स्पष्टीकरण देने के लिए 2 अंक।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-m1",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these is a domestic animal?",
+    "hi": "इनमें से कौन-सा पालतू जानवर है?"
+   },
+   "answer": {
+    "en": "Cow",
+    "hi": "गाय"
+   },
+   "options": [
+    {
+     "en": "Lion",
+     "hi": "शेर"
+    },
+    {
+     "en": "Cow",
+     "hi": "गाय"
+    },
+    {
+     "en": "Tiger",
+     "hi": "बाघ"
+    },
+    {
+     "en": "Elephant",
+     "hi": "हाथी"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-m2",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which animal says 'meow'?",
+    "hi": "कौन-सा जानवर 'म्याऊँ' बोलता है?"
+   },
+   "answer": {
+    "en": "Cat",
+    "hi": "बिल्ली"
+   },
+   "options": [
+    {
+     "en": "Dog",
+     "hi": "कुत्ता"
+    },
+    {
+     "en": "Cat",
+     "hi": "बिल्ली"
+    },
+    {
+     "en": "Goat",
+     "hi": "बकरी"
+    },
+    {
+     "en": "Duck",
+     "hi": "बतख"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-m3",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which animal lives in water?",
+    "hi": "कौन-सा जानवर पानी में रहता है?"
+   },
+   "answer": {
+    "en": "Fish",
+    "hi": "मछली"
+   },
+   "options": [
+    {
+     "en": "Fish",
+     "hi": "मछली"
+    },
+    {
+     "en": "Hen",
+     "hi": "मुर्गी"
+    },
+    {
+     "en": "Horse",
+     "hi": "घोड़ा"
+    },
+    {
+     "en": "Monkey",
+     "hi": "बंदर"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-m4",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which animal has a trunk?",
+    "hi": "किस जानवर की सूँड होती है?"
+   },
+   "answer": {
+    "en": "Elephant",
+    "hi": "हाथी"
+   },
+   "options": [
+    {
+     "en": "Camel",
+     "hi": "ऊँट"
+    },
+    {
+     "en": "Elephant",
+     "hi": "हाथी"
+    },
+    {
+     "en": "Bear",
+     "hi": "भालू"
+    },
+    {
+     "en": "Rabbit",
+     "hi": "खरगोश"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-m5",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which animal can fly?",
+    "hi": "कौन-सा जानवर उड़ सकता है?"
+   },
+   "answer": {
+    "en": "Bird",
+    "hi": "पक्षी"
+   },
+   "options": [
+    {
+     "en": "Cow",
+     "hi": "गाय"
+    },
+    {
+     "en": "Bird",
+     "hi": "पक्षी"
+    },
+    {
+     "en": "Dog",
+     "hi": "कुत्ता"
+    },
+    {
+     "en": "Frog",
+     "hi": "मेंढक"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-m6",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which of these animals gives us milk?",
+    "hi": "इनमें से कौन-सा जानवर हमें दूध देता है?"
+   },
+   "answer": {
+    "en": "Cow",
+    "hi": "गाय"
+   },
+   "options": [
+    {
+     "en": "Hen",
+     "hi": "मुर्गी"
+    },
+    {
+     "en": "Sheep",
+     "hi": "भेड़"
+    },
+    {
+     "en": "Cow",
+     "hi": "गाय"
+    },
+    {
+     "en": "Snake",
+     "hi": "साँप"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-s1",
+   "chapter": 1,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Write two names of animals that live on land.",
+    "hi": "जमीन पर रहने वाले दो जानवरों के नाम लिखिए।"
+   },
+   "answer": {
+    "en": "Dog and horse live on land. Any two correct animals that live on land can be written.",
+    "hi": "कुत्ता और घोड़ा जमीन पर रहते हैं। जमीन पर रहने वाले कोई भी दो सही जानवर लिखे जा सकते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing one correct animal that lives on land.",
+      "hi": "जमीन पर रहने वाले एक सही जानवर का नाम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing a second correct animal that lives on land.",
+      "hi": "जमीन पर रहने वाले दूसरे सही जानवर का नाम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-s2",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "What sound does a dog make? Write one sentence.",
+    "hi": "कुत्ता कैसी आवाज़ करता है? एक वाक्य लिखिए।"
+   },
+   "answer": {
+    "en": "A dog barks.",
+    "hi": "कुत्ता भौंकता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for identifying the correct sound of a dog.",
+      "hi": "कुत्ते की सही आवाज़ बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing the answer in a complete sentence.",
+      "hi": "उत्तर को पूरे वाक्य में लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-s3",
+   "chapter": 1,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "Name two animals that are seen on a farm.",
+    "hi": "खेत में देखे जाने वाले दो जानवरों के नाम लिखिए।"
+   },
+   "answer": {
+    "en": "Cow and goat are seen on a farm. Any two correct farm animals can be written.",
+    "hi": "गाय और बकरी खेत में देखी जाती हैं। खेत में पाए जाने वाले कोई भी दो सही जानवर लिखे जा सकते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing one correct farm animal.",
+      "hi": "एक सही खेत के जानवर का नाम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing a second correct farm animal.",
+      "hi": "दूसरे सही खेत के जानवर का नाम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-n1",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A child saw 2 cats and 3 dogs. How many animals were there in all?",
+    "hi": "एक बच्चे ने 2 बिल्लियाँ और 3 कुत्ते देखे। कुल कितने जानवर थे?"
+   },
+   "answer": {
+    "en": "2 + 3 = 5. There were 5 animals in all.",
+    "hi": "2 + 3 = 5। कुल 5 जानवर थे।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Write the correct addition formula.",
+      "hi": "सही जोड़ का सूत्र लिखिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute the numbers correctly.",
+      "hi": "संख्याएँ सही तरह से रखिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Give the final answer with unit.",
+      "hi": "इकाई सहित अंतिम उत्तर दीजिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-n2",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "There are 4 birds on a tree. 2 more birds come and sit there. How many birds are there now?",
+    "hi": "एक पेड़ पर 4 पक्षी बैठे हैं। 2 और पक्षी आकर बैठ जाते हैं। अब कुल कितने पक्षी हैं?"
+   },
+   "answer": {
+    "en": "4 + 2 = 6. There are 6 birds now.",
+    "hi": "4 + 2 = 6। अब 6 पक्षी हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Write the correct addition formula.",
+      "hi": "सही जोड़ का सूत्र लिखिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute the numbers correctly.",
+      "hi": "संख्याएँ सही तरह से रखिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Give the final answer with unit.",
+      "hi": "इकाई सहित अंतिम उत्तर दीजिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-n3",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A zoo has 3 lions and 2 elephants. How many animals are there in the zoo?",
+    "hi": "एक चिड़ियाघर में 3 शेर और 2 हाथी हैं। चिड़ियाघर में कुल कितने जानवर हैं?"
+   },
+   "answer": {
+    "en": "3 + 2 = 5. There are 5 animals in the zoo.",
+    "hi": "3 + 2 = 5। चिड़ियाघर में 5 जानवर हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Write the correct addition formula.",
+      "hi": "सही जोड़ का सूत्र लिखिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute the numbers correctly.",
+      "hi": "संख्याएँ सही तरह से रखिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Give the final answer with unit.",
+      "hi": "इकाई सहित अंतिम उत्तर दीजिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-l1",
+   "chapter": 1,
+   "type": "long",
+   "level": "easy",
+   "text": {
+    "en": "Write about four animals. Mention where two of them live.",
+    "hi": "चार जानवरों के बारे में लिखिए। उनमें से दो कहाँ रहते हैं, यह भी बताइए।"
+   },
+   "answer": {
+    "en": "Cat, dog, fish and bird are animals. The cat and dog live on land. The fish lives in water and the bird lives in the air or on trees.",
+    "hi": "बिल्ली, कुत्ता, मछली और पक्षी जानवर हैं। बिल्ली और कुत्ता जमीन पर रहते हैं। मछली पानी में रहती है और पक्षी हवा में या पेड़ों पर रहता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming any two correct animals.",
+      "hi": "कोई भी दो सही जानवरों के नाम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming two more correct animals.",
+      "hi": "दो और सही जानवरों के नाम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for correctly telling where one animal lives.",
+      "hi": "एक जानवर कहाँ रहता है, यह सही बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for correctly telling where another animal lives.",
+      "hi": "दूसरे जानवर कहाँ रहते हैं, यह सही बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing clear and complete sentences.",
+      "hi": "साफ़ और पूरे वाक्य लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-l2",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Describe any three animals you know. Write one special thing about each animal.",
+    "hi": "आपके द्वारा जाने गए किसी भी तीन जानवरों का वर्णन कीजिए। हर जानवर की एक विशेष बात लिखिए।"
+   },
+   "answer": {
+    "en": "The cow gives us milk. The elephant has a trunk. The bird has wings and can fly.",
+    "hi": "गाय हमें दूध देती है। हाथी की सूँड होती है। पक्षी के पंख होते हैं और वह उड़ सकता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming the first animal with one correct special fact.",
+      "hi": "पहले जानवर का नाम और उसके बारे में एक सही विशेष बात लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming the second animal with one correct special fact.",
+      "hi": "दूसरे जानवर का नाम और उसके बारे में एक सही विशेष बात लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming the third animal with one correct special fact.",
+      "hi": "तीसरे जानवर का नाम और उसके बारे में एक सही विशेष बात लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for using simple and correct sentences.",
+      "hi": "सरल और सही वाक्य लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for keeping the answer relevant to animals.",
+      "hi": "उत्तर को जानवरों से संबंधित रखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-english-c1-l3",
+   "chapter": 1,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "Write a short paragraph on animals and their homes. Include at least four animals and where they live.",
+    "hi": "जानवरों और उनके घरों पर एक छोटा अनुच्छेद लिखिए। कम से कम चार जानवरों और उनके रहने की जगह का उल्लेख कीजिए।"
+   },
+   "answer": {
+    "en": "Animals live in different places. A dog lives in a kennel, a bird lives in a nest, a lion lives in a den, and a fish lives in water. Different animals have different homes.",
+    "hi": "जानवर अलग-अलग जगहों पर रहते हैं। कुत्ता केनेल में रहता है, पक्षी घोंसले में रहता है, शेर गुफा में रहता है, और मछली पानी में रहती है। अलग-अलग जानवरों के अलग-अलग घर होते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing about animals in general.",
+      "hi": "जानवरों के बारे में सामान्य वाक्य लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for mentioning the home of one animal correctly.",
+      "hi": "एक जानवर का घर सही बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for mentioning the home of a second animal correctly.",
+      "hi": "दूसरे जानवर का घर सही बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for mentioning the homes of two more animals correctly.",
+      "hi": "दो और जानवरों के घर सही बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing the paragraph neatly and clearly.",
+      "hi": "अनुच्छेद को साफ़ और स्पष्ट लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

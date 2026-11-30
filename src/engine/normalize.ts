@@ -25,6 +25,14 @@ const DEVANAGARI_WORDS: [string, string][] = ([
   ['पाँचवाँ', 'paanchva'], ['पांचवा', 'paanchva'], ['पाँचवें', 'paanchve'], ['छठा', 'chhatha'], ['सातवाँ', 'saatva'], ['आठवाँ', 'aathva'], ['आखिरी', 'aakhri'], ['आख़िरी', 'aakhri'],
   ['रोल', 'roll'], ['अगला', 'agla'], ['अगली', 'agli'], ['पिछली', 'pichli'], ['शून्य', 'shunya'], ['ज़ीरो', 'zero'], ['जीरो', 'zero'], ['पूरे', 'poore'], ['पूरा', 'poora'],
   ['छोड़ा', 'chhoda'], ['छोड़', 'chhod'], ['लिखा', 'likha'], ['सेव', 'save'], ['कॉपी', 'copy'], ['कॉपियाँ', 'copies'], ['रिपोर्ट', 'report'], ['मदद', 'madad'], ['कमज़ोर', 'kamzor'], ['कमजोर', 'kamzor'],
+  ['संस्कृत', 'sanskrit'], ['गणित', 'maths'], ['मैथ्स', 'maths'], ['मैथ', 'maths'], ['सामाजिक', 'social'], ['सोशल', 'social'], ['इतिहास', 'history'], ['भूगोल', 'geography'],
+  ['नागरिक', 'civics'], ['पर्यावरण', 'evs'], ['ईवीएस', 'evs'], ['कंप्यूटर', 'computer'], ['कम्प्यूटर', 'computer'], ['भौतिकी', 'physics'], ['रसायन', 'chemistry'], ['जीव', 'biology'],
+  ['अर्थशास्त्र', 'economics'], ['उर्दू', 'urdu'], ['पंजाबी', 'punjabi'], ['मराठी', 'marathi'], ['बांग्ला', 'bangla'], ['तमिल', 'tamil'], ['तेलुगु', 'telugu'], ['गुजराती', 'gujarati'],
+  ['पहली', 'pehli'], ['दूसरी', 'doosri'], ['तीसरी', 'teesri'], ['चौथी', 'chauthi'], ['पाँचवीं', 'paanchvi'], ['पांचवीं', 'paanchvi'], ['छठी', 'chhathi'], ['सातवीं', 'saatvi'],
+  ['आठवीं', 'aathvi'], ['नौवीं', 'nauvi'], ['नवीं', 'nauvi'], ['दसवीं', 'dasvi'], ['ग्यारहवीं', 'gyarahvi'], ['बारहवीं', 'barahvi'],
+  ['आप', 'aap'], ['आपकी', 'aapki'], ['तय', 'tay'], ['कुछ', 'kuch'], ['भी', 'bhi'], ['मर्ज़ी', 'marzi'], ['मर्जी', 'marzi'], ['जो', 'jo'], ['लगे', 'lage'], ['सही', 'sahi'], ['जैसा', 'jaisa'],
+  ['अपने', 'apne'], ['हिसाब', 'hisab'], ['देख', 'dekh'], ['लो', 'lo'], ['तुम', 'tum'], ['ही', 'hi'], ['कर', 'kar'],
+  ['नए', 'naye'], ['नये', 'naye'], ['खुद', 'khud'], ['लिखो', 'likho'], ['बैंक', 'bank'],
   ['आधा', 'aadha'], ['डेढ़', 'dedh'], ['ढाई', 'dhai'], ['साढ़े', 'saadhe'], ['सेक्शन', 'section'], ['खंड', 'section'], ['नया', 'naya'], ['और', 'aur'],
 ] as [string, string][]).sort((a, b) => b[0].length - a[0].length)
 

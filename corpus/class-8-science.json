@@ -1,0 +1,605 @@
+{
+ "classLevel": 8,
+ "subject": "science",
+ "subjectLabel": {
+  "en": "Science",
+  "hi": "विज्ञान"
+ },
+ "chapters": [
+  {
+   "n": 3,
+   "title": {
+    "en": "Synthetic Fibres and Plastics",
+    "hi": "संश्लिष्ट रेशे और प्लास्टिक"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-8-science-c3-m1",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of the following is a synthetic fibre?",
+    "hi": "निम्नलिखित में से कौन-सा एक संश्लिष्ट रेशा है?"
+   },
+   "answer": {
+    "en": "Nylon",
+    "hi": "नायलॉन"
+   },
+   "options": [
+    {
+     "en": "Cotton",
+     "hi": "कपास"
+    },
+    {
+     "en": "Wool",
+     "hi": "ऊन"
+    },
+    {
+     "en": "Nylon",
+     "hi": "नायलॉन"
+    },
+    {
+     "en": "Silk",
+     "hi": "रेशम"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-m2",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which plastic is commonly used to make handles of utensils because it is a good electrical insulator and can withstand heat?",
+    "hi": "कौन-सा प्लास्टिक सामान्यतः बर्तनों के हैंडल बनाने में उपयोग किया जाता है क्योंकि यह अच्छा विद्युत कुचालक है और गर्मी सह सकता है?"
+   },
+   "answer": {
+    "en": "Melamine",
+    "hi": "मेलामाइन"
+   },
+   "options": [
+    {
+     "en": "Melamine",
+     "hi": "मेलामाइन"
+    },
+    {
+     "en": "Polyethene",
+     "hi": "पॉलीएथीन"
+    },
+    {
+     "en": "PVC",
+     "hi": "पीवीसी"
+    },
+    {
+     "en": "Polythene bag material",
+     "hi": "पॉलीथीन बैग सामग्री"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-m3",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which of the following is a thermoplastic?",
+    "hi": "निम्नलिखित में से कौन-सा एक थर्मोप्लास्टिक है?"
+   },
+   "answer": {
+    "en": "PVC",
+    "hi": "पीवीसी"
+   },
+   "options": [
+    {
+     "en": "Bakelite",
+     "hi": "बेकलाइट"
+    },
+    {
+     "en": "Melamine",
+     "hi": "मेलामाइन"
+    },
+    {
+     "en": "PVC",
+     "hi": "पीवीसी"
+    },
+    {
+     "en": "Epoxy resin",
+     "hi": "एपॉक्सी रेज़िन"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-m4",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "What is the correct reason for calling rayon a semi-synthetic fibre?",
+    "hi": "रेयॉन को अर्ध-संश्लिष्ट रेशा क्यों कहा जाता है?"
+   },
+   "answer": {
+    "en": "It is made from natural cellulose but chemically processed",
+    "hi": "यह प्राकृतिक सेल्यूलोज़ से बनता है, लेकिन रासायनिक रूप से संसाधित किया जाता है"
+   },
+   "options": [
+    {
+     "en": "It is made only from petroleum products",
+     "hi": "यह केवल पेट्रोलियम उत्पादों से बनता है"
+    },
+    {
+     "en": "It is made from natural cellulose but chemically processed",
+     "hi": "यह प्राकृतिक सेल्यूलोज़ से बनता है, लेकिन रासायनिक रूप से संसाधित किया जाता है"
+    },
+    {
+     "en": "It is obtained directly from wool",
+     "hi": "यह सीधे ऊन से प्राप्त होता है"
+    },
+    {
+     "en": "It is a metal-coated fibre",
+     "hi": "यह धातु-लेपित रेशा है"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-m5",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which one of the following materials is best suited for electrical switches and plugs?",
+    "hi": "निम्नलिखित में से कौन-सी सामग्री विद्युत स्विचों और प्लगों के लिए सबसे उपयुक्त है?"
+   },
+   "answer": {
+    "en": "Thermosetting plastic",
+    "hi": "थर्मोसेटिंग प्लास्टिक"
+   },
+   "options": [
+    {
+     "en": "Thermoplastic",
+     "hi": "थर्मोप्लास्टिक"
+    },
+    {
+     "en": "Thermosetting plastic",
+     "hi": "थर्मोसेटिंग प्लास्टिक"
+    },
+    {
+     "en": "Rubber only",
+     "hi": "केवल रबर"
+    },
+    {
+     "en": "Glass",
+     "hi": "काँच"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-m6",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Why should plastic bags not be burned in the open?",
+    "hi": "प्लास्टिक की थैलियों को खुले में क्यों नहीं जलाना चाहिए?"
+   },
+   "answer": {
+    "en": "They release harmful gases and cause air pollution",
+    "hi": "वे हानिकारक गैसें छोड़ती हैं और वायु प्रदूषण करती हैं"
+   },
+   "options": [
+    {
+     "en": "They are too heavy to burn",
+     "hi": "वे जलाने के लिए बहुत भारी होती हैं"
+    },
+    {
+     "en": "They release harmful gases and cause air pollution",
+     "hi": "वे हानिकारक गैसें छोड़ती हैं और वायु प्रदूषण करती हैं"
+    },
+    {
+     "en": "They turn into water instantly",
+     "hi": "वे तुरंत पानी में बदल जाती हैं"
+    },
+    {
+     "en": "They produce only smoke without harm",
+     "hi": "वे बिना हानि के केवल धुआँ पैदा करती हैं"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-s1",
+   "chapter": 3,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "State two properties of synthetic fibres that make them useful in daily life.",
+    "hi": "संश्लिष्ट रेशों के दो गुण लिखिए जो उन्हें दैनिक जीवन में उपयोगी बनाते हैं।"
+   },
+   "answer": {
+    "en": "Synthetic fibres are generally strong and durable. They are also light in weight and dry quickly, so they are useful for clothes, ropes and other products.",
+    "hi": "संश्लिष्ट रेशे सामान्यतः मजबूत और टिकाऊ होते हैं। वे हल्के होते हैं और जल्दी सूखते हैं, इसलिए वे कपड़ों, रस्सियों और अन्य वस्तुओं के लिए उपयोगी हैं."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for stating any one correct property of synthetic fibres.",
+      "hi": "संश्लिष्ट रेशों का कोई एक सही गुण लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for stating one more correct property and showing the usefulness.",
+      "hi": "एक और सही गुण तथा उसकी उपयोगिता बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-s2",
+   "chapter": 3,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Differentiate between thermoplastics and thermosetting plastics in two points.",
+    "hi": "थर्मोप्लास्टिक और थर्मोसेटिंग प्लास्टिक में दो बिंदुओं में अंतर लिखिए।"
+   },
+   "answer": {
+    "en": "Thermoplastics soften on heating and can be moulded again and again, for example PVC and polythene. Thermosetting plastics do not soften on heating after setting and cannot be remoulded easily, for example bakelite and melamine.",
+    "hi": "थर्मोप्लास्टिक गर्म करने पर नरम हो जाते हैं और उन्हें बार-बार ढाला जा सकता है, जैसे पीवीसी और पॉलीथीन। थर्मोसेटिंग प्लास्टिक सेट होने के बाद गर्म करने पर नरम नहीं होते और उन्हें आसानी से दोबारा नहीं ढाला जा सकता, जैसे बेकलाइट और मेलामाइन."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for one correct difference between the two types.",
+      "hi": "दोनों प्रकारों में एक सही अंतर लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a second correct difference with an example or clear property.",
+      "hi": "एक दूसरा सही अंतर, उदाहरण या स्पष्ट गुण सहित लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-s3",
+   "chapter": 3,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "Why are synthetic fibres generally not suitable for use while cooking or ironing at very high temperature?",
+    "hi": "संश्लिष्ट रेशे खाना पकाते समय या बहुत अधिक ताप पर इस्त्री करते समय सामान्यतः उपयुक्त क्यों नहीं होते?"
+   },
+   "answer": {
+    "en": "Synthetic fibres can soften or melt on heating because they are made from polymers. If exposed to high temperature, they may stick to the body or damage the fabric, so they are not safe for such use.",
+    "hi": "संश्लिष्ट रेशे गर्म करने पर नरम हो सकते हैं या पिघल सकते हैं क्योंकि वे बहुलकों से बने होते हैं। अधिक ताप पर ये शरीर से चिपक सकते हैं या कपड़े को नुकसान पहुँचा सकते हैं, इसलिए ऐसे उपयोग के लिए सुरक्षित नहीं होते."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for stating that synthetic fibres soften or melt on heating.",
+      "hi": "यह बताने के लिए 1 अंक कि संश्लिष्ट रेशे गर्म करने पर नरम या पिघल सकते हैं।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining the safety risk or damage caused by this property.",
+      "hi": "इस गुण से होने वाले सुरक्षा जोखिम या नुकसान की व्याख्या करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-s4",
+   "chapter": 3,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Write one use each of rayon and nylon.",
+    "hi": "रेयॉन और नायलॉन का एक-एक उपयोग लिखिए।"
+   },
+   "answer": {
+    "en": "Rayon is used for making dress material and curtains. Nylon is used for making ropes, parachutes and seat belts.",
+    "hi": "रेयॉन का उपयोग ड्रेस सामग्री और परदों के बनाने में किया जाता है। नायलॉन का उपयोग रस्सियों, पैराशूटों और सीट बेल्टों के बनाने में किया जाता है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for one correct use of rayon.",
+      "hi": "रेयॉन का एक सही उपयोग लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for one correct use of nylon.",
+      "hi": "नायलॉन का एक सही उपयोग लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-n1",
+   "chapter": 3,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A shop has 12 plastic bottles and 8 cloth bags. How many more plastic bottles are there than cloth bags?",
+    "hi": "एक दुकान में 12 प्लास्टिक बोतलें और 8 कपड़े के बैग हैं। कपड़े के बैगों की तुलना में प्लास्टिक बोतलें कितनी अधिक हैं?"
+   },
+   "answer": {
+    "en": "The number of more plastic bottles = 12 - 8 = 4. So, there are 4 more plastic bottles than cloth bags.",
+    "hi": "अधिक प्लास्टिक बोतलों की संख्या = 12 - 8 = 4। इसलिए कपड़े के बैगों की तुलना में 4 प्लास्टिक बोतलें अधिक हैं."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing the correct subtraction formula.",
+      "hi": "सही घटाव सूत्र लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for substituting the correct values.",
+      "hi": "सही मान रखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the correct answer with unit/item.",
+      "hi": "सही उत्तर वस्तु सहित लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-n2",
+   "chapter": 3,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A class collected 15 plastic items on Monday and 9 plastic items on Tuesday for recycling. How many plastic items were collected in all?",
+    "hi": "एक कक्षा ने सोमवार को 15 प्लास्टिक वस्तुएँ और मंगलवार को 9 प्लास्टिक वस्तुएँ पुनर्चक्रण के लिए एकत्र कीं। कुल कितनी प्लास्टिक वस्तुएँ एकत्र की गईं?"
+   },
+   "answer": {
+    "en": "Total plastic items collected = 15 + 9 = 24. So, 24 plastic items were collected in all.",
+    "hi": "कुल प्लास्टिक वस्तुएँ = 15 + 9 = 24। इसलिए कुल 24 प्लास्टिक वस्तुएँ एकत्र की गईं."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing the correct addition formula.",
+      "hi": "सही जोड़ सूत्र लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for substituting the correct values.",
+      "hi": "सही मान रखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the correct answer with unit.",
+      "hi": "सही उत्तर इकाई सहित लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-n3",
+   "chapter": 3,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A factory made 20 nylon ropes on day 1 and 18 nylon ropes on day 2. If each rope is 2 m long, what is the total length of all the ropes made in two days?",
+    "hi": "एक कारखाने ने दिन 1 पर 20 नायलॉन रस्सियाँ और दिन 2 पर 18 नायलॉन रस्सियाँ बनाई। यदि प्रत्येक रस्सी 2 m लंबी है, तो दो दिनों में बनी सभी रस्सियों की कुल लंबाई कितनी है?"
+   },
+   "answer": {
+    "en": "Total ropes = 20 + 18 = 38. Total length = 38 × 2 = 76 m. So, the total length of all ropes is 76 m.",
+    "hi": "कुल रस्सियाँ = 20 + 18 = 38। कुल लंबाई = 38 × 2 = 76 m। इसलिए सभी रस्सियों की कुल लंबाई 76 m है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing the correct formula for total length.",
+      "hi": "कुल लंबाई के लिए सही सूत्र लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for correct substitution and intermediate calculation.",
+      "hi": "सही मान रखने और बीच की गणना करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the final correct answer with unit.",
+      "hi": "अंतिम सही उत्तर इकाई सहित लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-l1",
+   "chapter": 3,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Explain why plastic is both useful and harmful. Give any two advantages and any three disadvantages of plastic.",
+    "hi": "समझाइए कि प्लास्टिक उपयोगी भी है और हानिकारक भी। प्लास्टिक के कोई दो लाभ और कोई तीन हानियाँ लिखिए।"
+   },
+   "answer": {
+    "en": "Plastic is useful because it is light in weight, strong, cheap and can be moulded into many shapes. It is used in containers, pipes, electrical switches and many household items. Plastic is harmful because it is non-biodegradable, so it remains in the environment for a long time. It can block drains, harm animals if swallowed, and burning plastic produces poisonous gases.",
+    "hi": "प्लास्टिक उपयोगी है क्योंकि यह हल्का, मजबूत, सस्ता होता है और इसे अनेक आकारों में ढाला जा सकता है। इसका उपयोग कंटेनरों, पाइपों, विद्युत स्विचों और अनेक घरेलू वस्तुओं में होता है। प्लास्टिक हानिकारक है क्योंकि यह जैव निम्नीकरणीय नहीं है, इसलिए यह लंबे समय तक पर्यावरण में बना रहता है। यह नालियाँ बंद कर सकता है, जानवरों को निगलने पर हानि पहुँचा सकता है, और प्लास्टिक जलाने पर विषैली गैसें निकलती हैं."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for explaining any two advantages of plastic.",
+      "hi": "प्लास्टिक के कोई दो लाभ समझाने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for explaining any two correct disadvantages.",
+      "hi": "कोई दो सही हानियाँ समझाने के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "2 marks for mentioning a third correct disadvantage and concluding with environmental concern.",
+      "hi": "एक तीसरी सही हानि लिखने तथा पर्यावरणीय चिंता के साथ निष्कर्ष देने के लिए 2 अंक।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-l2",
+   "chapter": 3,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "What is meant by biodegradable and non-biodegradable materials? Explain with examples how the careless use of plastics can affect the environment.",
+    "hi": "जैव निम्नीकरणीय और अजैव निम्नीकरणीय पदार्थों का क्या अर्थ है? उदाहरण सहित समझाइए कि प्लास्टिक का लापरवाह उपयोग पर्यावरण को कैसे प्रभावित कर सकता है।"
+   },
+   "answer": {
+    "en": "Biodegradable materials are those that can be broken down by microorganisms into simpler substances. Non-biodegradable materials cannot be decomposed easily by microorganisms and remain in the environment for a long time. Plastics are non-biodegradable, so careless disposal causes them to accumulate in soil and water. Plastic bags can choke drains, harm cattle and other animals when swallowed, and create pollution when burned. Therefore, plastics should be reused, reduced and disposed of properly.",
+    "hi": "जैव निम्नीकरणीय पदार्थ वे होते हैं जिन्हें सूक्ष्मजीव सरल पदार्थों में तोड़ सकते हैं। अजैव निम्नीकरणीय पदार्थों को सूक्ष्मजीव आसानी से विघटित नहीं कर पाते और वे लंबे समय तक पर्यावरण में बने रहते हैं। प्लास्टिक अजैव निम्नीकरणीय है, इसलिए इसका लापरवाह निस्तारण मिट्टी और पानी में इसके जमा होने का कारण बनता है। प्लास्टिक की थैलियाँ नालियों को बंद कर सकती हैं, गायों और अन्य जानवरों के लिए हानिकारक हो सकती हैं, और जलाने पर प्रदूषण फैलाती हैं। इसलिए प्लास्टिक का पुन: उपयोग, कम उपयोग और सही निस्तारण करना चाहिए."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for defining biodegradable materials correctly.",
+      "hi": "जैव निम्नीकरणीय पदार्थों की सही परिभाषा के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for defining non-biodegradable materials correctly.",
+      "hi": "अजैव निम्नीकरणीय पदार्थों की सही परिभाषा के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving correct examples related to plastics.",
+      "hi": "प्लास्टिक से संबंधित सही उदाहरण देने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for explaining environmental effects of careless plastic use.",
+      "hi": "प्लास्टिक के लापरवाह उपयोग के पर्यावरणीय प्रभाव समझाने के लिए 2 अंक।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-8-science-c3-l3",
+   "chapter": 3,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Describe the important properties and uses of melamine. Why is it preferred for some kitchenware and fire-resistant materials?",
+    "hi": "मेलामाइन के महत्वपूर्ण गुण और उपयोग लिखिए। इसे कुछ रसोई के बर्तनों और अग्नि-प्रतिरोधी सामग्री के लिए क्यों पसंद किया जाता है?"
+   },
+   "answer": {
+    "en": "Melamine is a thermosetting plastic. It is hard, can withstand high temperature and is resistant to fire and heat. Because of these properties, it is used in kitchenware, floor tiles, laminates and fire-resistant materials. It is preferred for some kitchenware because it does not soften easily on heating and is durable. It is also used where safety from heat and fire is important.",
+    "hi": "मेलामाइन एक थर्मोसेटिंग प्लास्टिक है। यह कठोर होता है, उच्च तापमान सह सकता है और आग तथा गर्मी के प्रति प्रतिरोधी होता है। इन्हीं गुणों के कारण इसका उपयोग रसोई के बर्तनों, फर्श की टाइलों, लैमिनेट्स और अग्नि-प्रतिरोधी सामग्री में किया जाता है। कुछ रसोई के बर्तनों के लिए इसे इसलिए पसंद किया जाता है क्योंकि यह गर्म करने पर आसानी से नरम नहीं होता और टिकाऊ होता है। जहाँ गर्मी और आग से सुरक्षा महत्वपूर्ण होती है, वहाँ भी इसका उपयोग किया जाता है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for identifying melamine as a thermosetting plastic.",
+      "hi": "मेलामाइन को थर्मोसेटिंग प्लास्टिक बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for stating its main properties.",
+      "hi": "इसके मुख्य गुण लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for giving correct uses in kitchenware and fire-resistant materials.",
+      "hi": "रसोई के बर्तनों और अग्नि-प्रतिरोधी सामग्री में इसके सही उपयोग लिखने के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining why these properties make it suitable.",
+      "hi": "ये गुण इसे उपयुक्त क्यों बनाते हैं, यह समझाने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

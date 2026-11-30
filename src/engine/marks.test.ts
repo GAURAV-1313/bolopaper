@@ -43,7 +43,7 @@ describe('marks flow', () => {
     s = say(s, 'Q1 ek, Q2 zero')
     expect(last(s)).toMatch(/Q3–Q4 left/)
     s = say(s, 'dedh, teen')
-    expect(last(s)).toMatch(/5.5 out of 7\. Save\?/)
+    expect(last(s)).toMatch(/5.5 out of 7 for .*Save\?/)
     expect(entryOf(s.marks, 1).saved).toBeUndefined()
     s = say(s, 'haan')
     expect(entryOf(s.marks, 1).saved?.total).toBe(5.5)
@@ -96,5 +96,16 @@ describe('marks flow', () => {
     const log = s.marks.log.map(e => ({ ...e }))
     log[0].total = 99
     expect(verifyLog(log)).toBe(1)
+  })
+})
+
+describe('class list from a paste or Wispr Flow dictation', () => {
+  it('reads names one per line, comma-separated, or with roll numbers', async () => {
+    const { parseNames } = await import('./marks')
+    expect(parseNames('Aman Gupta\nRiya Sharma\n\nKabir Khan')).toEqual(['Aman Gupta', 'Riya Sharma', 'Kabir Khan'])
+    expect(parseNames('Aman Gupta, Riya Sharma, Kabir Khan.')).toEqual(['Aman Gupta', 'Riya Sharma', 'Kabir Khan'])
+    expect(parseNames('1. Aman Gupta 2. Riya Sharma 3) Kabir Khan')).toEqual(['Aman Gupta', 'Riya Sharma', 'Kabir Khan'])
+    expect(parseNames('roll 1 Aman Gupta, roll 2 Riya Sharma')).toEqual(['Aman Gupta', 'Riya Sharma'])
+    expect(parseNames('अमन गुप्ता\nरिया शर्मा')).toEqual(['अमन गुप्ता', 'रिया शर्मा'])
   })
 })

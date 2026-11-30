@@ -30,10 +30,12 @@ npm start
 
 `npm start` builds the app and starts the server on port 8787. For development, run `npm run dev` (port 5173). Add `npm run server` in a second terminal if you want the optional speech service.
 
-**Optional key.** Copy `.env.example` to `.env` and set `SARVAM_API_KEY` to use Sarvam speech-to-text.
-- The key stays on the server.
-- Without it, the top bar says "Speech: browser (Sarvam key not set)", and the mic uses the browser's own speech recognition (Chrome or Edge).
+**Optional keys.** Copy `.env.example` to `.env`. The server reads it at start. Keys stay on the server.
+- `SARVAM_API_KEY` turns on Sarvam speech-to-text (`saaras:v4`) and Sarvam's voice for replies (`bulbul:v3`). Recording stops by itself when you pause.
+- `OPENAI_API_KEY` lets a small model (`gpt-5.4-mini`) read loosely worded lines that the rules cannot follow, such as "force wale chapter ka chhota sa test".
+- Without keys, the mic uses the browser's own speech recognition (Chrome or Edge), replies use the browser's voices, and only the rules read what you say.
 - Typing and Wispr Flow always work.
+- **Spending caps.** The server counts seconds heard, characters spoken and LLM calls in `.cache/usage.json`, and stops calling a service at its cap (`CAP_STT_SECONDS`, `CAP_TTS_CHARS`, `CAP_LLM_CALLS`). Spoken replies are cached on disk, so a repeated reply is free.
 
 ## Try these
 
@@ -52,16 +54,24 @@ See [JUDGES.md](JUDGES.md) for a 3-minute walkthrough. Sample printouts made by 
 
 ## How it works
 
-- **Understanding speech text.** A rule-based parser reads Hindi, Hinglish and English (`src/engine/normalize.ts`, `parse.ts`, `marks.ts`). It understands numbers like "saadhe teen" (3.5), "dedh" (1.5) and "terah" (13). It also knows when "do" means 2 and when it means "do it". No language model is involved, so the same words always give the same result.
+- **Understanding speech text.** A rule-based parser reads Hindi, Hinglish and English (`src/engine/normalize.ts`, `parse.ts`, `marks.ts`). It understands numbers like "saadhe teen" (3.5), "dedh" (1.5) and "terah" (13). It also knows when "do" means 2 and when it means "do it". The rules go first, so the same clear words always give the same result at no cost.
+- **Loose speech (optional LLM).** When the rules cannot follow a line, the server asks a small model to turn it into engine commands (`server/understand.mjs`, `src/voice/understand.ts`). The model only translates words into commands such as "remove Q7" or "add 1 numerical". It never writes a question and never adds marks. Several changes in one sentence become one red-pen change.
 - **The paper is data.** Questions come from a fixed bank: 40 bilingual questions, CBSE Class 8 Science, chapters 4 to 6, in `src/data/bank.ts`.
   - Numbering, sections and totals are computed in code.
   - Every edit is a pure function that returns the new paper and what changed.
   - Edits wait for "haan" unless the teacher turns that off.
+- **A bank that grows (optional LLM).** Ask for a class, subject or chapter the bank does not hold, such as "Class 6 social science, chapter 1", and the server has the model write a small set of bilingual questions with answers and step marks (`server/corpus.mjs`). They are checked for shape (four options, marks that add up), saved under `corpus/`, and reused from then on, so nothing is written or paid for twice. The paper says how many of its questions were written by AI and asks the teacher to review them. Without a key the app uses the bank it has and says so.
+- **Checking from a photo (optional LLM).** In marks entry, upload a photo of a student's answer sheet. A vision model reads the handwriting and suggests marks for each question against the answer key and step marks, with a one-line reason (`server/server.mjs`, `src/voice/evaluate.ts`). The suggestions go through the same marks engine as spoken marks, so they are clamped to each question's maximum and nothing is saved until the teacher says "haan". The teacher corrects any mark by voice ("Q4 dedh") and the list shows what was changed. With `OPENROUTER_API_KEY` set it uses a cheaper vision model (`google/gemma-4-26b-a4b-it` by default) and falls back to the OpenAI model. Capped at 100 photos by default (`CAP_EVAL_SHEETS`).
 - **The marks record.** Each saved copy keeps the teacher's exact words and a fingerprint (FNV-1a) linked to the copy before it. A later change to any saved mark shows up as a broken link.
-- **Speech out.** Replies are spoken with the browser's voices, in the language the teacher is using.
-- **Server** (`server/server.mjs`). Node built-ins only. It serves the app, reports which keys are set, and forwards recorded audio to Sarvam when a key is set.
+- **Conversation, not a form.** Replies acknowledge what was said and ask one thing at a time. If an answer does not fit, BoloPaper does not repeat the question: the second time it picks a sensible default, says what it chose, and moves on. “Aap hi decide karo” / “you decide” fills in whatever is missing.
+- **Work is kept.** The paper, its history, every mark and the record are saved in the browser and come back after a reload or a dead battery. Settings → Start fresh clears them.
+- **The teacher's own class.** Paste or dictate the class list and section in the Marks tab; the paper header (school, exam name, date) is editable on the paper itself.
+- **Parents.** After a copy is saved, BoloPaper drafts a short Hindi or English WhatsApp message with the marks, what the child did well, what to practise, and the teacher's own note.
+- **Speech out.** Replies are spoken in the language the teacher is using, with Sarvam's voice when a key is set and the browser's voices otherwise.
+- **Voice-first screen.** A tap-to-talk orb with Panna, the page mascot, shows listening, thinking and speaking. The last line you said and the reply appear as captions. Typing and the full conversation are one tap away.
+- **Server** (`server/server.mjs`). Node built-ins only. It serves the app, reports which keys are set, forwards recorded audio and reply text to Sarvam, and forwards unclear lines to the LLM, each only when its key is set.
 
-About 4,000 lines of our own code, with 39 unit tests (`npm test`).
+About 4,000 lines of our own code, with 49 unit tests (`npm test`).
 
 ## Dependencies, and what happens if they cost money or stop
 
@@ -69,23 +79,55 @@ About 4,000 lines of our own code, with 39 unit tests (`npm test`).
 |---|---|---|
 | Browser speech recognition (Chrome/Edge) | Mic input when no key is set | Teachers type, or use Wispr Flow, which types into the command box. Sarvam is the paid alternative. |
 | Browser speech synthesis | Spoken replies | Replies are still shown on screen. Voice replies can be switched off. |
-| Sarvam speech-to-text (optional) | Better Hindi and Hinglish recognition | Optional. With no key or no credit, the app falls back to browser speech. |
+| Sarvam speech-to-text and voice (optional) | Better Hindi and Hinglish recognition, and a natural Indian voice | Optional. With no key, no credit, or at the spending cap, the app falls back to browser speech. |
+| OpenAI `gpt-5.4-mini` (optional) | Reading loosely worded lines the rules miss | Optional. With no key or at the cap, the rule-based parser handles everything it can and asks you to rephrase the rest. |
 | Google Fonts (Mukta, Noto Serif, Noto Serif Devanagari) | Typography | System fonts are used instead. |
 | React, Vite, TypeScript | Building the app | Open source, MIT/Apache licensed. |
 
-There is no database and no account. Nothing leaves the browser except, when a key is set, the audio clip sent to Sarvam for transcription.
+There is no database and no account. Nothing leaves the browser except, when keys are set: the audio clip and reply text sent to Sarvam, and an unclear line (with the paper's question list, no student data) sent to the LLM.
 
 ## Limits, said plainly
 
-- The question bank was written for this demo and still needs a teacher's review.
-- BoloPaper does not read handwriting: you say the marks, and it checks and records them.
-- Papers and marks live in the open browser tab. Reloading clears them. Saving between sessions is not built yet.
-- The Sarvam path is written against Sarvam's documented API but has not been tested with a live key yet.
+- The hand-written bank and every AI-written question still need a teacher's review. AI-written chapter titles may not match your edition of the book.
+- Reading handwriting from a photo is a suggestion, not a verdict. It was tested on one clean sample sheet in English; messy or Hindi handwriting and long answers will be less accurate. The teacher always decides.
+- Papers and marks are saved in this browser only. Another device, or clearing the browser, starts empty. There is no account or cloud copy.
+- Sarvam speech-to-text and voice were tested with a live key from the command line. The in-browser mic path still needs a test in Chrome.
 
 ## UI research
 
 The interface uses patterns found in our earlier UI research on Pinterest, Mobbin, Dribbble and live product sites. [RESEARCH-USED.md](RESEARCH-USED.md) maps each pattern to where it appears in BoloPaper.
 
+## Wispr Flow inside BoloPaper
+
+Teachers talk all day, so every place in BoloPaper where you would type also takes Wispr Flow dictation, in Hindi, Hinglish or English:
+
+| Where | What you dictate | What happens |
+|---|---|---|
+| The talk box (always open at the bottom) | “Class 7 maths, fractions wala chapter, 20 marks ka paper” | Flow pastes the sentence; BoloPaper notices a whole sentence arriving at once and sends it by itself. The line is tagged **via Wispr Flow** on screen and in the conversation. |
+| Class list (Marks tab) | “Roll 1 Aman Gupta, roll 2 Riya Sharma, roll 3 Kabir Khan…” | The whole class in one breath. Roll numbers follow the order spoken. |
+| Note to a parent (Marks tab, after saving a copy) | “Class mein dhyaan deta hai, bas likhne ki speed badhani hai.” | Your words go into the WhatsApp message with the child’s marks and what to practise. |
+| The paper header | “Half-yearly exam”, “12 December” | Click the school name, exam name or date on the paper and dictate the change. |
+
+Detection is in `src/components/VoiceStage.tsx` (`onBeforeInput`: a paste, or one large insert, marks the line as coming from Flow).
+
+### Flow kit for teachers
+
+Add these to Wispr Flow so it hears classroom words right.
+
+**Dictionary:** MCQ, numerical, numericals, marksheet, answer key, haan, nahi, dedh, dhai, saadhe teen, saadhe chaar, roll number, chapter, unit test, half-yearly, CBSE, NCERT, BoloPaper, and your students’ names.
+
+**Snippets** (say the cue, Flow types the text):
+
+| Cue | Expands to |
+|---|---|
+| “standard pattern” | 5 MCQ, 3 short, 1 numerical, 1 long |
+| “twenty marks test” | 20 marks, Hindi aur English dono |
+| “my school” | your school’s full name, for the paper header |
+| “good work note” | Very good effort in this test. Keep practising at home. |
+
 ## How we used Wispr Flow to build
 
-_To be written by the team: what was dictated with Flow, and how._
+_To be written by the team, in your own words. Prompts:_
+- _Which parts did you dictate with Flow instead of typing (prompts to the coding agent, commit messages, this README, the question bank, Hindi strings)?_
+- _Roughly how much of the build was dictated, and what changed in how you worked?_
+- _A short screen recording or Flow usage screenshot to link here._

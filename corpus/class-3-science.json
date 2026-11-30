@@ -1,0 +1,591 @@
+{
+ "classLevel": 3,
+ "subject": "science",
+ "subjectLabel": {
+  "en": "Science",
+  "hi": "विज्ञान"
+ },
+ "chapters": [
+  {
+   "n": 3,
+   "title": {
+    "en": "Water",
+    "hi": "पानी"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-3-science-c3-m1",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these is a source of water for us?",
+    "hi": "इनमें से हमारे लिए पानी का स्रोत कौन-सा है?"
+   },
+   "answer": {
+    "en": "River",
+    "hi": "नदी"
+   },
+   "options": [
+    {
+     "en": "River",
+     "hi": "नदी"
+    },
+    {
+     "en": "Book",
+     "hi": "किताब"
+    },
+    {
+     "en": "Chair",
+     "hi": "कुर्सी"
+    },
+    {
+     "en": "Stone",
+     "hi": "पत्थर"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-m2",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which activity needs water?",
+    "hi": "कौन-सा काम करने के लिए पानी की जरूरत होती है?"
+   },
+   "answer": {
+    "en": "Washing clothes",
+    "hi": "कपड़े धोना"
+   },
+   "options": [
+    {
+     "en": "Washing clothes",
+     "hi": "कपड़े धोना"
+    },
+    {
+     "en": "Writing on paper",
+     "hi": "कागज पर लिखना"
+    },
+    {
+     "en": "Playing with a ball",
+     "hi": "गेंद से खेलना"
+    },
+    {
+     "en": "Reading a storybook",
+     "hi": "कहानी की किताब पढ़ना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-m3",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "What is rainwater called when it falls from the sky?",
+    "hi": "जब पानी आकाश से गिरता है तो उसे क्या कहते हैं?"
+   },
+   "answer": {
+    "en": "Rain",
+    "hi": "बारिश"
+   },
+   "options": [
+    {
+     "en": "Rain",
+     "hi": "बारिश"
+    },
+    {
+     "en": "Steam",
+     "hi": "भाप"
+    },
+    {
+     "en": "Ice",
+     "hi": "बर्फ"
+    },
+    {
+     "en": "Fog",
+     "hi": "धुंध"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-m4",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these animals needs water to live?",
+    "hi": "इनमें से किस जानवर को जीवित रहने के लिए पानी चाहिए?"
+   },
+   "answer": {
+    "en": "Cow",
+    "hi": "गाय"
+   },
+   "options": [
+    {
+     "en": "Cow",
+     "hi": "गाय"
+    },
+    {
+     "en": "Toy car",
+     "hi": "खिलौना कार"
+    },
+    {
+     "en": "Table",
+     "hi": "मेज"
+    },
+    {
+     "en": "Book",
+     "hi": "किताब"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-m5",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "We should drink water that is clean and safe. What should we do to dirty water before drinking it?",
+    "hi": "हमें साफ और सुरक्षित पानी पीना चाहिए। गंदे पानी को पीने से पहले हमें क्या करना चाहिए?"
+   },
+   "answer": {
+    "en": "Boil or filter it",
+    "hi": "इसे उबालें या छानें"
+   },
+   "options": [
+    {
+     "en": "Boil or filter it",
+     "hi": "इसे उबालें या छानें"
+    },
+    {
+     "en": "Add mud to it",
+     "hi": "इसमें मिट्टी मिलाएँ"
+    },
+    {
+     "en": "Leave it open in the sun only",
+     "hi": "इसे केवल धूप में खुला छोड़ दें"
+    },
+    {
+     "en": "Shake it hard",
+     "hi": "इसे जोर से हिलाएँ"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-m6",
+   "chapter": 3,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which action helps save water at home?",
+    "hi": "घर पर पानी बचाने में कौन-सा काम मदद करता है?"
+   },
+   "answer": {
+    "en": "Using a bucket instead of a running shower",
+    "hi": "चलते शॉवर की जगह बाल्टी का उपयोग करना"
+   },
+   "options": [
+    {
+     "en": "Keeping the tap open while brushing",
+     "hi": "ब्रश करते समय नल खुला रखना"
+    },
+    {
+     "en": "Using a bucket instead of a running shower",
+     "hi": "चलते शॉवर की जगह बाल्टी का उपयोग करना"
+    },
+    {
+     "en": "Washing the floor with extra water every time",
+     "hi": "हर बार फर्श को बहुत अधिक पानी से धोना"
+    },
+    {
+     "en": "Pouring water on the road",
+     "hi": "सड़क पर पानी डालना"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-s1",
+   "chapter": 3,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Write two uses of water in daily life.",
+    "hi": "दैनिक जीवन में पानी के दो उपयोग लिखिए।"
+   },
+   "answer": {
+    "en": "Water is used for drinking and cooking. It is also used for bathing, washing clothes, and cleaning.",
+    "hi": "पानी का उपयोग पीने और खाना बनाने के लिए किया जाता है। इसका उपयोग नहाने, कपड़े धोने और सफाई करने में भी होता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming any one correct use of water.",
+      "hi": "पानी के किसी एक सही उपयोग को लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming one more correct use of water or writing a complete two-use answer.",
+      "hi": "पानी के एक और सही उपयोग को लिखने या दो उपयोगों का पूरा उत्तर लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-s2",
+   "chapter": 3,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Why should we not waste water?",
+    "hi": "हमें पानी क्यों नहीं बर्बाद करना चाहिए?"
+   },
+   "answer": {
+    "en": "We should not waste water because it is very useful and limited. If we save water, there will be enough for people, animals, and plants.",
+    "hi": "हमें पानी नहीं बर्बाद करना चाहिए क्योंकि यह बहुत उपयोगी और सीमित है। यदि हम पानी बचाएँगे, तो लोगों, जानवरों और पौधों के लिए पर्याप्त पानी रहेगा।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying that water is useful and should be saved.",
+      "hi": "यह बताने के लिए 1 अंक कि पानी उपयोगी है और इसे बचाना चाहिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving a reason such as it is limited or needed by living things.",
+      "hi": "ऐसा कारण देने के लिए 1 अंक जैसे यह सीमित है या जीवित चीजों को इसकी आवश्यकता होती है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-s3",
+   "chapter": 3,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Name two places where we can get water from.",
+    "hi": "पानी हमें किन दो स्थानों से मिल सकता है?"
+   },
+   "answer": {
+    "en": "We can get water from rivers, ponds, wells, taps, and lakes. Any two are correct.",
+    "hi": "हमें नदी, तालाब, कुआँ, नल और झील से पानी मिल सकता है। इनमें से कोई भी दो सही हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing one correct source of water.",
+      "hi": "पानी के एक सही स्रोत को लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing a second correct source of water.",
+      "hi": "पानी के दूसरे सही स्रोत को लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-s4",
+   "chapter": 3,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "What should we do to keep water clean?",
+    "hi": "पानी को साफ रखने के लिए हमें क्या करना चाहिए?"
+   },
+   "answer": {
+    "en": "We should not throw garbage, oil, or dirty things into water bodies. We should keep them clean and use water carefully so that it stays safe for all living things.",
+    "hi": "हमें पानी के स्रोतों में कचरा, तेल या गंदी चीजें नहीं डालनी चाहिए। हमें उन्हें साफ रखना चाहिए और पानी का सावधानी से उपयोग करना चाहिए ताकि वह सभी जीवों के लिए सुरक्षित रहे।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for mentioning one way to keep water clean.",
+      "hi": "पानी को साफ रखने के एक तरीके को बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for mentioning another way or giving a complete answer about avoiding pollution.",
+      "hi": "एक और तरीका बताने या प्रदूषण से बचने का पूरा उत्तर देने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-n1",
+   "chapter": 3,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "Ravi filled 3 buckets of water. Each bucket holds 10 L. How many litres of water are there in all?",
+    "hi": "रवि ने पानी की 3 बाल्टियाँ भरीं। प्रत्येक बाल्टी में 10 L पानी आता है। कुल कितने लीटर पानी है?"
+   },
+   "answer": {
+    "en": "Total water = 3 × 10 = 30 L.",
+    "hi": "कुल पानी = 3 × 10 = 30 L।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Formula: total water = number of buckets × water in each bucket.",
+      "hi": "सूत्र: कुल पानी = बाल्टियों की संख्या × प्रत्येक बाल्टी में पानी।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitution: 3 × 10 = 30.",
+      "hi": "मान रखने पर: 3 × 10 = 30।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 30 L.",
+      "hi": "उत्तर: 30 L।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-n2",
+   "chapter": 3,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A family used 12 L of water in the morning and 8 L in the evening. How much water did they use in all?",
+    "hi": "एक परिवार ने सुबह 12 L पानी और शाम को 8 L पानी इस्तेमाल किया। उन्होंने कुल कितना पानी इस्तेमाल किया?"
+   },
+   "answer": {
+    "en": "They used 20 L of water in all.",
+    "hi": "उन्होंने कुल 20 L पानी इस्तेमाल किया।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Formula: total water used = morning water + evening water.",
+      "hi": "सूत्र: कुल उपयोग पानी = सुबह का पानी + शाम का पानी।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitution: 12 + 8 = 20.",
+      "hi": "मान रखने पर: 12 + 8 = 20।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 20 L.",
+      "hi": "उत्तर: 20 L।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-n3",
+   "chapter": 3,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A tap leaks 2 L of water in 1 hour. How much water will it leak in 4 hours if it is not closed?",
+    "hi": "एक नल 1 घंटे में 2 L पानी टपकाता है। यदि उसे बंद न किया जाए, तो 4 घंटे में कितना पानी टपकेगा?"
+   },
+   "answer": {
+    "en": "It will leak 8 L of water.",
+    "hi": "यह 8 L पानी टपकाएगा।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Formula: leaked water = water leaked in 1 hour × number of hours.",
+      "hi": "सूत्र: टपका पानी = 1 घंटे में टपका पानी × घंटों की संख्या।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitution: 2 × 4 = 8.",
+      "hi": "मान रखने पर: 2 × 4 = 8।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 8 L.",
+      "hi": "उत्तर: 8 L।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-l1",
+   "chapter": 3,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Explain three ways to save water at home and in school.",
+    "hi": "घर और स्कूल में पानी बचाने के तीन तरीके समझाइए।"
+   },
+   "answer": {
+    "en": "We can save water by turning off the tap while brushing or soaping hands. We should use a bucket instead of leaving water running from a hose or shower. We should also report leaking taps and use only as much water as we need.",
+    "hi": "हम ब्रश करते समय या हाथों पर साबुन लगाते समय नल बंद करके पानी बचा सकते हैं। हमें नली या शॉवर से पानी बहाते रहने की बजाय बाल्टी का उपयोग करना चाहिए। हमें टपकते नलों की सूचना देनी चाहिए और जितना जरूरत हो उतना ही पानी लेना चाहिए।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for one correct water-saving method.",
+      "hi": "पानी बचाने के एक सही तरीके के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for two more correct methods.",
+      "hi": "दो और सही तरीकों के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "2 marks for explaining the methods clearly in complete sentences.",
+      "hi": "तरीकों को पूर्ण वाक्यों में स्पष्ट रूप से समझाने के लिए 2 अंक।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-l2",
+   "chapter": 3,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "What happens when water gets dirty, and why is clean water important for living things?",
+    "hi": "जब पानी गंदा हो जाता है तो क्या होता है, और जीवित चीजों के लिए साफ पानी क्यों जरूरी है?"
+   },
+   "answer": {
+    "en": "Dirty water can make people and animals ill. It may contain germs and harmful waste. Clean water is important for drinking, cooking, bathing, and for plants and animals to live healthy lives. If water bodies are polluted, many living things are affected.",
+    "hi": "गंदा पानी लोगों और जानवरों को बीमार कर सकता है। इसमें कीटाणु और हानिकारक कचरा हो सकता है। साफ पानी पीने, खाना बनाने, नहाने और पौधों व जानवरों के स्वस्थ जीवन के लिए जरूरी है। यदि पानी के स्रोत प्रदूषित हो जाएँ, तो कई जीव प्रभावित होते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying that dirty water can cause illness or harm.",
+      "hi": "यह बताने के लिए 1 अंक कि गंदा पानी बीमारी या नुकसान पहुँचा सकता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for mentioning germs, waste, or pollution in dirty water.",
+      "hi": "गंदे पानी में कीटाणु, कचरा या प्रदूषण का उल्लेख करने के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "2 marks for explaining why clean water is needed by people, animals, and plants.",
+      "hi": "लोगों, जानवरों और पौधों के लिए साफ पानी क्यों जरूरी है, यह समझाने के लिए 2 अंक।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-3-science-c3-l3",
+   "chapter": 3,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Describe the water cycle in simple words.",
+    "hi": "सरल शब्दों में जल चक्र का वर्णन कीजिए।"
+   },
+   "answer": {
+    "en": "The Sun heats water in rivers, lakes, and seas. Some water changes into water vapour and rises up. In the sky, it cools and changes into tiny drops to form clouds. Then the water falls back to the Earth as rain.",
+    "hi": "सूर्य नदियों, झीलों और समुद्रों के पानी को गर्म करता है। कुछ पानी जलवाष्प बनकर ऊपर उठता है। आकाश में वह ठंडा होकर छोटी-छोटी बूंदों में बदलता है और बादल बनाता है। फिर यही पानी वर्षा के रूप में पृथ्वी पर वापस गिरता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for mentioning heating of water by the Sun.",
+      "hi": "सूर्य द्वारा पानी के गर्म होने का उल्लेख करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for explaining evaporation and formation of clouds.",
+      "hi": "वाष्पीकरण और बादल बनने की प्रक्रिया समझाने के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "2 marks for explaining that water falls as rain and returns to Earth.",
+      "hi": "पानी के वर्षा के रूप में गिरकर पृथ्वी पर लौटने की बात समझाने के लिए 2 अंक।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

@@ -1,0 +1,1006 @@
+{
+ "classLevel": 5,
+ "subject": "english",
+ "subjectLabel": {
+  "en": "English",
+  "hi": "English"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": {
+    "en": "Communication",
+    "hi": "संचार"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-5-english-c1-m1",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "What is communication?",
+    "hi": "संचार क्या है?"
+   },
+   "answer": {
+    "en": "The act of sharing ideas and feelings",
+    "hi": "विचारों और भावनाओं को साझा करने की क्रिया"
+   },
+   "options": [
+    {
+     "en": "The act of sharing ideas and feelings",
+     "hi": "विचारों और भावनाओं को साझा करने की क्रिया"
+    },
+    {
+     "en": "Only writing in a notebook",
+     "hi": "केवल कॉपी में लिखना"
+    },
+    {
+     "en": "Playing games with friends",
+     "hi": "दोस्तों के साथ खेलना"
+    },
+    {
+     "en": "Sleeping in class",
+     "hi": "कक्षा में सोना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m2",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these is a form of communication?",
+    "hi": "इनमें से कौन-सा संचार का एक रूप है?"
+   },
+   "answer": {
+    "en": "Speaking",
+    "hi": "बोलना"
+   },
+   "options": [
+    {
+     "en": "Speaking",
+     "hi": "बोलना"
+    },
+    {
+     "en": "Hiding",
+     "hi": "छिपना"
+    },
+    {
+     "en": "Yawning",
+     "hi": "जम्हाई लेना"
+    },
+    {
+     "en": "Running",
+     "hi": "दौड़ना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m3",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which one is a non-verbal way of communication?",
+    "hi": "संचार का कौन-सा गैर-मौखिक तरीका है?"
+   },
+   "answer": {
+    "en": "Gestures",
+    "hi": "इशारे"
+   },
+   "options": [
+    {
+     "en": "Gestures",
+     "hi": "इशारे"
+    },
+    {
+     "en": "Reading aloud",
+     "hi": "ज़ोर से पढ़ना"
+    },
+    {
+     "en": "Writing a letter",
+     "hi": "पत्र लिखना"
+    },
+    {
+     "en": "Talking on the phone",
+     "hi": "फोन पर बात करना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m4",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "A message sent by post is called a ______.",
+    "hi": "डाक द्वारा भेजे गए संदेश को ______ कहते हैं।"
+   },
+   "answer": {
+    "en": "letter",
+    "hi": "पत्र"
+   },
+   "options": [
+    {
+     "en": "letter",
+     "hi": "पत्र"
+    },
+    {
+     "en": "song",
+     "hi": "गीत"
+    },
+    {
+     "en": "picture",
+     "hi": "चित्र"
+    },
+    {
+     "en": "game",
+     "hi": "खेल"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m5",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which device helps people speak to someone far away?",
+    "hi": "कौन-सा उपकरण दूर बैठे व्यक्ति से बात करने में मदद करता है?"
+   },
+   "answer": {
+    "en": "Telephone",
+    "hi": "टेलीफोन"
+   },
+   "options": [
+    {
+     "en": "Telephone",
+     "hi": "टेलीफोन"
+    },
+    {
+     "en": "Pencil",
+     "hi": "पेंसिल"
+    },
+    {
+     "en": "Chair",
+     "hi": "कुर्सी"
+    },
+    {
+     "en": "Bottle",
+     "hi": "बोतल"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m6",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "When we listen carefully to someone, we are being a good ______.",
+    "hi": "जब हम किसी की ध्यान से सुनते हैं, तो हम अच्छे ______ बनते हैं।"
+   },
+   "answer": {
+    "en": "listener",
+    "hi": "श्रोता"
+   },
+   "options": [
+    {
+     "en": "listener",
+     "hi": "श्रोता"
+    },
+    {
+     "en": "runner",
+     "hi": "धावक"
+    },
+    {
+     "en": "driver",
+     "hi": "चालक"
+    },
+    {
+     "en": "painter",
+     "hi": "चित्रकार"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m7",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which of these is best for sharing a long message with someone far away?",
+    "hi": "किसी दूर के व्यक्ति को लंबा संदेश भेजने के लिए इनमें से कौन-सा सबसे अच्छा है?"
+   },
+   "answer": {
+    "en": "Letter or email",
+    "hi": "पत्र या ईमेल"
+   },
+   "options": [
+    {
+     "en": "Letter or email",
+     "hi": "पत्र या ईमेल"
+    },
+    {
+     "en": "Shouting",
+     "hi": "चिल्लाना"
+    },
+    {
+     "en": "Waving from far away",
+     "hi": "दूर से हाथ हिलाना"
+    },
+    {
+     "en": "Nodding only",
+     "hi": "सिर्फ सिर हिलाना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-s1",
+   "chapter": 1,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Write two ways by which people communicate with each other.",
+    "hi": "लोग एक-दूसरे से संचार करने के दो तरीके लिखिए।"
+   },
+   "answer": {
+    "en": "People communicate by speaking and writing. They can also use gestures, pictures, or phone calls.",
+    "hi": "लोग बोलकर और लिखकर संचार करते हैं। वे इशारों, चित्रों या फोन कॉल का भी उपयोग कर सकते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming any one correct way of communication.",
+      "hi": "संचार के किसी एक सही तरीके का नाम लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming a second correct way of communication.",
+      "hi": "संचार के दूसरे सही तरीके का नाम लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-s2",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Why is listening important in communication?",
+    "hi": "संचार में सुनना क्यों महत्वपूर्ण है?"
+   },
+   "answer": {
+    "en": "Listening is important because it helps us understand the speaker's message correctly. It also shows respect and helps us reply properly.",
+    "hi": "सुनना महत्वपूर्ण है क्योंकि इससे हम वक्ता का संदेश सही तरह समझते हैं। यह सम्मान दिखाता है और हमें उचित उत्तर देने में मदद करता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying that listening helps us understand the message.",
+      "hi": "यह लिखने पर 1 अंक कि सुनने से संदेश समझने में मदद मिलती है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving a second point such as respect or a proper reply.",
+      "hi": "सम्मान या उचित उत्तर जैसी दूसरी बात लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-s3",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "What is the difference between verbal and non-verbal communication?",
+    "hi": "मौखिक और गैर-मौखिक संचार में क्या अंतर है?"
+   },
+   "answer": {
+    "en": "Verbal communication uses words, such as speaking or writing. Non-verbal communication uses body language, gestures, facial expressions, and signs.",
+    "hi": "मौखिक संचार में शब्दों का उपयोग होता है, जैसे बोलना या लिखना। गैर-मौखिक संचार में शारीरिक भाषा, इशारे, चेहरे के भाव और संकेतों का उपयोग होता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for explaining verbal communication using words.",
+      "hi": "मौखिक संचार को शब्दों के उपयोग से समझाने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining non-verbal communication with examples.",
+      "hi": "गैर-मौखिक संचार को उदाहरणों सहित समझाने पर 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-s4",
+   "chapter": 1,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Write one polite sentence you can use while speaking to an elder.",
+    "hi": "बड़े व्यक्ति से बात करते समय उपयोग की जा सकने वाली एक विनम्र वाक्य लिखिए।"
+   },
+   "answer": {
+    "en": "Excuse me, may I ask you something, please?",
+    "hi": "माफ़ कीजिए, क्या मैं आपसे कुछ पूछ सकता/सकती हूँ?"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing a polite and complete sentence.",
+      "hi": "एक विनम्र और पूरा वाक्य लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for using polite words such as please, excuse me, or may I.",
+      "hi": "please, excuse me, may I जैसे विनम्र शब्दों के उपयोग पर 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-s5",
+   "chapter": 1,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "How can a person be a good communicator in a group discussion?",
+    "hi": "समूह चर्चा में कोई व्यक्ति अच्छा संचारक कैसे बन सकता है?"
+   },
+   "answer": {
+    "en": "A good communicator listens carefully, speaks clearly, and waits for their turn. They use polite words and stay on the topic.",
+    "hi": "एक अच्छा संचारक ध्यान से सुनता है, स्पष्ट बोलता है, और अपनी बारी का इंतजार करता है। वह विनम्र शब्दों का उपयोग करता है और विषय पर रहता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for one correct point about listening or speaking clearly.",
+      "hi": "सुनने या स्पष्ट बोलने के बारे में एक सही बिंदु पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for another correct point such as taking turns or using polite words.",
+      "hi": "बारी लेना या विनम्र शब्दों का उपयोग जैसे दूसरे सही बिंदु पर 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-n1",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A class has 8 students. Each student says one sentence in a communication activity. How many sentences are said in all?",
+    "hi": "एक कक्षा में 8 विद्यार्थी हैं। संचार गतिविधि में प्रत्येक विद्यार्थी एक वाक्य बोलता है। कुल कितने वाक्य बोले गए?"
+   },
+   "answer": {
+    "en": "8 sentences are said in all.",
+    "hi": "कुल 8 वाक्य बोले गए।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for using the correct count of students as the number of sentences per student.",
+      "hi": "विद्यार्थियों की सही संख्या को प्रति विद्यार्थी वाक्य की संख्या के रूप में लेने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for multiplying 8 × 1 = 8.",
+      "hi": "8 × 1 = 8 करने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing the final answer with units: 8 sentences.",
+      "hi": "अंतिम उत्तर इकाई सहित लिखने पर 1 अंक: 8 वाक्य।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-n2",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A teacher sends 3 messages in the morning and 5 messages in the afternoon. How many messages are sent in all?",
+    "hi": "एक शिक्षक सुबह 3 संदेश और दोपहर में 5 संदेश भेजता/भेजती है। कुल कितने संदेश भेजे गए?"
+   },
+   "answer": {
+    "en": "8 messages are sent in all.",
+    "hi": "कुल 8 संदेश भेजे गए।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for the correct addition method.",
+      "hi": "सही जोड़ विधि के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for adding 3 + 5 = 8.",
+      "hi": "3 + 5 = 8 जोड़ने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the final answer with unit: 8 messages.",
+      "hi": "इकाई सहित अंतिम उत्तर के लिए 1 अंक: 8 संदेश।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-n3",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "There are 4 groups in a communication game. Each group uses 2 gestures. How many gestures are used altogether?",
+    "hi": "एक संचार खेल में 4 समूह हैं। प्रत्येक समूह 2 इशारों का उपयोग करता है। कुल कितने इशारे उपयोग किए गए?"
+   },
+   "answer": {
+    "en": "8 gestures are used altogether.",
+    "hi": "कुल 8 इशारे उपयोग किए गए।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing the multiplication formula 4 × 2.",
+      "hi": "4 × 2 का गुणा सूत्र लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for substituting and calculating 4 × 2 = 8.",
+      "hi": "मान रखकर 4 × 2 = 8 निकालने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the final answer with unit: 8 gestures.",
+      "hi": "इकाई सहित अंतिम उत्तर के लिए 1 अंक: 8 इशारे।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-n4",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A child wrote 6 words in a message. Later, the child added 4 more words. How many words are in the message now?",
+    "hi": "एक बच्चे ने एक संदेश में 6 शब्द लिखे। बाद में उसने 4 शब्द और जोड़ दिए। अब संदेश में कुल कितने शब्द हैं?"
+   },
+   "answer": {
+    "en": "There are 10 words in the message now.",
+    "hi": "अब संदेश में 10 शब्द हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for choosing the correct operation: addition.",
+      "hi": "सही क्रिया जोड़ चुनने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for adding 6 + 4 = 10.",
+      "hi": "6 + 4 = 10 जोड़ने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the final answer with unit: 10 words.",
+      "hi": "इकाई सहित अंतिम उत्तर के लिए 1 अंक: 10 शब्द।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-n5",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A class uses 7 picture cards for communication and adds 1 more card. How many cards are there now?",
+    "hi": "एक कक्षा संचार के लिए 7 चित्र कार्ड उपयोग करती है और 1 और कार्ड जोड़ती है। अब कुल कितने कार्ड हैं?"
+   },
+   "answer": {
+    "en": "There are 8 cards now.",
+    "hi": "अब 8 कार्ड हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for the correct sum method.",
+      "hi": "सही जोड़ विधि के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for calculating 7 + 1 = 8.",
+      "hi": "7 + 1 = 8 निकालने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the final answer with unit: 8 cards.",
+      "hi": "इकाई सहित अंतिम उत्तर के लिए 1 अंक: 8 कार्ड।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-l1",
+   "chapter": 1,
+   "type": "long",
+   "level": "easy",
+   "text": {
+    "en": "Explain how speaking, listening, and writing help us communicate with others. Give one example of each.",
+    "hi": "समझाइए कि बोलना, सुनना और लिखना दूसरों से संचार करने में कैसे मदद करते हैं। प्रत्येक का एक उदाहरण दीजिए।"
+   },
+   "answer": {
+    "en": "Speaking helps us share our ideas directly with others. Listening helps us understand what others want to tell us. Writing helps us send messages when people are far away or when we want to keep a record. For example, we speak in class, listen to instructions, and write a letter to a friend.",
+    "hi": "बोलना हमें अपने विचार सीधे दूसरों तक पहुँचाने में मदद करता है। सुनना हमें यह समझने में मदद करता है कि दूसरे क्या कहना चाहते हैं। लिखना हमें तब संदेश भेजने में मदद करता है जब लोग दूर हों या जब हम कोई रिकॉर्ड रखना चाहें। उदाहरण के लिए, हम कक्षा में बोलते हैं, निर्देश सुनते हैं, और मित्र को पत्र लिखते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for explaining speaking as a way to share ideas.",
+      "hi": "बोलने को विचार साझा करने का तरीका बताने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining listening as a way to understand others.",
+      "hi": "सुनने को दूसरों को समझने का तरीका बताने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining writing as a way to send or keep messages.",
+      "hi": "लिखने को संदेश भेजने या सुरक्षित रखने का तरीका बताने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving one suitable example.",
+      "hi": "एक उपयुक्त उदाहरण देने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving clear and connected ideas.",
+      "hi": "स्पष्ट और जुड़े हुए विचार प्रस्तुत करने पर 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-l2",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Describe two verbal and two non-verbal ways of communication and write how they are useful in daily life.",
+    "hi": "संचार के दो मौखिक और दो गैर-मौखिक तरीकों का वर्णन कीजिए और लिखिए कि वे दैनिक जीवन में कैसे उपयोगी हैं।"
+   },
+   "answer": {
+    "en": "Verbal communication includes speaking and writing. Non-verbal communication includes gestures and facial expressions. Speaking is useful when we talk to teachers or friends. Writing is useful for letters and notes. Gestures and facial expressions help us communicate when we cannot speak loudly or when we want to show feelings quickly.",
+    "hi": "मौखिक संचार में बोलना और लिखना शामिल है। गैर-मौखिक संचार में इशारे और चेहरे के भाव शामिल हैं। जब हम शिक्षकों या दोस्तों से बात करते हैं, तब बोलना उपयोगी होता है। पत्रों और नोट्स के लिए लिखना उपयोगी होता है। जब हम ज़ोर से नहीं बोल सकते या भाव जल्दी दिखाना चाहते हैं, तब इशारे और चेहरे के भाव मदद करते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming two verbal forms correctly.",
+      "hi": "दो मौखिक रूपों के सही नाम लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming two non-verbal forms correctly.",
+      "hi": "दो गैर-मौखिक रूपों के सही नाम लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining usefulness of one verbal form.",
+      "hi": "एक मौखिक रूप की उपयोगिता समझाने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for explaining usefulness of one non-verbal form.",
+      "hi": "एक गैर-मौखिक रूप की उपयोगिता समझाने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing a clear overall response with daily-life links.",
+      "hi": "दैनिक जीवन से जुड़े स्पष्ट समग्र उत्तर के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-l3",
+   "chapter": 1,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "Imagine you are speaking to a new classmate who is shy. Write five ways you can communicate kindly and clearly with that classmate.",
+    "hi": "कल्पना कीजिए कि आप एक नए सहपाठी से बात कर रहे हैं जो शर्मीला है। उस सहपाठी से आप दयालु और स्पष्ट रूप से संचार करने के पाँच तरीके लिखिए।"
+   },
+   "answer": {
+    "en": "I can smile and speak in a friendly voice. I can use simple words so the classmate can understand easily. I can listen patiently if the classmate speaks slowly. I can ask polite questions to make them feel comfortable. I can use kind gestures and encourage the classmate to join the group.",
+    "hi": "मैं मुस्कुराकर और मित्रतापूर्ण आवाज़ में बोल सकता/सकती हूँ। मैं सरल शब्दों का उपयोग करूँगा/करूँगी ताकि सहपाठी आसानी से समझ सके। यदि सहपाठी धीरे बोले, तो मैं धैर्य से सुनूँगा/सुनूँगी। मैं विनम्र प्रश्न पूछूँगा/पूछूँगी ताकि वे सहज महसूस करें। मैं दयालु इशारों का उपयोग करूँगा/करूँगी और सहपाठी को समूह में शामिल होने के लिए प्रोत्साहित करूँगा/करूँगी।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for one kind communication idea.",
+      "hi": "दयालु संचार के एक विचार पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a second clear communication idea.",
+      "hi": "दूसरे स्पष्ट संचार विचार पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a third idea about listening, speaking, or gestures.",
+      "hi": "सुनने, बोलने या इशारों से जुड़ा तीसरा विचार लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a fourth idea that shows politeness or encouragement.",
+      "hi": "विनम्रता या प्रोत्साहन दिखाने वाले चौथे विचार पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a fifth relevant idea and a complete response.",
+      "hi": "पाँचवें उपयुक्त विचार और पूरे उत्तर के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-l4",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Why is clear communication important in school? Explain with examples.",
+    "hi": "विद्यालय में स्पष्ट संचार क्यों महत्वपूर्ण है? उदाहरणों के साथ समझाइए।"
+   },
+   "answer": {
+    "en": "Clear communication helps teachers and students understand each other well. It reduces mistakes and confusion. For example, a teacher can give clear instructions for homework, and students can ask questions if they do not understand. It also helps in games, group work, and classroom rules.",
+    "hi": "स्पष्ट संचार से शिक्षक और विद्यार्थी एक-दूसरे को अच्छी तरह समझते हैं। इससे गलतियाँ और भ्रम कम होते हैं। उदाहरण के लिए, शिक्षक होमवर्क के स्पष्ट निर्देश दे सकते हैं, और यदि विद्यार्थियों को समझ न आए तो वे प्रश्न पूछ सकते हैं। यह खेलों, समूह कार्य और कक्षा के नियमों में भी मदद करता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for stating one reason why clear communication is important.",
+      "hi": "स्पष्ट संचार क्यों महत्वपूर्ण है, इसका एक कारण लिखने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving a second reason such as fewer mistakes or less confusion.",
+      "hi": "गलतियों या भ्रम में कमी जैसे दूसरे कारण पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a school example involving teachers or students.",
+      "hi": "शिक्षक या विद्यार्थियों से जुड़ा एक विद्यालयी उदाहरण देने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for adding another example or situation.",
+      "hi": "एक और उदाहरण या स्थिति जोड़ने पर 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a clear, well-organised explanation.",
+      "hi": "स्पष्ट और सुव्यवस्थित व्याख्या के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m8",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these is an example of written communication?",
+    "hi": "इनमें से कौन-सा लिखित संचार का उदाहरण है?"
+   },
+   "answer": {
+    "en": "A letter",
+    "hi": "एक पत्र"
+   },
+   "options": [
+    {
+     "en": "A letter",
+     "hi": "एक पत्र"
+    },
+    {
+     "en": "A wave of the hand",
+     "hi": "हाथ हिलाना"
+    },
+    {
+     "en": "A smile",
+     "hi": "मुस्कान"
+    },
+    {
+     "en": "Nodding the head",
+     "hi": "सिर हिलाना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m9",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "What do we call the words and sentences we use to share our thoughts with others?",
+    "hi": "अपने विचार दूसरों के साथ साझा करने के लिए हम जो शब्द और वाक्य बोलते हैं, उन्हें क्या कहते हैं?"
+   },
+   "answer": {
+    "en": "Communication",
+    "hi": "संचार"
+   },
+   "options": [
+    {
+     "en": "Communication",
+     "hi": "संचार"
+    },
+    {
+     "en": "Decoration",
+     "hi": "सजावट"
+    },
+    {
+     "en": "Collection",
+     "hi": "संग्रह"
+    },
+    {
+     "en": "Movement",
+     "hi": "गतिविधि"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m10",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which sense helps us understand what someone says when we listen carefully?",
+    "hi": "जब हम ध्यान से सुनते हैं, तब कौन-इंद्रिय हमें किसी की बात समझने में मदद करती है?"
+   },
+   "answer": {
+    "en": "Hearing",
+    "hi": "सुनने की इंद्रिय"
+   },
+   "options": [
+    {
+     "en": "Hearing",
+     "hi": "सुनने की इंद्रिय"
+    },
+    {
+     "en": "Smelling",
+     "hi": "सूंघने की इंद्रिय"
+    },
+    {
+     "en": "Seeing",
+     "hi": "देखने की इंद्रिय"
+    },
+    {
+     "en": "Tasting",
+     "hi": "चखने की इंद्रिय"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m11",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which of these is a polite way to begin a conversation?",
+    "hi": "इनमें से कौन-सा बातचीत शुरू करने का शिष्ट तरीका है?"
+   },
+   "answer": {
+    "en": "Excuse me, may I speak to you?",
+    "hi": "माफ कीजिए, क्या मैं आपसे बात कर सकता/सकती हूँ?"
+   },
+   "options": [
+    {
+     "en": "Excuse me, may I speak to you?",
+     "hi": "माफ कीजिए, क्या मैं आपसे बात कर सकता/सकती हूँ?"
+    },
+    {
+     "en": "Go away now!",
+     "hi": "अभी चले जाओ!"
+    },
+    {
+     "en": "I will not talk.",
+     "hi": "मैं बात नहीं करूँगा/करूँगी।"
+    },
+    {
+     "en": "Keep quiet!",
+     "hi": "चुप रहो!"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-5-english-c1-m12",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which one is the best choice when you need to send a quick message to someone far away?",
+    "hi": "जब आपको किसी दूर बैठे व्यक्ति को जल्दी संदेश भेजना हो, तब सबसे अच्छा विकल्प कौन-सा है?"
+   },
+   "answer": {
+    "en": "A text message",
+    "hi": "एक टेक्स्ट संदेश"
+   },
+   "options": [
+    {
+     "en": "A text message",
+     "hi": "एक टेक्स्ट संदेश"
+    },
+    {
+     "en": "A long storybook",
+     "hi": "एक लंबी कहानी की किताब"
+    },
+    {
+     "en": "A toy drum",
+     "hi": "एक खिलौना ढोल"
+    },
+    {
+     "en": "A flower pot",
+     "hi": "एक फूलदान"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

@@ -49,7 +49,7 @@ describe('JUDGES.md walkthrough', () => {
     let s = run({ ...initialState(), replyPref: 'en' },
       'Class 8 science, chapter 5 aur 6, 2 mcq 2 short 1 numerical, Hindi aur English dono',
       'Q3 ko chapter 6 ka numerical bana do')
-    expect(last(s).text).toMatch(/Keep it\?/)
+    expect(last(s).text).toMatch(/keep (it|this change)\?/i)
     s = run(s, 'haan', 'marks entry', 'Roll 1, Q1 ek, Q2 zero, Q3 do, Q4 dedh, Q5 terah')
     expect(last(s).text).toMatch(/Q5: did you say 3 or 13\?/)
     s = run(s, '3')

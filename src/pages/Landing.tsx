@@ -8,6 +8,7 @@ import { entryOf, studentName, verifyLog, type LogEntry } from '../engine/marks'
 import { numbered, total } from '../engine/paper'
 import { BANK } from '../data/bank'
 import { BrandMark } from '../components/Icons'
+import { Panna } from '../components/Orb'
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const openApp = () => { window.location.hash = '#/app' }
@@ -147,6 +148,14 @@ export function Landing() {
     io.observe(w)
     return () => io.disconnect()
   }, [])
+  // Sections rise into view once, as you reach them.
+  useEffect(() => {
+    const els = [...document.querySelectorAll('.landing .reveal')]
+    if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -12% 0px' })
+    els.forEach(e => io.observe(e))
+    return () => io.disconnect()
+  }, [])
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 30)
     window.addEventListener('scroll', on, { passive: true })
@@ -155,60 +164,59 @@ export function Landing() {
 
   return (
     <div className="landing">
+      <div className="ambient" aria-hidden><i /><i /><i /><i /></div>
       <nav className={`lnav ${scrolled ? 'scrolled' : ''}`} aria-label="Page">
         <a className="brand" href="#/" aria-label="BoloPaper home"><BrandMark /><span>Bolo<b>Paper</b></span></a>
         <span className="lnav-links">
           <button onClick={() => go('how')}>How it works</button>
           <button onClick={() => go('pen')}>Red pen</button>
           <button onClick={() => go('marks')}>Marks</button>
-          <button onClick={() => go('record')}>Record</button>
+          <button onClick={() => go('photo')}>Photo check</button>
+          <button onClick={() => go('flow')}>Wispr Flow</button>
         </span>
         <button className="btn primary" onClick={openApp}>Open the app</button>
       </nav>
 
       <header className="lhero">
         <div className="lhero-copy">
+          <button className="lmascot" onClick={openApp} aria-label="Talk to Panna, BoloPaper's helper">
+            <Panna mood="happy" />
+            <span className="lbubble" lang="hi">Namaste! Main Panna. Bolo, kaisa test chahiye?</span>
+          </button>
           <p className="leyebrow">For school teachers in India. Speak Hindi, Hinglish or English.</p>
           {/* Sans line + italic serif line (Pinterest #8 Beamline; LandingAI) */}
           <h1>Say the test.<br /><em>Print the paper.</em></h1>
-          <p className="lhero-p">Tell BoloPaper the class, chapters and pattern. It builds the paper, reads it back, and changes any question you name, in red pen, until you say “haan”. Then say the marks while you hold the copies.</p>
+          <p className="lhero-p">Tell BoloPaper what test you need, the way you’d tell a colleague: any class, any subject. It makes the paper, changes any question you name in red pen until you say “haan”, then helps you check the copies and write to every parent.</p>
           <div className="lctas">
             <button className="btn primary lg" onClick={openApp}>Make a paper</button>
             <button className="btn quiet lg" onClick={() => go('how')}>See how it works</button>
           </div>
-          {/* Stat row directly under the CTA (landing research ref 7, Aequa). Only numbers that are true of this build. */}
-          <dl className="lstats">
-            <div><dt>{BANK.length}</dt><dd>bilingual questions in the demo bank</dd></div>
-            <div><dt>3</dt><dd>ways to speak: Hindi, Hinglish, English</dd></div>
-            <div><dt>0</dt><dd>edits or marks saved without your yes</dd></div>
-            <div><dt>₹0</dt><dd>to try: no sign-up, no keys</dd></div>
-          </dl>
         </div>
         <LiveDemo />
       </header>
 
       {/* Differentiator sentence (landing research ref 5, Crimson), on a brown-paper notebook cover with a school label. */}
-      <section className="lcover" aria-label="What makes BoloPaper different">
+      <section className="lcover reveal" aria-label="What makes BoloPaper different">
         <div className="llabel">
           <span className="llabel-row"><i>Name</i><b>BoloPaper</b></span>
           <p>Most paper generators hand you a PDF and stop. BoloPaper talks it through with you, shows every change in red pen, and changes nothing until you say <em>“haan”</em>.</p>
-          <span className="llabel-row"><i>Subject</i><b>Science, Class 8</b><i>Section</i><b>B</b></span>
+          <span className="llabel-row"><i>Subject</i><b>Any subject</b><i>Class</i><b>1 to 12</b></span>
         </div>
       </section>
 
       {/* Boxed numbered steps joined by arrows (Pinterest #16) */}
-      <section className="lsec" id="how">
+      <section className="lsec reveal" id="how">
         <h2>From your voice to a printed paper</h2>
         <ol className="lflow">
-          <li><span>01</span><b>Say what you need</b><p>“Class 8 science, chapter 5 aur 6, 20 marks, Hindi aur English dono.”</p></li>
-          <li><span>02</span><b>Hear it back</b><p>It reads the plan aloud and asks only what is missing.</p></li>
-          <li><span>03</span><b>Change by voice</b><p>“Q3 ko chapter 6 ka numerical bana do.” The change shows in red pen.</p></li>
-          <li><span>04</span><b>Print</b><p>Question paper with name lines, answer key with step marks.</p></li>
-          <li><span>05</span><b>Say the marks</b><p>“Roll 12, Q1 do, Q2 saadhe teen.” It reads back the total before saving.</p></li>
+          <li><span>1</span><b>Say what you need</b><p>“Class 8 science, chapter 5 aur 6, 20 marks, Hindi aur English dono.”</p></li>
+          <li><span>2</span><b>Hear it back</b><p>It reads the plan aloud and asks only what is missing.</p></li>
+          <li><span>3</span><b>Change by voice</b><p>“Q3 ko chapter 6 ka numerical bana do.” The change shows in red pen.</p></li>
+          <li><span>4</span><b>Print</b><p>Question paper with name lines, answer key with step marks.</p></li>
+          <li><span>5</span><b>Say the marks</b><p>“Roll 12, Q1 do, Q2 saadhe teen.” It reads back the total before saving.</p></li>
         </ol>
       </section>
 
-      <section className="lsec lsplit" id="pen">
+      <section className="lsec lsplit reveal" id="pen">
         <div className="lsec-text">
           <h2>Every change waits for your “haan”.</h2>
           <p>Say what to change. The old question is struck through in red and the new one is written under it, with the new total. Say “haan” to keep it, “nahi” to drop it, or “undo” at any time.</p>
@@ -218,7 +226,7 @@ export function Landing() {
         <div className="lpen" ref={penRef}><PaperSheet paper={pen.paper!} pending={pen.pending} showKey={false} /></div>
       </section>
 
-      <section className="lsec" id="marks">
+      <section className="lsec reveal" id="marks">
         <h2>Marks by voice, checked as you go.</h2>
         <p className="lsec-p">Hold the copy, say the marks. BoloPaper checks each one against the question’s maximum and the total written on the copy, and asks instead of guessing.</p>
         <ol className="lchecks">
@@ -232,7 +240,37 @@ export function Landing() {
         </ol>
       </section>
 
-      <section className="lsec lsplit" id="record">
+      <section className="lsec lsplit reveal" id="photo">
+        <div className="lsec-text">
+          <h2>Forty copies on a Sunday night? Snap them.</h2>
+          <p>Take a photo of a student’s answer sheet. BoloPaper reads the handwriting, marks each answer against your answer key and step marks, and tells you why it gave each mark.</p>
+          <p>Nothing is saved until you agree. Change any mark by saying it, like “Q4 dedh”, then say “haan”. Then send each parent a short note on WhatsApp, with your own remark dictated in.</p>
+        </div>
+        <div className="lphoto" aria-label="Example: marks suggested from a photo">
+          <div className="lphoto-head"><b>Roll 1, Aarav Sharma</b><span>5 / 8 suggested</span></div>
+          <ol>
+            <li><b>Q1</b><span className="m">1<i>/1</i></span><span>Correct option chosen.</span></li>
+            <li><b>Q2</b><span className="m">0<i>/1</i></span><span>Wrong option chosen.</span></li>
+            <li><b>Q4</b><span className="m">1<i>/2</i></span><span>Earth’s pull stated, but the force is not named.</span></li>
+            <li className="changed"><b>Q4</b><span className="m"><s>1</s> 1.5<i>/2</i></span><span>You said “Q4 dedh”, so it changed.</span></li>
+            <li><b>Q5</b><span className="m">2<i>/3</i></span><span>Subtraction correct, direction wrong.</span></li>
+          </ol>
+          <p className="lphoto-foot">“That makes 5.5 out of 8 for Aarav. Save?”</p>
+        </div>
+      </section>
+
+      <section className="lsec reveal" id="flow">
+        <h2>Built for Wispr Flow.</h2>
+        <p className="lsec-p">Teachers already talk all day. With Wispr Flow, anything you can type in BoloPaper you can say instead, in Hindi, Hinglish or English, and every line Flow types is marked “via Wispr Flow”.</p>
+        <ol className="lflowuses">
+          <li><span>Talk box</span><q>Class 7 maths, fractions wala chapter, 20 marks ka paper</q><p>Always open. Hold your Flow key and speak; it sends by itself when you stop.</p></li>
+          <li><span>Class list</span><q>Roll 1 Aman Gupta, roll 2 Riya Sharma, roll 3 Kabir Khan…</q><p>Dictate the whole class in one go. Roll numbers follow the order you say.</p></li>
+          <li><span>Note to parents</span><q>Class mein dhyaan deta hai, bas likhne ki speed badhani hai.</q><p>Your own words in every WhatsApp message, without typing on a phone.</p></li>
+          <li><span>The paper itself</span><q>Half-yearly exam, 12 December</q><p>Click the school name, exam name or date on the paper and dictate the change.</p></li>
+        </ol>
+      </section>
+
+      <section className="lsec lsplit reveal" id="record">
         <div className="lsec-text">
           <h2>A marks record no one can quietly edit.</h2>
           <p>Each saved copy keeps the teacher’s exact words and a fingerprint linked to the copy before it. If anyone changes a saved mark later, the record shows where.</p>
@@ -240,7 +278,7 @@ export function Landing() {
         <RecordDemo />
       </section>
 
-      <section className="lsec" id="lang">
+      <section className="lsec reveal" id="lang">
         <h2>Speak the way you speak in class.</h2>
         <ol className="llangs">
           {langs.map(l => (
@@ -253,16 +291,17 @@ export function Landing() {
         </ol>
       </section>
 
-      <section className="lsec" id="limits">
-        <h2>What this demo does not do yet</h2>
+      <section className="lsec reveal" id="limits">
+        <h2>What to know before you trust it</h2>
         <ul className="llimits">
-          <li>The question bank covers CBSE Class 8 Science, chapters 4 to 6. It was written for this demo and still needs a teacher’s review.</li>
-          <li>It does not read handwriting. You say the marks; it checks and records them.</li>
+          <li>The hand-written bank covers CBSE Class 8 Science, chapters 4 to 6. For any other class, subject or chapter, the questions are written by AI once and stored. The paper says so, and a teacher should review them before use.</li>
+          <li>It can read a photo of an answer sheet and suggest marks with a reason for each. Those are suggestions: you correct any mark by voice, and nothing is saved until you say “haan”.</li>
+          <li>Papers and marks stay in the open browser tab. Reloading clears them.</li>
           <li>Voice input uses the browser’s speech service (Chrome or Edge), or Sarvam when a key is set on the server. Typing and Wispr Flow always work.</li>
         </ul>
       </section>
 
-      <section className="lcta">
+      <section className="lcta reveal">
         <h2>Make your first paper in a minute.</h2>
         <button className="btn primary lg" onClick={openApp}>Make a paper</button>
       </section>

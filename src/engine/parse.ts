@@ -30,11 +30,14 @@ export type Intent =
   | { kind: 'swap'; a: Ref; b: Ref }
   | { kind: 'lang'; lang: PaperLang }
   | { kind: 'toMarks' }
+  | { kind: 'delegate' }
   | { kind: 'unknown' }
 
 export interface SpecPartial {
   classLevel?: number
   subject?: string
+  topic?: string // a chapter named by its topic, as a hint for writing new questions
+  fresh?: boolean // write new questions even if some are stored
   chapters?: number[]
   allChapters?: boolean
   counts?: Partial<Counts>
@@ -232,7 +235,8 @@ const ADD_PHRASES = ['ek aur', 'aur ek', 'one more', 'aur do', 'aur 1', 'aur 2',
 const SWAP_VERBS = ['swap', 'exchange', 'adla', 'adla-badli', 'interchange']
 
 export function parse(raw: string, ctx: { hasPaper: boolean } = { hasPaper: true }): Intent {
-  const s = normalize(raw)
+  // "ek chhota sa test" describes the test, it is not "one short question".
+  const s = normalize(raw).replace(/\b(ek |one |a )?(chh?ot[aie]|small|short|bad[aie]|lamb[aie]|long|big)( s[aie])? (test|paper|pepar|quiz|exam)\b/g, '$4')
   const t = tokens(s)
   if (!t.length) return { kind: 'unknown' }
 
@@ -241,6 +245,10 @@ export function parse(raw: string, ctx: { hasPaper: boolean } = { hasPaper: true
     if (t.some(w => REJECT.includes(w)) && !has(t, 'kar', 'karo')) return { kind: 'reject' }
     if (t.every(w => CONFIRM.includes(w) || ['ji', 'hai', 'ho', 'gaya', 'do', 'it', 'please', 'ab', 'save', 'that', 'this'].includes(w)) && t.some(w => CONFIRM.includes(w))) return { kind: 'confirm' }
   }
+  // "aap hi decide karo", "jo theek lage", "you decide": the teacher leaves the choice to BoloPaper
+  if (hasSeq(s, 'aap decide', 'aap hi decide', 'aap hi tay', 'aap tay', 'aapki marzi', 'apki marzi', 'aap dekh lo', 'tum decide', 'tum dekh lo', 'tum hi',
+    'jo theek lage', 'jo sahi lage', 'jaisa theek lage', 'jaisa sahi lage', 'apne hisab se', 'apne hisaab se', 'khud decide', 'khud se decide', 'kuch bhi',
+    'you decide', 'you choose', 'your choice', 'up to you', 'anything is fine', 'anything works', 'whatever you think', 'default', 'standard pattern', 'normal pattern')) return { kind: 'delegate' }
   if (hasSeq(s, 'undo', 'wapas karo', 'wapas kar do', 'wapas', 'pichla wapas', 'go back', 'revert', 'pehle jaisa', 'ulta karo')) return { kind: 'undo' }
   if (hasSeq(s, 'help', 'madad', 'kya kya bol', 'what can i say', 'what can you do')) return { kind: 'help' }
   if (hasSeq(s, 'what changed', 'kya badla', 'kya change', 'what did you change', 'last change')) return { kind: 'whatChanged' }
@@ -277,8 +285,17 @@ export function parse(raw: string, ctx: { hasPaper: boolean } = { hasPaper: true
 
   // Add: "ek aur mcq chapter 5 se", "add 2 short questions"
   if (ctx.hasPaper && typeWord && (has(t, ...ADD_VERBS) || hasSeq(s, ...ADD_PHRASES)) && !has(t, 'paper', 'banao', 'bana', 'make', 'create', 'chahiye')) {
-    const count = counts[typeWord] ?? 1
-    return { kind: 'add', type: typeWord, count, chapter: chapters[0] }
+    // "do aur MCQ", "2 aur", "two more", "teen naye": the number before aur/more/naye is how many
+    let count = counts[typeWord]
+    if (!count) {
+      for (let i = 0; i < t.length; i++) {
+        if (['aur', 'more', 'naye', 'naya', 'nayi', 'extra', 'additional'].includes(t[i + 1] ?? '')) {
+          const n = t[i] === 'do' ? 2 : parseNumberAt(t, i, false)?.value
+          if (n && n >= 1 && n <= 20) { count = n; break }
+        }
+      }
+    }
+    return { kind: 'add', type: typeWord, count: count ?? 1, chapter: chapters[0] }
   }
 
   if (hasSeq(s, 'total', 'kul kitna', 'kitne marks', 'total marks', 'kitna total', 'kul ank') && !Object.keys(counts).length && !chapters.length) return { kind: 'total' }
@@ -287,25 +304,64 @@ export function parse(raw: string, ctx: { hasPaper: boolean } = { hasPaper: true
   const lang = findLang(t, s)
   const spec: SpecPartial = {}
   const cls = (() => {
+    const ORD: Record<string, number> = { pehli: 1, first: 1, doosri: 2, second: 2, teesri: 3, third: 3, chauthi: 4, fourth: 4, paanchvi: 5, fifth: 5, chhathi: 6, sixth: 6, saatvi: 7, seventh: 7, aathvi: 8, eighth: 8, nauvi: 9, ninth: 9, dasvi: 10, tenth: 10, gyarahvi: 11, eleventh: 11, barahvi: 12, twelfth: 12 }
+    const CLASSW = ['class', 'kaksha', 'grade', 'std', 'standard']
+    const ordOf = (w?: string) => {
+      if (!w) return undefined
+      if (ORD[w]) return ORD[w]
+      const m = /^(\d{1,2})(st|nd|rd|th|थ|वीं|वी|वें|वा|वाँ)?$/.exec(w)
+      return m && +m[1] >= 1 && +m[1] <= 12 ? +m[1] : undefined
+    }
     for (let i = 0; i < t.length; i++) {
-      if (t[i] === 'class' || t[i] === 'kaksha' || t[i] === 'grade' || t[i] === 'std') { const n = parseNumberAt(t, i + 1, false); if (n) return n.value }
-      const m = /^(\d+)(th|vi|vin|vi)$/.exec(t[i]); if (m && (t[i + 1] === 'class' || t[i + 1] === 'grade')) return parseInt(m[1])
+      if (CLASSW.includes(t[i])) {
+        const n = ordOf(t[i + 1]) ?? parseNumberAt(t, i + 1, false)?.value
+        if (n && n >= 1 && n <= 12) return n
+        const before = ordOf(t[i - 1]); if (before) return before // "9th class", "teesri class"
+      }
+      if (ORD[t[i]] && ['ka', 'ki', 'ke', 'wali', 'wale', 'wala'].includes(t[i + 1])) return ORD[t[i]] // "chauthi ka hindi"
     }
     return undefined
   })()
   if (cls) spec.classLevel = cls
-  if (has(t, 'science', 'vigyan')) spec.subject = 'science'
-  else if (has(t, 'maths', 'math', 'ganit', 'english', 'hindi', 'social', 'sst', 'history')) {
-    const subj = t.find(w => ['maths', 'math', 'ganit', 'social', 'sst', 'history'].includes(w))
-    if (subj) spec.subject = subj
+  // Any subject a school teaches. "social science" is not science, so the others are checked first.
+  const SUBJECTS: Record<string, string> = {
+    maths: 'maths', math: 'maths', mathematics: 'maths', ganit: 'maths', social: 'social science', sst: 'social science', samajik: 'social science',
+    history: 'history', itihas: 'history', geography: 'geography', bhugol: 'geography', civics: 'civics', politics: 'political science',
+    sanskrit: 'sanskrit', evs: 'evs', environmental: 'evs', paryavaran: 'evs', computer: 'computer science', computers: 'computer science',
+    physics: 'physics', chemistry: 'chemistry', biology: 'biology', economics: 'economics', accounts: 'accountancy', accountancy: 'accountancy',
+    business: 'business studies', urdu: 'urdu', punjabi: 'punjabi', marathi: 'marathi', bangla: 'bangla', bengali: 'bangla', tamil: 'tamil',
+    telugu: 'telugu', gujarati: 'gujarati', gk: 'general knowledge', drawing: 'art', art: 'art', moral: 'moral science',
   }
+  const subj = t.find(w => SUBJECTS[w])
+  if (subj) spec.subject = SUBJECTS[subj]
+  else if (has(t, 'science', 'vigyan')) spec.subject = 'science'
+  // "English" and "Hindi" are a subject or the language of the paper.
+  // Subject: "class 3 english ka paper", "hindi ka test". Language: "english mein", "hindi aur english dono".
+  let subjLang: 'english' | 'hindi' | undefined
+  if (!spec.subject && !has(t, 'dono', 'both', 'bilingual')) {
+    const AFTER_LANG = ['mein', 'me', 'main', 'in', 'medium', 'bhasha', 'language', 'madhyam']
+    const AFTER_SUBJ = ['ka', 'ki', 'ke', 'subject', 'vishay', 'paper', 'pepar', 'test', 'exam', 'question', 'prashn']
+    for (const w of ['english', 'angrezi', 'hindi']) {
+      const i = t.indexOf(w)
+      if (i < 0 || AFTER_LANG.includes(t[i + 1]) || t[i - 1] === 'in') continue
+      if (AFTER_SUBJ.includes(t[i + 1]) || t[i - 1] === 'subject' || t[i - 1] === 'vishay' || cls) { subjLang = w === 'hindi' ? 'hindi' : 'english'; break }
+    }
+  }
+  if (subjLang) spec.subject = subjLang
   if (chapters.length) spec.chapters = chapters
   if (all) spec.allChapters = true
   if (Object.keys(counts).length) spec.counts = counts
+  // "naye likho", "khud se likho", "bank se nahi": the teacher wants freshly written questions.
+  if (hasSeq(s, 'naye likho', 'naya likho', 'khud likho', 'khud se likho', 'bank se nahi', 'bank nahi', 'naye sawal', 'naye sawaal', 'naye prashn', 'new questions', 'fresh questions', 'write new')) spec.fresh = true
   const tm = findTotalMarks(t); if (tm) spec.totalMarks = tm
   const d = findDuration(t); if (d) spec.durationMin = d
   const lv = findLevel(t); if (lv && Object.keys(spec).length) spec.level = lv
-  if (lang) spec.lang = lang
+  if (subjLang) {
+    // An English paper is in English and a Hindi paper in Hindi, unless another language is named with "mein".
+    const other = subjLang === 'english' ? 'hindi' : 'english'
+    const i = t.indexOf(other)
+    spec.lang = i >= 0 && ['mein', 'me', 'main', 'medium'].includes(t[i + 1]) ? (other === 'hindi' ? 'hi' : 'en') : subjLang === 'hindi' ? 'hi' : 'en'
+  } else if (lang) spec.lang = lang
 
   const specKeys = Object.keys(spec).filter(k => k !== 'lang')
   if (!specKeys.length && lang) return { kind: 'lang', lang }

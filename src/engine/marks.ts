@@ -12,11 +12,29 @@ export interface Student {
   name: string
 }
 
-export const CLASS_NAME = '8-B'
-export const ROSTER: Student[] = [
+/** A sample class, used until the teacher gives their own list. */
+export const SAMPLE_NAMES = [
   'Aarav Sharma', 'Priya Verma', 'Mohammed Imran', 'Ananya Iyer', 'Rohit Yadav', 'Sneha Patil',
   'Karan Singh', 'Fatima Khan', 'Vikram Reddy', 'Pooja Gupta', 'Arjun Das', 'Meera Nair',
-].map((name, i) => ({ roll: i + 1, name }))
+]
+export const ROSTER: Student[] = SAMPLE_NAMES.map((name, i) => ({ roll: i + 1, name }))
+export const CLASS = { section: 'B' }
+
+/** Use the teacher's own class list. Roll numbers follow the order given. */
+export function setRoster(names: string[], section?: string) {
+  const clean = names.map(n => n.trim()).filter(Boolean).slice(0, 120)
+  if (clean.length) ROSTER.splice(0, ROSTER.length, ...clean.map((name, i) => ({ roll: i + 1, name })))
+  if (section !== undefined) CLASS.section = section.trim().toUpperCase().slice(0, 4) || 'A'
+}
+
+/** Names from a pasted or dictated list: one per line, or separated by commas, with or without roll numbers. */
+export function parseNames(text: string): string[] {
+  return text
+    .split(/\n|,|;|(?:\s+(?=\d{1,3}[.)]\s))/)
+    .map(l => l.replace(/^\s*(roll\s*(no\.?|number)?\s*)?\d{1,3}\s*[.):-]?\s*/i, '').replace(/[.]+$/, '').trim())
+    .filter(l => l.length > 1 && /\p{L}/u.test(l))
+    .map(l => l.replace(/\s+/g, ' '))
+}
 
 export interface Mark {
   v: number
@@ -54,6 +72,11 @@ export interface MarksState {
   undo: { roll: number; entry: CopyEntry }[]
   log: LogEntry[]
   savedWithoutYes: 0 // stays 0: there is no code path that saves without a yes
+  /** The teacher's own class list and section, when given. */
+  roster?: string[]
+  section?: string
+  /** A short note per student, for the parent message. */
+  remarks?: Record<number, string>
 }
 
 export const initialMarks = (): MarksState => ({ current: 1, copies: {}, awaiting: null, undo: [], log: [], savedWithoutYes: 0 })
@@ -63,6 +86,7 @@ const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1))
 
 export const entryOf = (ms: MarksState, roll: number): CopyEntry => ms.copies[roll] ?? { values: {}, words: [] }
 export const copyTotal = (e: CopyEntry) => Object.values(e.values).reduce((s, m) => s + m.v, 0)
+export const classLabel = (classLevel: number) => `${classLevel}-${CLASS.section}`
 export const studentName = (roll: number) => ROSTER.find(s => s.roll === roll)?.name ?? `Roll ${roll}`
 
 // Heard numbers that are often a mishearing of a smaller one: teen/terah/tees, do/barah, char/chaudah/chalis ...
@@ -230,7 +254,8 @@ function rangeText(xs: Numbered[], l: 'en' | 'hi') {
 function readBack(p: Paper, roll: number, e: CopyEntry): Bilingual {
   const tot = copyTotal(e)
   const max = qList(p).reduce((s, x) => s + x.item.marks, 0)
-  return b(`Roll ${roll}, ${studentName(roll)}: ${fmt(tot)} out of ${max}. Save?`, `रोल ${roll}, ${studentName(roll)}: ${max} में से ${fmt(tot)}। सेव करूँ?`)
+  const first = studentName(roll).split(' ')[0]
+  return b(`That makes ${fmt(tot)} out of ${max} for ${first}, roll ${roll}. Save?`, `${first} (रोल ${roll}) के ${max} में से ${fmt(tot)} बनते हैं। सेव करूँ?`)
 }
 
 function nextUnsaved(ms: MarksState, from: number): number | null {
@@ -247,8 +272,8 @@ export function marksRespond(ms0: MarksState, paper: Paper, raw: string): MarksR
   const list = qList(paper)
   const maxTotal = list.reduce((s, x) => s + x.item.marks, 0)
 
-  if (it.cmd === 'toPaper') return { ms, msg: b('Back to the paper.', 'पेपर पर वापस।'), tone: 'normal', leave: true }
-  if (it.cmd === 'help') return { ms, msg: b('Say the roll, then marks: "Roll 3, Q1 do, Q2 saadhe teen". Or just the marks in order. Say "save" when done, "undo" to fix, "class report" for weak questions.', 'रोल और फिर अंक बोलें: "रोल 3, Q1 दो, Q2 साढ़े तीन"। या बस क्रम से अंक। पूरा होने पर "सेव", गलती पर "वापस", कमज़ोर प्रश्नों के लिए "क्लास रिपोर्ट"।'), tone: 'normal' }
+  if (it.cmd === 'toPaper') return { ms, msg: b('Okay, back to the paper.', 'ठीक है, वापस पेपर पर।'), tone: 'normal', leave: true }
+  if (it.cmd === 'help') return { ms, msg: b("Just read me the marks as you check, like “Q1 do, Q2 saadhe teen”, or say them in order: “ek, zero, do”. Say “save” when a copy is done, “undo” if I got something wrong, and “class report” to see which questions the class found hard.", 'जैसे-जैसे कॉपी देखें, मार्क्स बोलते जाइए, जैसे “Q1 दो, Q2 साढ़े तीन”, या क्रम से: “एक, ज़ीरो, दो”। कॉपी पूरी हो तो “सेव” बोलिए, गलती हो तो “वापस”, और “क्लास रिपोर्ट” से पता चलेगा कि बच्चों को कौन-से सवाल मुश्किल लगे।'), tone: 'normal' }
   if (it.cmd === 'report') return { ms, ...classReport(ms, paper) }
 
   // Answering "Q2: 3 or 13?"
@@ -262,26 +287,26 @@ export function marksRespond(ms0: MarksState, paper: Paper, raw: string): MarksR
   // Undo the last change on this copy.
   if (it.cmd === 'undo') {
     const last = ms.undo[ms.undo.length - 1]
-    if (!last) return { ms, msg: b('Nothing to undo.', 'वापस करने को कुछ नहीं।'), tone: 'normal' }
+    if (!last) return { ms, msg: b("There's nothing to undo yet.", 'अभी वापस करने को कुछ नहीं है।'), tone: 'normal' }
     return {
       ms: { ...ms, copies: { ...ms.copies, [last.roll]: last.entry }, undo: ms.undo.slice(0, -1), current: last.roll, awaiting: null },
-      msg: b(`Undone. Roll ${last.roll} back to ${fmt(copyTotal(last.entry))}.`, `वापस किया। रोल ${last.roll} फिर ${fmt(copyTotal(last.entry))} पर।`), tone: 'done',
+      msg: b(`Undone. Roll ${last.roll} is back to ${fmt(copyTotal(last.entry))}.`, `वापस कर दिया। रोल ${last.roll} फिर से ${fmt(copyTotal(last.entry))} पर है।`), tone: 'done',
     }
   }
 
   // Roll changes
   for (const x of it.items) if (x.kind === 'roll') {
-    if (!ROSTER.some(s => s.roll === x.roll)) return { ms, msg: b(`There is no roll ${x.roll}. This class has rolls 1 to ${ROSTER.length}.`, `रोल ${x.roll} नहीं है। इस कक्षा में रोल 1 से ${ROSTER.length} हैं।`), tone: 'warn' }
+    if (!ROSTER.some(s => s.roll === x.roll)) return { ms, msg: b(`There's no roll ${x.roll} in this class; it goes from 1 to ${ROSTER.length}. Which roll did you mean?`, `इस क्लास में रोल ${x.roll} नहीं है, रोल 1 से ${ROSTER.length} तक हैं। कौन-सा रोल?`), tone: 'warn' }
     ms = { ...ms, current: x.roll, awaiting: null }
   }
   if (it.cmd === 'next') {
     const r = nextUnsaved(ms, ms.current)
-    if (r === null) return { ms, msg: b('All copies are saved.', 'सभी कॉपियाँ सेव हो गईं।'), tone: 'done' }
-    return { ms: { ...ms, current: r, awaiting: null }, msg: b(`Roll ${r}, ${studentName(r)}.`, `रोल ${r}, ${studentName(r)}।`), tone: 'normal' }
+    if (r === null) return { ms, msg: b("That's every copy saved. Say “class report” to see how the class did.", 'सारी कॉपियाँ सेव हो गईं। “क्लास रिपोर्ट” बोलिए, देखते हैं क्लास ने कैसा किया।'), tone: 'done' }
+    return { ms: { ...ms, current: r, awaiting: null }, msg: b(`Okay, roll ${r}, ${studentName(r)}. Go ahead with the marks.`, `ठीक है, रोल ${r}, ${studentName(r)}। मार्क्स बोलिए।`), tone: 'normal' }
   }
   if (it.cmd === 'prev') {
     const r = Math.max(1, ms.current - 1)
-    return { ms: { ...ms, current: r, awaiting: null }, msg: b(`Roll ${r}, ${studentName(r)}.`, `रोल ${r}, ${studentName(r)}।`), tone: 'normal' }
+    return { ms: { ...ms, current: r, awaiting: null }, msg: b(`Okay, roll ${r}, ${studentName(r)}. Go ahead with the marks.`, `ठीक है, रोल ${r}, ${studentName(r)}। मार्क्स बोलिए।`), tone: 'normal' }
   }
 
   const roll = ms.current
@@ -289,12 +314,12 @@ export function marksRespond(ms0: MarksState, paper: Paper, raw: string): MarksR
 
   if (it.cmd === 'reopen' && e.saved) {
     ms = { ...ms, copies: { ...ms.copies, [roll]: { ...e, saved: undefined } }, awaiting: null }
-    return { ms, msg: b(`Roll ${roll} is open again. Say the marks to change.`, `रोल ${roll} फिर से खुला। जो अंक बदलने हैं, बोलें।`), tone: 'normal' }
+    return { ms, msg: b(`Roll ${roll} is open again. Which marks should I change?`, `रोल ${roll} फिर से खुल गया। कौन-से मार्क्स बदलने हैं?`), tone: 'normal' }
   }
 
   const sets = it.items.filter((x): x is Extract<MarkToken, { kind: 'set' }> => x.kind === 'set')
   if (sets.length && e.saved) {
-    return { ms, msg: b(`Roll ${roll} is already saved with ${fmt(e.saved.total)}. Say "roll ${roll} edit" to change it, or "next".`, `रोल ${roll} पहले ही ${fmt(e.saved.total)} पर सेव है। बदलने के लिए "रोल ${roll} एडिट" बोलें, या "अगला"।`), tone: 'warn' }
+    return { ms, msg: b(`Roll ${roll} is already saved at ${fmt(e.saved.total)}. Do you want to change it? Say “roll ${roll} edit”, or “next” to move on.`, `रोल ${roll} पहले ही ${fmt(e.saved.total)} पर सेव है। बदलना है तो “रोल ${roll} एडिट” बोलिए, नहीं तो “अगला”।`), tone: 'warn' }
   }
 
   // Apply marks one by one; stop at the first one that needs a question back.
@@ -305,22 +330,22 @@ export function marksRespond(ms0: MarksState, paper: Paper, raw: string): MarksR
     let target: Numbered | undefined
     if (s.n !== undefined) {
       target = list.find(x => x.n === s.n)
-      if (!target) { problem = { ms, msg: b(`There is no Q${s.n}. The paper has ${list.length} questions.`, `Q${s.n} नहीं है। पेपर में ${list.length} प्रश्न हैं।`), tone: 'warn' }; break }
+      if (!target) { problem = { ms, msg: b(`There's no Q${s.n}, the paper has ${list.length} questions. Which one did you mean?`, `Q${s.n} तो है ही नहीं, पेपर में ${list.length} सवाल हैं। कौन-सा वाला?`), tone: 'warn' }; break }
     } else {
       target = list.find(x => e.values[x.item.uid] === undefined)
-      if (!target) { problem = { ms, msg: b('All questions already have marks. Name the question to change, like "Q3 do".', 'सभी प्रश्नों के अंक आ चुके हैं। बदलने के लिए प्रश्न बोलें, जैसे "Q3 दो"।'), tone: 'warn' }; break }
+      if (!target) { problem = { ms, msg: b('Every question already has a mark. Which one should I change? Say it like “Q3 do”.', 'सारे सवालों के मार्क्स आ चुके हैं। कौन-सा बदलना है? ऐसे बोलिए: “Q3 दो”।'), tone: 'warn' }; break }
     }
     const max = target.item.marks
     const v = s.v === 'full' ? max : s.v
-    if (Math.round(v * 2) !== v * 2) { problem = { ms, msg: b(`Q${target.n}: ${v} is not a valid mark. Use whole or half marks.`, `Q${target.n}: ${v} सही अंक नहीं है। पूरे या आधे अंक दें।`), tone: 'warn' }; break }
+    if (Math.round(v * 2) !== v * 2) { problem = { ms, msg: b(`For Q${target.n}, ${v} won't work. Whole or half marks only. What should it be?`, `Q${target.n} के लिए ${v} नहीं चलेगा, पूरे या आधे मार्क्स ही। कितने दूँ?`), tone: 'warn' }; break }
     if (v > max) {
       const alt = SOUND_ALIKE[v]
       const ask: MarksAwaiting = { kind: 'value', uid: target.item.uid, n: target.n, max, heard: v, alt: alt !== undefined && alt <= max ? alt : undefined }
       problem = {
         ms: { ...ms, awaiting: ask },
         msg: ask.alt !== undefined
-          ? b(`Q${target.n}: did you say ${ask.alt} or ${v}? Its maximum is ${fmt(max)}.`, `Q${target.n}: ${ask.alt} या ${v}? इसका अधिकतम ${fmt(max)} है।`)
-          : b(`Q${target.n} is out of ${fmt(max)}, I heard ${fmt(v)}. How many?`, `Q${target.n} अधिकतम ${fmt(max)} का है, मैंने ${fmt(v)} सुना। कितने दूँ?`),
+          ? b(`Q${target.n}: did you say ${ask.alt} or ${v}? Its maximum is ${fmt(max)}.`, `Q${target.n} में ${ask.alt} बोला या ${v}? इसमें ज़्यादा से ज़्यादा ${fmt(max)} ही मिल सकते हैं।`)
+          : b(`Q${target.n} is only out of ${fmt(max)}, but I heard ${fmt(v)}. How many should it get?`, `Q${target.n} में ज़्यादा से ज़्यादा ${fmt(max)} ही मिल सकते हैं, मैंने ${fmt(v)} सुना। कितने दूँ?`),
         tone: 'ask',
       }
       break
@@ -339,24 +364,24 @@ export function marksRespond(ms0: MarksState, paper: Paper, raw: string): MarksR
   const tot = copyTotal(e)
   const left = missing(paper, e)
   if (it.writtenTotal !== undefined && !left.length && it.writtenTotal !== tot) {
-    return { ms: { ...ms, awaiting: null }, msg: b(`Careful: the copy says ${fmt(it.writtenTotal)}, but the questions add up to ${fmt(tot)}. Check the marks.`, `ध्यान दें: कॉपी पर ${fmt(it.writtenTotal)} लिखा है, पर प्रश्नों का जोड़ ${fmt(tot)} है। अंक जाँच लें।`), tone: 'warn' }
+    return { ms: { ...ms, awaiting: null }, msg: b(`Hold on: the copy says ${fmt(it.writtenTotal)}, but the questions add up to ${fmt(tot)}. Could you check the marks once?`, `एक मिनट: कॉपी पर ${fmt(it.writtenTotal)} लिखा है, पर सवालों का जोड़ ${fmt(tot)} बनता है। एक बार मार्क्स देख लेंगे?`), tone: 'warn' }
   }
 
   if (it.writtenTotal !== undefined && !changed.length) {
     if (!left.length) {
-      return { ms: { ...ms, awaiting: { kind: 'save' } }, msg: b(`Matches: the copy says ${fmt(it.writtenTotal)} and the questions add up to ${fmt(tot)}. Save?`, `सही है: कॉपी पर ${fmt(it.writtenTotal)} लिखा है और प्रश्नों का जोड़ भी ${fmt(tot)} है। सेव करूँ?`), tone: 'ask' }
+      return { ms: { ...ms, awaiting: { kind: 'save' } }, msg: b(`Matches: the copy says ${fmt(it.writtenTotal)} and the questions add up to ${fmt(tot)} too. Save?`, `सही है, कॉपी पर भी ${fmt(it.writtenTotal)} है और जोड़ भी ${fmt(tot)}। सेव करूँ?`), tone: 'ask' }
     }
-    return { ms, msg: b(`Noted ${fmt(it.writtenTotal)} written on the copy. ${rangeText(left, 'en')} left.`, `कॉपी पर लिखा ${fmt(it.writtenTotal)} नोट किया। ${rangeText(left, 'hi')} बाकी।`), tone: 'normal' }
+    return { ms, msg: b(`Noted, the copy says ${fmt(it.writtenTotal)}. ${rangeText(left, 'en')} still to go.`, `नोट कर लिया, कॉपी पर ${fmt(it.writtenTotal)} लिखा है। ${rangeText(left, 'hi')} अभी बाकी हैं।`), tone: 'normal' }
   }
 
   if (it.cmd === 'total') {
-    return { ms, msg: b(`Roll ${roll}: ${fmt(tot)} so far${left.length ? `, ${rangeText(left, 'en')} left` : ''}.`, `रोल ${roll}: अब तक ${fmt(tot)}${left.length ? `, ${rangeText(left, 'hi')} बाकी` : ''}।`), tone: 'normal' }
+    return { ms, msg: b(`Roll ${roll} has ${fmt(tot)} so far${left.length ? `, with ${rangeText(left, 'en')} still to go` : ''}.`, `रोल ${roll} के अब तक ${fmt(tot)} मार्क्स${left.length ? `, ${rangeText(left, 'hi')} अभी बाकी हैं` : ''}।`), tone: 'normal' }
   }
 
   // Save
   if (it.cmd === 'save' && !changed.length) {
-    if (left.length) return { ms, msg: b(`${rangeText(left, 'en')} still need marks.`, `${rangeText(left, 'hi')} के अंक बाकी हैं।`), tone: 'warn' }
-    if (e.saved) return { ms, msg: b(`Roll ${roll} is already saved.`, `रोल ${roll} पहले ही सेव है।`), tone: 'normal' }
+    if (left.length) return { ms, msg: b(`${rangeText(left, 'en')} still need marks. What did they get?`, `${rangeText(left, 'hi')} के मार्क्स अभी बाकी हैं। कितने आए?`), tone: 'warn' }
+    if (e.saved) return { ms, msg: b(`Roll ${roll} is already saved.`, `रोल ${roll} पहले ही सेव हो चुका है।`), tone: 'normal' }
     const prevHash = ms.log.length ? ms.log[ms.log.length - 1].hash : '00000000'
     const at = new Date().toISOString()
     const body: Omit<LogEntry, 'hash'> = {
@@ -372,21 +397,21 @@ export function marksRespond(ms0: MarksState, paper: Paper, raw: string): MarksR
     return {
       ms,
       msg: nxt !== null
-        ? b(`Saved roll ${roll}: ${fmt(tot)}. Next, roll ${nxt}, ${studentName(nxt)}.`, `रोल ${roll} सेव: ${fmt(tot)}। अगला, रोल ${nxt}, ${studentName(nxt)}।`)
-        : b(`Saved roll ${roll}: ${fmt(tot)}. All copies are done.`, `रोल ${roll} सेव: ${fmt(tot)}। सभी कॉपियाँ पूरी।`),
+        ? b(`Saved roll ${roll}: ${fmt(tot)}. Next up, roll ${nxt}, ${studentName(nxt)}.`, `रोल ${roll} सेव, ${fmt(tot)} मार्क्स। अब रोल ${nxt}, ${studentName(nxt)} की कॉपी।`)
+        : b(`Saved roll ${roll}: ${fmt(tot)}. That was the last copy! Say “class report” to see how everyone did.`, `रोल ${roll} सेव, ${fmt(tot)} मार्क्स। यह आख़िरी कॉपी थी! “क्लास रिपोर्ट” बोलिए, देखते हैं सबने कैसा किया।`),
       tone: 'done',
     }
   }
   if (it.cmd === 'reject' && ms0.awaiting?.kind === 'save') {
-    return { ms: { ...ms, awaiting: null }, msg: b('Okay, not saved. Say the mark to change, like "Q3 do".', 'ठीक है, सेव नहीं किया। जो बदलना है बोलें, जैसे "Q3 दो"।'), tone: 'normal' }
+    return { ms: { ...ms, awaiting: null }, msg: b('Okay, not saved yet. Which mark should I change?', 'ठीक है, अभी सेव नहीं किया। कौन-सा मार्क बदलना है?'), tone: 'normal' }
   }
 
   if (!changed.length) {
     if (it.items.some(x => x.kind === 'roll')) {
       const done = list.length - left.length
-      return { ms, msg: b(`Roll ${roll}, ${studentName(roll)}.${done ? ` ${done} of ${list.length} marked.` : ''}`, `रोल ${roll}, ${studentName(roll)}।${done ? ` ${list.length} में से ${done} के अंक आ गए।` : ''}`), tone: 'normal' }
+      return { ms, msg: b(`Okay, roll ${roll}, ${studentName(roll)}.${done ? ` ${done} of ${list.length} questions are marked already.` : ' Go ahead with the marks.'}`, `ठीक है, रोल ${roll}, ${studentName(roll)}।${done ? ` ${list.length} में से ${done} सवालों के मार्क्स आ चुके हैं।` : ' मार्क्स बोलिए।'}`), tone: 'normal' }
     }
-    return { ms, msg: b('Say the marks, like "Q1 do, Q2 saadhe teen", or "help".', 'अंक बोलें, जैसे "Q1 दो, Q2 साढ़े तीन", या "मदद"।'), tone: 'warn' }
+    return { ms, msg: b("Sorry, I didn't catch the marks. Try it like “Q1 do, Q2 saadhe teen”.", 'माफ़ कीजिए, मार्क्स समझ नहीं आए। ऐसे बोलिए: “Q1 दो, Q2 साढ़े तीन”।'), tone: 'warn' }
   }
 
   // Confirm what was heard, then read back when the copy is complete.
@@ -396,12 +421,12 @@ export function marksRespond(ms0: MarksState, paper: Paper, raw: string): MarksR
     const rb = readBack(paper, roll, e)
     return { ms, msg: b(`${heard}. ${rb.en}`, `${heard}। ${rb.hi}`), tone: 'ask' }
   }
-  return { ms, msg: b(`${heard}. ${rangeText(left, 'en')} left.`, `${heard}। ${rangeText(left, 'hi')} बाकी।`), tone: 'normal' }
+  return { ms, msg: b(`Got it: ${heard}. ${rangeText(left, 'en')} left.`, `ठीक है: ${heard}। ${rangeText(left, 'hi')} बाकी।`), tone: 'normal' }
 }
 
 export function classReport(ms: MarksState, paper: Paper): { msg: Bilingual; tone: 'normal' | 'warn' } {
   const saved = Object.values(ms.copies).filter(c => c.saved)
-  if (!saved.length) return { msg: b('No copies saved yet.', 'अभी कोई कॉपी सेव नहीं हुई।'), tone: 'warn' }
+  if (!saved.length) return { msg: b("No copies are saved yet, so there's nothing to report. Let's start with roll 1.", 'अभी कोई कॉपी सेव नहीं हुई, तो रिपोर्ट नहीं बन सकती। रोल 1 से शुरू करते हैं।'), tone: 'warn' }
   const stats = questionStats(ms, paper)
   // A question everyone got fully right is never "weakest", even when it ties.
   const weak = stats.filter(s => s.pct < 100).sort((a, b) => a.pct - b.pct).slice(0, 2)
@@ -410,8 +435,8 @@ export function classReport(ms: MarksState, paper: Paper): { msg: Bilingual; ton
   const copies = (n: number) => (n === 1 ? '1 copy' : `${n} copies`)
   return {
     msg: b(
-      `${copies(saved.length)} saved, class average ${avg.toFixed(1)} out of ${max}. ${weak.length ? `Weakest: ${weak.map(w => `Q${w.n} (${Math.round(w.pct)}%, chapter ${w.chapter})`).join(' and ')}.` : 'Every question got full marks.'}`,
-      `${saved.length} कॉपियाँ सेव, कक्षा औसत ${max} में से ${avg.toFixed(1)}। ${weak.length ? `सबसे कमज़ोर: ${weak.map(w => `Q${w.n} (${Math.round(w.pct)}%, अध्याय ${w.chapter})`).join(' और ')}।` : 'हर प्रश्न में पूरे अंक मिले।'}`),
+      `${copies(saved.length)} saved, class average ${avg.toFixed(1)} out of ${max}. ${weak.length ? `The class found ${weak.map(w => `Q${w.n} (${Math.round(w.pct)}%, chapter ${w.chapter})`).join(' and ')} hardest, so those may need another go in class.` : 'Everyone got full marks on every question. Great work!'}`,
+      `${saved.length} कॉपियाँ सेव, क्लास का औसत ${max} में से ${avg.toFixed(1)}। ${weak.length ? `सबसे ज़्यादा दिक्कत ${weak.map(w => `Q${w.n} (${Math.round(w.pct)}%, चैप्टर ${w.chapter})`).join(' और ')} में हुई, इन्हें क्लास में एक बार और करवा सकते हैं।` : 'हर सवाल में सबको पूरे मार्क्स मिले। बहुत बढ़िया!'}`),
     tone: 'normal',
   }
 }

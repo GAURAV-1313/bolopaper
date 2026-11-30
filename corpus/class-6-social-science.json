@@ -1,0 +1,548 @@
+{
+ "classLevel": 6,
+ "subject": "social-science",
+ "subjectLabel": {
+  "en": "Social Science",
+  "hi": "सामाजिक विज्ञान"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": {
+    "en": "What, Where, How and When?",
+    "hi": "क्या, कहाँ, कैसे और कब?"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-6-social-science-c1-m1",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which period is called 'prehistoric' because people did not use writing then?",
+    "hi": "किस काल को 'प्रागैतिहासिक' कहा जाता है क्योंकि उस समय लोग लिखित स्रोतों का उपयोग नहीं करते थे?"
+   },
+   "answer": {
+    "en": "The period before the use of writing",
+    "hi": "लिखाई के उपयोग से पहले का काल"
+   },
+   "options": [
+    {
+     "en": "The period before the use of writing",
+     "hi": "लिखाई के उपयोग से पहले का काल"
+    },
+    {
+     "en": "The period after the invention of printing",
+     "hi": "मुद्रण के आविष्कार के बाद का काल"
+    },
+    {
+     "en": "The period after Independence",
+     "hi": "स्वतंत्रता के बाद का काल"
+    },
+    {
+     "en": "The period of modern machines",
+     "hi": "आधुनिक मशीनों का काल"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-m2",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which of the following is a source used by historians to study the past?",
+    "hi": "अतीत का अध्ययन करने के लिए इतिहासकारों द्वारा उपयोग किया जाने वाला स्रोत कौन-सा है?"
+   },
+   "answer": {
+    "en": "Coins",
+    "hi": "सिक्के"
+   },
+   "options": [
+    {
+     "en": "Coins",
+     "hi": "सिक्के"
+    },
+    {
+     "en": "Television advertisements",
+     "hi": "टेलीविजन विज्ञापन"
+    },
+    {
+     "en": "Mobile phone apps",
+     "hi": "मोबाइल फोन ऐप्स"
+    },
+    {
+     "en": "Plastic toys",
+     "hi": "प्लास्टिक के खिलौने"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-m3",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Why was the North-West region important in ancient times?",
+    "hi": "प्राचीन समय में उत्तर-पश्चिमी क्षेत्र महत्वपूर्ण क्यों था?"
+   },
+   "answer": {
+    "en": "It was a route for people, goods and ideas entering the subcontinent",
+    "hi": "यह उपमहाद्वीप में लोगों, वस्तुओं और विचारों के आने का मार्ग था"
+   },
+   "options": [
+    {
+     "en": "It was a route for people, goods and ideas entering the subcontinent",
+     "hi": "यह उपमहाद्वीप में लोगों, वस्तुओं और विचारों के आने का मार्ग था"
+    },
+    {
+     "en": "It had the highest mountain peak in India",
+     "hi": "यहाँ भारत की सबसे ऊँची पर्वत चोटी थी"
+    },
+    {
+     "en": "It was the only place with rainfall",
+     "hi": "यह केवल वर्षा वाला स्थान था"
+    },
+    {
+     "en": "It had no rivers at all",
+     "hi": "यहाँ कोई नदी नहीं थी"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-m4",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "The system of counting years before and after the birth of Jesus Christ is commonly used to arrange dates in history. What is it called?",
+    "hi": "यीशु मसीह के जन्म से पहले और बाद के वर्षों को गिनने की प्रणाली, जिसका उपयोग इतिहास में तिथियों को क्रमबद्ध करने के लिए किया जाता है, क्या कहलाती है?"
+   },
+   "answer": {
+    "en": "BCE and CE",
+    "hi": "ईसा पूर्व और ईसा पश्चात"
+   },
+   "options": [
+    {
+     "en": "BCE and CE",
+     "hi": "ईसा पूर्व और ईसा पश्चात"
+    },
+    {
+     "en": "Kilometre and metre",
+     "hi": "किलोमीटर और मीटर"
+    },
+    {
+     "en": "Decimal and fraction",
+     "hi": "दशमलव और भिन्न"
+    },
+    {
+     "en": "Latitude and longitude",
+     "hi": "अक्षांश और देशांतर"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-m5",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which one of the following helps historians understand what people ate, wore or used in the past?",
+    "hi": "निम्न में से कौन-सी चीज़ इतिहासकारों को यह समझने में मदद करती है कि लोग अतीत में क्या खाते, पहनते या उपयोग करते थे?"
+   },
+   "answer": {
+    "en": "Paintings and sculptures",
+    "hi": "चित्रकला और मूर्तियाँ"
+   },
+   "options": [
+    {
+     "en": "Paintings and sculptures",
+     "hi": "चित्रकला और मूर्तियाँ"
+    },
+    {
+     "en": "Weather forecast",
+     "hi": "मौसम पूर्वानुमान"
+    },
+    {
+     "en": "Video games",
+     "hi": "वीडियो गेम"
+    },
+    {
+     "en": "Road maps today only",
+     "hi": "केवल आज के सड़क मानचित्र"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-m6",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which of these is a major reason why historians are careful about the places where remains are found?",
+    "hi": "इनमें से कौन-सा कारण है कि इतिहासकार अवशेषों के मिलने के स्थानों के बारे में सावधानी बरतते हैं?"
+   },
+   "answer": {
+    "en": "The place helps show how people lived and moved in the past",
+    "hi": "स्थान यह दिखाने में मदद करता है कि लोग अतीत में कैसे रहते और कैसे चलते-फिरते थे"
+   },
+   "options": [
+    {
+     "en": "The place helps show how people lived and moved in the past",
+     "hi": "स्थान यह दिखाने में मदद करता है कि लोग अतीत में कैसे रहते और कैसे चलते-फिरते थे"
+    },
+    {
+     "en": "The place tells the price of everything today",
+     "hi": "स्थान आज हर चीज़ की कीमत बताता है"
+    },
+    {
+     "en": "The place decides the weather of the future",
+     "hi": "स्थान भविष्य के मौसम का निर्णय करता है"
+    },
+    {
+     "en": "The place changes the language spoken now",
+     "hi": "स्थान वर्तमान में बोली जाने वाली भाषा बदल देता है"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-s1",
+   "chapter": 1,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "What do historians mean by the 'past'? Mention two kinds of evidence they use to study it.",
+    "hi": "इतिहासकार 'अतीत' से क्या समझते हैं? उसका अध्ययन करने के लिए वे किन दो प्रकार के साक्ष्यों का उपयोग करते हैं?"
+   },
+   "answer": {
+    "en": "The past means the time that has already gone by. Historians study it using sources such as inscriptions, coins, tools, buildings, and manuscripts.",
+    "hi": "अतीत से आशय वह समय है जो बीत चुका है। इतिहासकारों ने शिलालेख, सिक्के, औज़ार, इमारतें और पांडुलिपियाँ जैसे स्रोतों से इसका अध्ययन करते हैं."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark: Defines the meaning of the past correctly.",
+      "hi": "1 अंक: अतीत का सही अर्थ बताता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Gives any two suitable sources used by historians.",
+      "hi": "1 अंक: इतिहासकारों द्वारा उपयोग किए जाने वाले कोई भी दो उपयुक्त स्रोत बताता है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-s2",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Why is it difficult to know about the lives of ordinary people in ancient times?",
+    "hi": "प्राचीन समय में सामान्य लोगों के जीवन के बारे में जानना कठिन क्यों है?"
+   },
+   "answer": {
+    "en": "It is difficult because ordinary people left fewer written records than kings or important rulers. Historians often have to depend on indirect evidence like tools, pottery, or remains of houses to understand their lives.",
+    "hi": "यह कठिन इसलिए है क्योंकि सामान्य लोगों ने राजाओं या महत्वपूर्ण शासकों की तुलना में कम लिखित अभिलेख छोड़े। इतिहासकारों को उनके जीवन को समझने के लिए प्रायः औज़ार, मिट्टी के बर्तन या घरों के अवशेष जैसे अप्रत्यक्ष साक्ष्यों पर निर्भर रहना पड़ता है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark: Explains that ordinary people left fewer written records.",
+      "hi": "1 अंक: बताता है कि सामान्य लोगों ने कम लिखित अभिलेख छोड़े."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Mentions indirect evidence used by historians.",
+      "hi": "1 अंक: इतिहासकारों द्वारा उपयोग किए जाने वाले अप्रत्यक्ष साक्ष्यों का उल्लेख करता है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-s3",
+   "chapter": 1,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "How do dates and places help in writing history?",
+    "hi": "इतिहास लिखने में तिथियाँ और स्थान कैसे मदद करते हैं?"
+   },
+   "answer": {
+    "en": "Dates help historians arrange events in the correct order and understand which event happened earlier or later. Places help them locate where events took place and study the connections between different regions and people.",
+    "hi": "तिथियाँ इतिहासकारों को घटनाओं को सही क्रम में रखने और यह समझने में मदद करती हैं कि कौन-सी घटना पहले या बाद में हुई। स्थान उन्हें यह पता लगाने में मदद करते हैं कि घटनाएँ कहाँ हुईं और विभिन्न क्षेत्रों तथा लोगों के बीच क्या संबंध थे."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark: Explains the use of dates in ordering events.",
+      "hi": "1 अंक: घटनाओं को क्रम में रखने में तिथियों के उपयोग को समझाता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Explains the use of places in locating and understanding events.",
+      "hi": "1 अंक: घटनाओं के स्थान और उनके संबंध समझने में स्थान के उपयोग को बताता है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-n1",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A family tree has 3 generations: grandparents, parents and children. If each generation is counted as 1 step, how many steps are there from grandparents to children?",
+    "hi": "एक वंश वृक्ष में 3 पीढ़ियाँ हैं: दादा-दादी, माता-पिता और बच्चे। यदि प्रत्येक पीढ़ी को 1 चरण माना जाए, तो दादा-दादी से बच्चों तक कितने चरण होंगे?"
+   },
+   "answer": {
+    "en": "There are 2 steps from grandparents to children: grandparents to parents, and parents to children.",
+    "hi": "दादा-दादी से बच्चों तक 2 चरण होंगे: दादा-दादी से माता-पिता, और माता-पिता से बच्चे."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark: Identifies the correct count of steps as 2.",
+      "hi": "1 अंक: सही संख्या 2 बताता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Shows the relation across the generations.",
+      "hi": "1 अंक: पीढ़ियों के बीच संबंध को दर्शाता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Gives the final answer clearly.",
+      "hi": "1 अंक: अंतिम उत्तर स्पष्ट रूप से देता है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-n2",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A historian has 5 coins, 3 potsherds and 2 inscriptions from one site. How many total pieces of evidence are there?",
+    "hi": "एक इतिहासकार के पास एक स्थल से 5 सिक्के, 3 मिट्टी के बर्तन के टुकड़े और 2 शिलालेख हैं। कुल कितने साक्ष्य हैं?"
+   },
+   "answer": {
+    "en": "Total pieces of evidence = 5 + 3 + 2 = 10.",
+    "hi": "कुल साक्ष्य = 5 + 3 + 2 = 10."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark: Writes the correct addition formula.",
+      "hi": "1 अंक: सही जोड़ का सूत्र लिखता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Substitutes the given numbers correctly.",
+      "hi": "1 अंक: दिए गए अंकों को सही तरह रखता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Gives the final total as 10.",
+      "hi": "1 अंक: अंतिम उत्तर 10 देता है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-n3",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A timeline shows events marked at years 2000 BCE, 1500 BCE and 500 BCE. How many years are there between 2000 BCE and 500 BCE?",
+    "hi": "एक समयरेखा में 2000 BCE, 1500 BCE और 500 BCE के वर्ष अंकित हैं। 2000 BCE और 500 BCE के बीच कितने वर्ष हैं?"
+   },
+   "answer": {
+    "en": "The difference is 1500 years.",
+    "hi": "अंतर 1500 वर्ष है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark: States that the time gap is found by subtraction.",
+      "hi": "1 अंक: बताता है कि समयांतर घटाव से निकाला जाता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Substitutes 2000 - 500 correctly.",
+      "hi": "1 अंक: 2000 - 500 को सही ढंग से रखता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Gives the answer 1500 years with unit.",
+      "hi": "1 अंक: 1500 वर्ष उत्तर इकाई सहित देता है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-l1",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Explain how historians use different kinds of sources to learn about ancient India.",
+    "hi": "बताइए कि इतिहासकार प्राचीन भारत के बारे में जानने के लिए विभिन्न प्रकार के स्रोतों का उपयोग कैसे करते हैं."
+   },
+   "answer": {
+    "en": "Historians use many kinds of sources to study ancient India. They read inscriptions and manuscripts to get written information, and they also study coins, tools, pottery, buildings and sculptures as material evidence. These sources help them learn about rulers, trade, religion, languages and the daily lives of people. By comparing different sources, historians can form a more complete and reliable picture of the past.",
+    "hi": "इतिहासकार प्राचीन भारत का अध्ययन करने के लिए कई प्रकार के स्रोतों का उपयोग करते हैं। वे लिखित जानकारी के लिए शिलालेख और पांडुलिपियाँ पढ़ते हैं, तथा सिक्कों, औज़ारों, मिट्टी के बर्तनों, भवनों और मूर्तियों जैसे भौतिक साक्ष्यों का भी अध्ययन करते हैं। इन स्रोतों से उन्हें शासकों, व्यापार, धर्म, भाषाओं और लोगों के दैनिक जीवन के बारे में जानकारी मिलती है। विभिन्न स्रोतों की तुलना करके इतिहासकार अतीत की अधिक पूर्ण और विश्वसनीय तस्वीर बनाते हैं."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark: Mentions written sources such as inscriptions/manuscripts.",
+      "hi": "1 अंक: शिलालेख/पांडुलिपि जैसे लिखित स्रोतों का उल्लेख करता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Mentions material sources such as coins, tools, pottery, buildings or sculptures.",
+      "hi": "1 अंक: सिक्के, औज़ार, मिट्टी के बर्तन, भवन या मूर्तियों जैसे भौतिक स्रोतों का उल्लेख करता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Explains what these sources reveal about the past.",
+      "hi": "1 अंक: बताता है कि ये स्रोत अतीत के बारे में क्या बताते हैं."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: States that comparing sources makes history more reliable or complete.",
+      "hi": "1 अंक: बताता है कि स्रोतों की तुलना से इतिहास अधिक विश्वसनीय या पूर्ण बनता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Response is organised and relevant to the question.",
+      "hi": "1 अंक: उत्तर सुव्यवस्थित और प्रश्न से संबंधित है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-6-social-science-c1-l2",
+   "chapter": 1,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "Why is it important to know the location of ancient places in history? Give examples of what location can tell us.",
+    "hi": "इतिहास में प्राचीन स्थानों की स्थिति जानना क्यों महत्वपूर्ण है? बताइए कि स्थान हमें क्या-क्या जानकारी दे सकता है."
+   },
+   "answer": {
+    "en": "Knowing the location of ancient places is important because place helps us understand how people lived and interacted. For example, sites near rivers may show settlement, farming and transport, while places on routes across mountains or deserts may show trade and movement of people. Location also helps historians understand why certain places became important centres of power, religion or commerce. It connects events to geography and makes the study of history clearer.",
+    "hi": "प्राचीन स्थानों की स्थिति जानना महत्वपूर्ण है क्योंकि स्थान हमें यह समझने में मदद करता है कि लोग कैसे रहते थे और आपस में कैसे संपर्क करते थे। उदाहरण के लिए, नदियों के पास के स्थल बसावट, खेती और परिवहन दिखा सकते हैं, जबकि पहाड़ों या रेगिस्तानों के मार्गों पर स्थित स्थान व्यापार और लोगों की आवाजाही दिखा सकते हैं। स्थान इतिहासकारों को यह भी समझने में मदद करता है कि कुछ स्थान शक्ति, धर्म या व्यापार के महत्वपूर्ण केंद्र क्यों बने। यह घटनाओं को भूगोल से जोड़ता है और इतिहास के अध्ययन को अधिक स्पष्ट बनाता है."
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark: Explains that location helps understand settlement and interaction.",
+      "hi": "1 अंक: बताता है कि स्थान बसावट और संपर्क समझने में मदद करता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Gives one or more examples such as rivers, trade routes, mountains or deserts.",
+      "hi": "1 अंक: नदियाँ, व्यापार मार्ग, पहाड़ या रेगिस्तान जैसे उदाहरण देता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Explains how location can show importance of a place.",
+      "hi": "1 अंक: बताता है कि स्थान किसी जगह के महत्व को कैसे दर्शाता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Connects history with geography clearly.",
+      "hi": "1 अंक: इतिहास को भूगोल से स्पष्ट रूप से जोड़ता है."
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark: Answer is coherent and relevant.",
+      "hi": "1 अंक: उत्तर सुसंगत और प्रश्न से संबंधित है."
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

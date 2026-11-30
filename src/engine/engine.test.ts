@@ -136,11 +136,23 @@ describe('conversation', () => {
   it('never offers a chapter 4 numerical, because the pack has none', () => {
     let s = run('class 8 science chapter 4 and 5, 2 mcq 1 short, english')
     s = respond(s, 'replace Q1 with a numerical from chapter 4')
-    expect(last(s)).toMatch(/No unused numerical question left in chapter 4/)
+    expect(last(s)).toMatch(/run out of numericals for chapter 4/)
   })
   it('answers in Hindi when spoken to in Hinglish', () => {
     let s = run('class 8 science chapter 5, 2 mcq, english')
     s = respond(s, 'Q1 ko thoda aasaan karo')
     expect(s.replyLang).toBe('hi')
+  })
+})
+
+describe('adding several at once', () => {
+  it('reads the count before "aur" / "more"', () => {
+    const p = (t: string) => parse(t, { hasPaper: true })
+    expect(p('do aur MCQ add karo')).toMatchObject({ kind: 'add', type: 'mcq', count: 2 })
+    expect(p('2 aur MCQ add karo')).toMatchObject({ kind: 'add', count: 2 })
+    expect(p('add two more MCQs')).toMatchObject({ kind: 'add', count: 2 })
+    expect(p('teen aur short jodo')).toMatchObject({ kind: 'add', type: 'short', count: 3 })
+    expect(p('ek aur MCQ jodo')).toMatchObject({ kind: 'add', count: 1 })
+    expect(p('add 2 short questions')).toMatchObject({ kind: 'add', type: 'short', count: 2 })
   })
 })

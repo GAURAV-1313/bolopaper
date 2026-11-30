@@ -1,0 +1,566 @@
+{
+ "classLevel": 7,
+ "subject": "maths",
+ "subjectLabel": {
+  "en": "Mathematics",
+  "hi": "गणित"
+ },
+ "chapters": [
+  {
+   "n": 2,
+   "title": {
+    "en": "Fractions and Decimals",
+    "hi": "भिन्न और दशमलव"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-7-maths-c2-m1",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of the following is a proper fraction?",
+    "hi": "निम्नलिखित में से कौन-सा एक उचित भिन्न है?"
+   },
+   "answer": {
+    "en": "3/5",
+    "hi": "3/5"
+   },
+   "options": [
+    {
+     "en": "7/4",
+     "hi": "7/4"
+    },
+    {
+     "en": "3/5",
+     "hi": "3/5"
+    },
+    {
+     "en": "9/9",
+     "hi": "9/9"
+    },
+    {
+     "en": "11/6",
+     "hi": "11/6"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-m2",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "What is 0.5 written as a fraction in simplest form?",
+    "hi": "0.5 को सरलतम रूप में भिन्न के रूप में कैसे लिखेंगे?"
+   },
+   "answer": {
+    "en": "1/2",
+    "hi": "1/2"
+   },
+   "options": [
+    {
+     "en": "1/5",
+     "hi": "1/5"
+    },
+    {
+     "en": "5/10",
+     "hi": "5/10"
+    },
+    {
+     "en": "1/2",
+     "hi": "1/2"
+    },
+    {
+     "en": "2/5",
+     "hi": "2/5"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-m3",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which fraction is equal to 0.25?",
+    "hi": "कौन-सा भिन्न 0.25 के बराबर है?"
+   },
+   "answer": {
+    "en": "1/4",
+    "hi": "1/4"
+   },
+   "options": [
+    {
+     "en": "1/2",
+     "hi": "1/2"
+    },
+    {
+     "en": "1/4",
+     "hi": "1/4"
+    },
+    {
+     "en": "2/5",
+     "hi": "2/5"
+    },
+    {
+     "en": "3/10",
+     "hi": "3/10"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-m4",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "What is the decimal form of 7/10?",
+    "hi": "7/10 का दशमलव रूप क्या है?"
+   },
+   "answer": {
+    "en": "0.7",
+    "hi": "0.7"
+   },
+   "options": [
+    {
+     "en": "0.07",
+     "hi": "0.07"
+    },
+    {
+     "en": "0.7",
+     "hi": "0.7"
+    },
+    {
+     "en": "7.0",
+     "hi": "7.0"
+    },
+    {
+     "en": "0.17",
+     "hi": "0.17"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-m5",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which of the following is the greatest?",
+    "hi": "निम्नलिखित में से कौन-सा सबसे बड़ा है?"
+   },
+   "answer": {
+    "en": "3/4",
+    "hi": "3/4"
+   },
+   "options": [
+    {
+     "en": "3/4",
+     "hi": "3/4"
+    },
+    {
+     "en": "5/8",
+     "hi": "5/8"
+    },
+    {
+     "en": "2/3",
+     "hi": "2/3"
+    },
+    {
+     "en": "7/10",
+     "hi": "7/10"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-m6",
+   "chapter": 2,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "What is 2/5 + 1/10?",
+    "hi": "2/5 + 1/10 कितना है?"
+   },
+   "answer": {
+    "en": "1/2",
+    "hi": "1/2"
+   },
+   "options": [
+    {
+     "en": "3/10",
+     "hi": "3/10"
+    },
+    {
+     "en": "1/2",
+     "hi": "1/2"
+    },
+    {
+     "en": "2/15",
+     "hi": "2/15"
+    },
+    {
+     "en": "3/5",
+     "hi": "3/5"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-s1",
+   "chapter": 2,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Write the decimal form of 3/10 and 3/100.",
+    "hi": "3/10 और 3/100 का दशमलव रूप लिखिए।"
+   },
+   "answer": {
+    "en": "3/10 = 0.3 and 3/100 = 0.03.",
+    "hi": "3/10 = 0.3 और 3/100 = 0.03।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing 3/10 = 0.3 correctly.",
+      "hi": "3/10 = 0.3 सही लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing 3/100 = 0.03 correctly.",
+      "hi": "3/100 = 0.03 सही लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-s2",
+   "chapter": 2,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Arrange 1/2, 1/4, and 3/4 in ascending order.",
+    "hi": "1/2, 1/4 और 3/4 को आरोही क्रम में लिखिए।"
+   },
+   "answer": {
+    "en": "The ascending order is 1/4, 1/2, 3/4.",
+    "hi": "आरोही क्रम है 1/4, 1/2, 3/4।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for comparing the fractions correctly.",
+      "hi": "भिन्नों की सही तुलना करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing the correct ascending order.",
+      "hi": "सही आरोही क्रम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-s3",
+   "chapter": 2,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Convert 1.25 into a fraction in simplest form.",
+    "hi": "1.25 को सरलतम रूप में भिन्न में बदलिए।"
+   },
+   "answer": {
+    "en": "1.25 = 125/100 = 5/4.",
+    "hi": "1.25 = 125/100 = 5/4।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for converting the decimal to 125/100.",
+      "hi": "दशमलव को 125/100 में बदलने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for simplifying it to 5/4.",
+      "hi": "इसे 5/4 में सरल करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-n1",
+   "chapter": 2,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A ribbon of length 2.5 m is cut from a 5 m roll. What fraction of the roll is used?",
+    "hi": "5 m के एक रोल में से 2.5 m लंबा रिबन काटा गया। रोल का कितना भिन्न भाग उपयोग हुआ?"
+   },
+   "answer": {
+    "en": "Fraction used = 2.5/5 = 1/2. So, half of the roll is used.",
+    "hi": "उपयोग किया गया भिन्न भाग = 2.5/5 = 1/2। इसलिए रोल का आधा भाग उपयोग हुआ।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing the correct formula: used length / total length.",
+      "hi": "सही सूत्र लिखने के लिए 1 अंक: उपयोग लंबाई / कुल लंबाई।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for substituting 2.5/5 correctly.",
+      "hi": "2.5/5 सही रखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the final answer 1/2 with no unit needed.",
+      "hi": "अंतिम उत्तर 1/2 के लिए 1 अंक। इकाई आवश्यक नहीं।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-n2",
+   "chapter": 2,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "Find the sum of 2/3 and 1/6.",
+    "hi": "2/3 और 1/6 का योग ज्ञात कीजिए।"
+   },
+   "answer": {
+    "en": "2/3 + 1/6 = 4/6 + 1/6 = 5/6.",
+    "hi": "2/3 + 1/6 = 4/6 + 1/6 = 5/6।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for converting to a common denominator.",
+      "hi": "समान हर करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for adding the numerators correctly.",
+      "hi": "अंशों को सही जोड़ने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the correct final answer 5/6.",
+      "hi": "सही अंतिम उत्तर 5/6 के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-l1",
+   "chapter": 2,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Explain how to compare 3/5 and 4/7, and then state which is greater.",
+    "hi": "3/5 और 4/7 की तुलना कैसे करेंगे, यह समझाइए और फिर बताइए कि कौन-सा बड़ा है।"
+   },
+   "answer": {
+    "en": "To compare 3/5 and 4/7, take the LCM of 5 and 7, which is 35. Convert them: 3/5 = 21/35 and 4/7 = 20/35. Since 21/35 > 20/35, 3/5 is greater than 4/7.",
+    "hi": "3/5 और 4/7 की तुलना करने के लिए 5 और 7 का LCM 35 लेते हैं। फिर 3/5 = 21/35 और 4/7 = 20/35 लिखते हैं। क्योंकि 21/35 > 20/35 है, इसलिए 3/5, 4/7 से बड़ा है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for choosing a correct common denominator method.",
+      "hi": "सही सामान्य हर विधि चुनने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for converting both fractions correctly.",
+      "hi": "दोनों भिन्नों को सही रूप में बदलने के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "2 marks for comparing and concluding that 3/5 is greater.",
+      "hi": "तुलना करके यह निष्कर्ष निकालने के लिए 2 अंक कि 3/5 बड़ा है।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-l2",
+   "chapter": 2,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "A jar contains 2.4 L of juice. Rohan drinks 0.75 L. How much juice is left? Show the steps clearly.",
+    "hi": "एक जार में 2.4 L जूस है। रोहन 0.75 L जूस पीता है। कितना जूस बचा? चरण स्पष्ट रूप से लिखिए।"
+   },
+   "answer": {
+    "en": "Juice left = 2.4 - 0.75 = 1.65 L. So, 1.65 L of juice is left.",
+    "hi": "बचा हुआ जूस = 2.4 - 0.75 = 1.65 L। इसलिए 1.65 L जूस बचा है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for writing the correct subtraction operation.",
+      "hi": "सही घटाव क्रिया लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2 marks for aligning decimals and subtracting correctly.",
+      "hi": "दशमलव को सही से मिलाकर घटाने के लिए 2 अंक।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "2 marks for the correct final answer 1.65 L with unit.",
+      "hi": "इकाई सहित सही अंतिम उत्तर 1.65 L के लिए 2 अंक।"
+     },
+     "marks": 2
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-n3",
+   "chapter": 2,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A bottle contains 3.6 L of water. If 1.85 L is used, how much water is left in the bottle?",
+    "hi": "एक बोतल में 3.6 L पानी है। यदि 1.85 L पानी उपयोग हो जाता है, तो बोतल में कितना पानी बचता है?"
+   },
+   "answer": {
+    "en": "Water left = 3.6 L - 1.85 L = 1.75 L.",
+    "hi": "बचा हुआ पानी = 3.6 L - 1.85 L = 1.75 L।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Write the subtraction needed: 3.6 - 1.85.",
+      "hi": "आवश्यक घटाव लिखें: 3.6 - 1.85।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Subtract the decimal numbers correctly.",
+      "hi": "दशमलव संख्याओं को सही तरीके से घटाएँ।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "The amount of water left is 1.75 L.",
+      "hi": "बचा हुआ पानी 1.75 L है।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-7-maths-c2-l3",
+   "chapter": 2,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "A trader has 4.5 kg of rice. He sells 1 3/4 kg in the morning and 0.85 kg in the evening. How much rice is left? Show all steps clearly.",
+    "hi": "एक व्यापारी के पास 4.5 kg चावल है। वह सुबह 1 3/4 kg और शाम को 0.85 kg चावल बेचता है। उसके पास कितना चावल बचता है? सभी चरण स्पष्ट रूप से दिखाइए।"
+   },
+   "answer": {
+    "en": "First convert 1 3/4 to a decimal: 1 3/4 = 1.75 kg. Total sold = 1.75 kg + 0.85 kg = 2.60 kg. Rice left = 4.5 kg - 2.6 kg = 1.9 kg. So, 1.9 kg of rice is left.",
+    "hi": "पहले 1 3/4 को दशमलव में बदलें: 1 3/4 = 1.75 kg। कुल बेचा गया चावल = 1.75 kg + 0.85 kg = 2.60 kg। बचा हुआ चावल = 4.5 kg - 2.6 kg = 1.9 kg। इसलिए 1.9 kg चावल बचता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Convert the mixed fraction to a decimal: 1 3/4 = 1.75 kg.",
+      "hi": "मिश्रित भिन्न को दशमलव में बदलें: 1 3/4 = 1.75 kg।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Find the total amount sold: 1.75 + 0.85 = 2.60 kg.",
+      "hi": "कुल बेचा गया चावल ज्ञात करें: 1.75 + 0.85 = 2.60 kg।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Subtract from the original amount: 4.5 - 2.6 = 1.9 kg.",
+      "hi": "मूल मात्रा में से घटाएँ: 4.5 - 2.6 = 1.9 kg।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "State the final answer with unit: 1.9 kg.",
+      "hi": "अंतिम उत्तर इकाई सहित लिखें: 1.9 kg।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

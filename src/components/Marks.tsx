@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
-import { CLASS_NAME, copyTotal, entryOf, questionStats, ROSTER, studentName, toCSV, verifyLog, type MarksState } from '../engine/marks'
+import { classLabel, copyTotal, entryOf, questionStats, ROSTER, studentName, toCSV, verifyLog, type MarksState } from '../engine/marks'
+import { ClassList, ParentMessage } from './ClassTools'
 import { numbered, total, type Paper } from '../engine/paper'
 import { DownloadIcon } from './Icons'
+import type { Suggestion } from '../voice/evaluate'
 
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1))
 
@@ -9,9 +11,17 @@ interface Props {
   paper: Paper
   ms: MarksState
   onPick: (roll: number) => void
+  onRoster?: (names: string[], section: string) => void
+  onRemark?: (roll: number, text: string) => void
+  canCheck?: boolean
+  onCheck?: (file: File) => void
+  checking?: boolean
+  checkError?: string | null
+  suggestions?: Suggestion[]
 }
 
-export function MarksDesk({ paper, ms, onPick }: Props) {
+export function MarksDesk({ paper, ms, onPick, onRoster, onRemark, canCheck, onCheck, checking, checkError, suggestions }: Props) {
+  const [messageFor, setMessageFor] = useState<number | null>(null)
   const list = numbered(paper)
   const max = total(paper)
   const cur = ms.current
@@ -29,16 +39,17 @@ export function MarksDesk({ paper, ms, onPick }: Props) {
     const blob = new Blob(['﻿' + toCSV(ms, paper)], { type: 'text/csv;charset=utf-8' })
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = `marks-class-${CLASS_NAME}-v${paper.version}.csv`
+    a.download = `marks-class-${classLabel(paper.meta.classLevel)}-v${paper.version}.csv`
     a.click()
     URL.revokeObjectURL(a.href)
   }
 
   return (
     <div className="marks">
+      {onRoster && <ClassList classLevel={paper.meta.classLevel} onSave={onRoster} />}
       {/* Live count of saved copies (Mobbin 4c). */}
       <div className="marks-progress" aria-label="Copies saved">
-        <span><b>{savedCount} of {ROSTER.length}</b> copies saved, class {CLASS_NAME}{savedCount < ROSTER.length ? `. Next without marks: roll ${ROSTER.find(r => !ms.copies[r.roll]?.saved)?.roll}` : '. All copies done.'}</span>
+        <span><b>{savedCount} of {ROSTER.length}</b> copies saved, class {classLabel(paper.meta.classLevel)}{savedCount < ROSTER.length ? `. Next without marks: roll ${ROSTER.find(r => !ms.copies[r.roll]?.saved)?.roll}` : '. All copies done.'}</span>
         <span className="bar" aria-hidden><i style={{ width: `${(savedCount / ROSTER.length) * 100}%` }} /></span>
       </div>
       <section className="copy" aria-label={`Copy of roll ${cur}`}>
@@ -52,6 +63,12 @@ export function MarksDesk({ paper, ms, onPick }: Props) {
           </div>
           <div className="copy-total"><b>{fmt(tot)}</b><span>/ {max}</span></div>
         </header>
+        {e.saved && onRemark && messageFor !== cur && (
+          <button className="btn quiet parent-btn" onClick={() => setMessageFor(cur)}>Message {studentName(cur).split(' ')[0]}’s parent</button>
+        )}
+        {messageFor === cur && onRemark && (
+          <ParentMessage paper={paper} ms={ms} roll={cur} name={studentName(cur)} onRemark={onRemark} onClose={() => setMessageFor(null)} />
+        )}
         <ol className="cells">
           {list.map(x => {
             const m = e.values[x.item.uid]
@@ -77,11 +94,43 @@ export function MarksDesk({ paper, ms, onPick }: Props) {
         {e.words.length > 0 && (
           <p className="heard">Heard: {e.words.map((w, i) => <q key={i}>{w}</q>)}</p>
         )}
+
+        {/* Check from a photo: the app suggests, the teacher decides. */}
+        {onCheck && !e.saved && (
+          <div className="photo-check">
+            <label className={`btn quiet ${!canCheck || checking ? 'disabled' : ''}`}>
+              <input type="file" accept="image/*" capture="environment" hidden disabled={!canCheck || checking}
+                onChange={ev => { const f = ev.target.files?.[0]; ev.target.value = ''; if (f) onCheck(f) }} />
+              <span aria-hidden>📷</span><span>{checking ? 'Reading the handwriting…' : suggestions ? 'Check another photo' : 'Check a photo of this copy'}</span>
+            </label>
+            <span className="photo-hint">{canCheck ? 'It suggests marks from the answer key. You decide, and nothing is saved until you say “haan”.' : 'Photo checking is off: the server has no OpenAI or OpenRouter key, or its photo budget is used up. You can still say the marks.'}</span>
+          </div>
+        )}
+        {checkError && <p className="photo-err" role="alert">{checkError}</p>}
+        {suggestions && suggestions.length > 0 && (
+          <div className="suggested" aria-label="Marks suggested from the photo">
+            <p className="suggested-h">Suggested from the photo. To change one, say it: “Q3 saadhe teen”.</p>
+            <ol>
+              {suggestions.map(sg => {
+                const x = list.find(y => y.n === sg.n)
+                const now = x ? e.values[x.item.uid] : undefined
+                const changed = now !== undefined && !now.na && now.v !== sg.marks
+                return (
+                  <li key={sg.n} className={changed ? 'changed' : ''}>
+                    <b>Q{sg.n}</b>
+                    <span className="sg-m tnum">{changed ? <><s>{fmt(sg.marks)}</s> {fmt(now!.v as number)}</> : fmt(sg.marks)}<i>/{x ? fmt(x.item.marks) : ''}</i></span>
+                    <span className="sg-r">{sg.attempted ? sg.reason : `Not found on the sheet. ${sg.reason}`}{changed ? ' · changed by you' : ''}</span>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+        )}
       </section>
 
       <section className="sheet roster" aria-label="Marksheet">
         <div className="roster-head">
-          <h2>Marksheet, class {CLASS_NAME}</h2>
+          <h2>Marksheet, class {classLabel(paper.meta.classLevel)}</h2>
           <span>{savedCount} of {ROSTER.length} saved</span>
           <button className="btn quiet" onClick={download}><DownloadIcon /><span>Download for Excel</span></button>
         </div>
@@ -93,6 +142,7 @@ export function MarksDesk({ paper, ms, onPick }: Props) {
                 <th scope="col" className="col-name">Name</th>
                 {list.map(x => <th key={x.item.uid} scope="col" className={weakest.has(x.item.uid) ? 'weak' : ''}>Q{x.n}<small>/{fmt(x.item.marks)}</small></th>)}
                 <th scope="col">Total<small>/{max}</small></th>
+                <th scope="col" className="msg"><span className="sr-only">Parent message</span></th>
               </tr>
             </thead>
             <tbody>
@@ -104,6 +154,7 @@ export function MarksDesk({ paper, ms, onPick }: Props) {
                     <td className="col-name">{s.name}</td>
                     {list.map(x => { const m = ce?.values[x.item.uid]; return <td key={x.item.uid}>{m ? (m.na ? 'NA' : fmt(m.v)) : ''}</td> })}
                     <td className="tot">{ce ? fmt(copyTotal(ce)) : ''}{ce?.saved && <span className="tick" aria-label="saved"> ✓</span>}</td>
+                    <td className="msg">{ce?.saved && onRemark && <button className="row-msg" title="Message the parent" aria-label={`Message ${s.name}'s parent`} onClick={ev => { ev.stopPropagation(); onPick(s.roll); setMessageFor(s.roll) }}>✉</button>}</td>
                   </tr>
                 )
               })}
@@ -118,6 +169,7 @@ export function MarksDesk({ paper, ms, onPick }: Props) {
                     </td>
                   ))}
                   <td>{fmt(Object.values(ms.copies).filter(c => c.saved).reduce((a, c) => a + c.saved!.total, 0) / savedCount)}</td>
+                  <td />
                 </tr>
               </tfoot>
             )}
@@ -161,7 +213,7 @@ export function MarksheetPrint({ paper, ms }: { paper: Paper; ms: MarksState }) 
   const lastHash = ms.log[ms.log.length - 1]?.hash
   return (
     <article className="sheet ms-print" aria-label="Marksheet for printing">
-      <h1>Marksheet, class {CLASS_NAME}</h1>
+      <h1>Marksheet, class {classLabel(paper.meta.classLevel)}</h1>
       <p className="ms-sub">{paper.meta.school} · {paper.meta.title}, version {paper.version} · maximum {max} marks · {saved.length} of {ROSTER.length} copies saved</p>
       <div className="roster">
         <table>

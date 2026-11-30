@@ -1,0 +1,826 @@
+{
+ "classLevel": 2,
+ "subject": "english",
+ "subjectLabel": {
+  "en": "English",
+  "hi": "अंग्रेज़ी"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": {
+    "en": "Communication",
+    "hi": "संचार"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-2-english-c1-m1",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these is used to send a message by post?",
+    "hi": "इनमें से किसका उपयोग डाक द्वारा संदेश भेजने के लिए किया जाता है?"
+   },
+   "answer": {
+    "en": "Letter",
+    "hi": "पत्र"
+   },
+   "options": [
+    {
+     "en": "Letter",
+     "hi": "पत्र"
+    },
+    {
+     "en": "Ball",
+     "hi": "गेंद"
+    },
+    {
+     "en": "Spoon",
+     "hi": "चम्मच"
+    },
+    {
+     "en": "Pencil box",
+     "hi": "पेंसिल बॉक्स"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m2",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "What do we call speaking to someone face to face?",
+    "hi": "किसी से आमने-सामने बात करने को क्या कहते हैं?"
+   },
+   "answer": {
+    "en": "Talking",
+    "hi": "बोलना"
+   },
+   "options": [
+    {
+     "en": "Reading",
+     "hi": "पढ़ना"
+    },
+    {
+     "en": "Talking",
+     "hi": "बोलना"
+    },
+    {
+     "en": "Sleeping",
+     "hi": "सोना"
+    },
+    {
+     "en": "Writing",
+     "hi": "लिखना"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m3",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which tool can we use to talk to a person far away?",
+    "hi": "दूर बैठे व्यक्ति से बात करने के लिए हम किस साधन का उपयोग कर सकते हैं?"
+   },
+   "answer": {
+    "en": "Telephone",
+    "hi": "टेलीफोन"
+   },
+   "options": [
+    {
+     "en": "Television",
+     "hi": "टेलीविजन"
+    },
+    {
+     "en": "Telephone",
+     "hi": "टेलीफोन"
+    },
+    {
+     "en": "Chair",
+     "hi": "कुर्सी"
+    },
+    {
+     "en": "Book",
+     "hi": "किताब"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m4",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these is a picture message?",
+    "hi": "इनमें से कौन-सा चित्र संदेश है?"
+   },
+   "answer": {
+    "en": "Drawing",
+    "hi": "चित्रकारी"
+   },
+   "options": [
+    {
+     "en": "Drawing",
+     "hi": "चित्रकारी"
+    },
+    {
+     "en": "Raincoat",
+     "hi": "रेनकोट"
+    },
+    {
+     "en": "Bag",
+     "hi": "बैग"
+    },
+    {
+     "en": "Cup",
+     "hi": "कप"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m5",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "What should we do when we want someone to hear us clearly?",
+    "hi": "जब हम चाहते हैं कि कोई हमें साफ़-साफ़ सुने, तो हमें क्या करना चाहिए?"
+   },
+   "answer": {
+    "en": "Speak clearly",
+    "hi": "स्पष्ट बोलना"
+   },
+   "options": [
+    {
+     "en": "Shout softly",
+     "hi": "धीरे चिल्लाना"
+    },
+    {
+     "en": "Speak clearly",
+     "hi": "स्पष्ट बोलना"
+    },
+    {
+     "en": "Hide our face",
+     "hi": "अपना चेहरा छिपाना"
+    },
+    {
+     "en": "Close our eyes",
+     "hi": "अपनी आँखें बंद करना"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m6",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which is a written way of communication?",
+    "hi": "संचार का कौन-सा लिखित तरीका है?"
+   },
+   "answer": {
+    "en": "Letter",
+    "hi": "पत्र"
+   },
+   "options": [
+    {
+     "en": "Nodding",
+     "hi": "सिर हिलाना"
+    },
+    {
+     "en": "Smiling",
+     "hi": "मुस्कुराना"
+    },
+    {
+     "en": "Letter",
+     "hi": "पत्र"
+    },
+    {
+     "en": "Clapping",
+     "hi": "ताली बजाना"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-s1",
+   "chapter": 1,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Write any two ways we communicate with others.",
+    "hi": "दूसरों से बात करने के कोई दो तरीके लिखिए।"
+   },
+   "answer": {
+    "en": "We can communicate by speaking and writing. We can also use pictures, gestures, or a telephone.",
+    "hi": "हम बोलकर और लिखकर संचार कर सकते हैं। हम चित्र, इशारे, या टेलीफोन का भी उपयोग कर सकते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming one correct way of communication.",
+      "hi": "संचार का एक सही तरीका लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming a second correct way of communication.",
+      "hi": "संचार का दूसरा सही तरीका लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-s2",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Why do we need communication?",
+    "hi": "हमें संचार की आवश्यकता क्यों होती है?"
+   },
+   "answer": {
+    "en": "We need communication to share our thoughts, feelings, and information with others. It helps people understand one another.",
+    "hi": "हमें अपने विचार, भावनाएँ और जानकारी दूसरों के साथ बाँटने के लिए संचार की आवश्यकता होती है। इससे लोग एक-दूसरे को समझते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying that communication helps us share ideas or information.",
+      "hi": "संचार हमें विचार या जानकारी बाँटने में मदद करता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying that it helps people understand each other.",
+      "hi": "यह लोगों को एक-दूसरे को समझने में मदद करता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-s3",
+   "chapter": 1,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "What should we do before sending a message or speaking to someone?",
+    "hi": "किसी को संदेश भेजने या बात करने से पहले हमें क्या करना चाहिए?"
+   },
+   "answer": {
+    "en": "We should think before we speak or write. We should use polite words and make our message clear.",
+    "hi": "हमें बोलने या लिखने से पहले सोचना चाहिए। हमें शिष्ट शब्दों का उपयोग करना चाहिए और अपना संदेश स्पष्ट रखना चाहिए।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying we should think before speaking or writing.",
+      "hi": "बोलने या लिखने से पहले सोचने की बात लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying the message should be clear and polite.",
+      "hi": "संदेश स्पष्ट और शिष्ट होना चाहिए, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-s4",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "Name one place where we can send or receive letters.",
+    "hi": "एक ऐसी जगह का नाम लिखिए जहाँ हम पत्र भेज या प्राप्त कर सकते हैं।"
+   },
+   "answer": {
+    "en": "We can send or receive letters at the post office.",
+    "hi": "हम डाकघर में पत्र भेज या प्राप्त कर सकते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming the correct place.",
+      "hi": "सही स्थान का नाम लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for showing that it is used for sending or receiving letters.",
+      "hi": "यह पत्र भेजने या प्राप्त करने के लिए उपयोग होता है, यह बताने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-n1",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A child sent 2 letters on Monday and 3 letters on Tuesday. How many letters did the child send in all?",
+    "hi": "एक बच्चे ने सोमवार को 2 पत्र और मंगलवार को 3 पत्र भेजे। बच्चे ने कुल कितने पत्र भेजे?"
+   },
+   "answer": {
+    "en": "The child sent 5 letters in all.",
+    "hi": "बच्चे ने कुल 5 पत्र भेजे।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for the correct formula: 2 + 3.",
+      "hi": "सही सूत्र लिखने के लिए 1 अंक: 2 + 3।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for adding the numbers correctly: 5.",
+      "hi": "संख्याएँ सही जोड़ने के लिए 1 अंक: 5।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing the answer with unit: 5 letters.",
+      "hi": "उत्तर इकाई सहित लिखने के लिए 1 अंक: 5 letters।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-n2",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A phone was used to make 4 calls in the morning and 2 calls in the evening. How many calls were made in all?",
+    "hi": "एक फोन का उपयोग सुबह 4 कॉल और शाम को 2 कॉल करने के लिए किया गया। कुल कितनी कॉल की गईं?"
+   },
+   "answer": {
+    "en": "The total number of calls made was 6 calls.",
+    "hi": "कुल 6 कॉल की गईं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for the correct formula: 4 + 2.",
+      "hi": "सही सूत्र लिखने के लिए 1 अंक: 4 + 2।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for substituting and adding correctly: 6.",
+      "hi": "मान रखकर सही जोड़ने के लिए 1 अंक: 6।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for the answer with unit: 6 calls.",
+      "hi": "उत्तर इकाई सहित लिखने के लिए 1 अंक: 6 calls।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-n3",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A teacher asked 3 students to speak one by one. If each student spoke for 1 minute, how many minutes did they speak in total?",
+    "hi": "एक शिक्षक ने 3 विद्यार्थियों को बारी-बारी से बोलने को कहा। यदि प्रत्येक विद्यार्थी 1 मिनट बोला, तो वे कुल कितने मिनट बोले?"
+   },
+   "answer": {
+    "en": "They spoke for 3 minutes in total.",
+    "hi": "वे कुल 3 मिनट बोले।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for the correct formula: 3 × 1.",
+      "hi": "सही सूत्र लिखने के लिए 1 अंक: 3 × 1।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for multiplying correctly: 3.",
+      "hi": "सही गुणा करने के लिए 1 अंक: 3।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for writing the answer with unit: 3 minutes.",
+      "hi": "उत्तर इकाई सहित लिखने के लिए 1 अंक: 3 मिनट।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-l1",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Explain how we can communicate with other people in different ways.",
+    "hi": "बताइए कि हम अलग-अलग तरीकों से दूसरों से कैसे संचार कर सकते हैं।"
+   },
+   "answer": {
+    "en": "We can communicate by speaking, writing, drawing, and using gestures. We can talk to people face to face or on the telephone. We can also send letters or messages. Each way helps us share our thoughts and feelings.",
+    "hi": "हम बोलकर, लिखकर, चित्र बनाकर, और इशारों से संचार कर सकते हैं। हम लोगों से आमने-सामने या टेलीफोन पर बात कर सकते हैं। हम पत्र या संदेश भी भेज सकते हैं। हर तरीका हमें अपने विचार और भावनाएँ बाँटने में मदद करता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for mentioning speaking and writing.",
+      "hi": "बोलने और लिखने का उल्लेख करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for mentioning any other way such as drawing, gestures, or telephone.",
+      "hi": "चित्र, इशारे, या टेलीफोन जैसे किसी अन्य तरीके का उल्लेख करने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying communication shares thoughts or feelings.",
+      "hi": "संचार विचार या भावनाएँ बाँटता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving a clear example like letter or message.",
+      "hi": "पत्र या संदेश जैसे स्पष्ट उदाहरण देने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a complete, correct explanation.",
+      "hi": "पूर्ण और सही व्याख्या के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-l2",
+   "chapter": 1,
+   "type": "long",
+   "level": "easy",
+   "text": {
+    "en": "Why is it important to speak politely when we communicate?",
+    "hi": "संचार करते समय विनम्रता से बोलना क्यों महत्वपूर्ण है?"
+   },
+   "answer": {
+    "en": "It is important to speak politely because polite words show respect. They make others feel happy and comfortable. Polite speech helps us make good friends and avoid hurting anyone's feelings.",
+    "hi": "विनम्रता से बोलना महत्वपूर्ण है क्योंकि शिष्ट शब्द सम्मान दिखाते हैं। इससे दूसरों को खुशी और आराम महसूस होता है। विनम्र बातचीत हमें अच्छे मित्र बनाने में मदद करती है और किसी की भावनाएँ आहत होने से बचाती है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying polite words show respect.",
+      "hi": "शिष्ट शब्द सम्मान दिखाते हैं, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying polite speech makes others feel good or comfortable.",
+      "hi": "विनम्र बोलने से दूसरे अच्छा या सहज महसूस करते हैं, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying it helps make friends.",
+      "hi": "यह मित्र बनाने में मदद करता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying it avoids hurting feelings.",
+      "hi": "यह भावनाएँ आहत होने से बचाता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for a complete explanation.",
+      "hi": "पूर्ण व्याख्या के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-l3",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Write about any three ways of communication and give one example for each.",
+    "hi": "संचार के किन्हीं तीन तरीकों के बारे में लिखिए और प्रत्येक का एक उदाहरण दीजिए।"
+   },
+   "answer": {
+    "en": "Three ways of communication are speaking, writing, and using gestures. An example of speaking is talking to a friend. An example of writing is writing a letter. An example of gestures is waving a hand to say hello.",
+    "hi": "संचार के तीन तरीके हैं: बोलना, लिखना, और इशारे करना। बोलने का उदाहरण मित्र से बात करना है। लिखने का उदाहरण पत्र लिखना है। इशारे का उदाहरण नमस्ते कहने के लिए हाथ हिलाना है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for naming speaking as a way of communication.",
+      "hi": "बोलने को संचार का एक तरीका लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming writing as a way of communication.",
+      "hi": "लिखने को संचार का एक तरीका लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for naming gestures as a way of communication.",
+      "hi": "इशारों को संचार का एक तरीका लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving correct examples for any two ways.",
+      "hi": "किसी दो तरीकों के सही उदाहरण देने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving a correct example for the third way and a complete response.",
+      "hi": "तीसरे तरीके का सही उदाहरण और पूर्ण उत्तर देने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-l4",
+   "chapter": 1,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "How does communication help us in daily life? Write any four points.",
+    "hi": "संचार हमारी दैनिक जीवन में कैसे मदद करता है? कोई चार बिंदु लिखिए।"
+   },
+   "answer": {
+    "en": "Communication helps us share information, express our feelings, ask questions, and understand others. It helps us learn new things and work together. It also helps us solve problems and stay connected with family and friends.",
+    "hi": "संचार हमें जानकारी बाँटने, अपनी भावनाएँ व्यक्त करने, प्रश्न पूछने, और दूसरों को समझने में मदद करता है। यह हमें नई बातें सीखने और मिलकर काम करने में सहायता करता है। यह समस्याएँ हल करने और परिवार तथा मित्रों से जुड़े रहने में भी मदद करता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "1 mark for saying communication helps share information.",
+      "hi": "संचार जानकारी बाँटने में मदद करता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying it helps express feelings or ask questions.",
+      "hi": "यह भावनाएँ व्यक्त करने या प्रश्न पूछने में मदद करता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying it helps us understand others or work together.",
+      "hi": "यह दूसरों को समझने या मिलकर काम करने में मदद करता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for saying it helps solve problems or learn new things.",
+      "hi": "यह समस्याएँ हल करने या नई बातें सीखने में मदद करता है, यह लिखने के लिए 1 अंक।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "1 mark for giving a complete answer with four points.",
+      "hi": "चार बिंदुओं वाला पूर्ण उत्तर देने के लिए 1 अंक।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m7",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these can we use to send a message by writing?",
+    "hi": "इनमें से किसका उपयोग हम लिखकर संदेश भेजने के लिए कर सकते हैं?"
+   },
+   "answer": {
+    "en": "Letter",
+    "hi": "पत्र"
+   },
+   "options": [
+    {
+     "en": "Letter",
+     "hi": "पत्र"
+    },
+    {
+     "en": "Shout",
+     "hi": "चिल्लाना"
+    },
+    {
+     "en": "Smile",
+     "hi": "मुस्कान"
+    },
+    {
+     "en": "Wave",
+     "hi": "हाथ हिलाना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m8",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which one is a way of speaking to a person in the same place?",
+    "hi": "एक ही जगह पर मौजूद व्यक्ति से बात करने का कौन-सा तरीका है?"
+   },
+   "answer": {
+    "en": "Face to face",
+    "hi": "आमने-सामने"
+   },
+   "options": [
+    {
+     "en": "Face to face",
+     "hi": "आमने-सामने"
+    },
+    {
+     "en": "By email",
+     "hi": "ईमेल द्वारा"
+    },
+    {
+     "en": "By post",
+     "hi": "डाक द्वारा"
+    },
+    {
+     "en": "By message on paper",
+     "hi": "कागज़ पर संदेश द्वारा"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m9",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which tool helps us talk to someone who is far away?",
+    "hi": "कौन-सा साधन हमें दूर बैठे किसी व्यक्ति से बात करने में मदद करता है?"
+   },
+   "answer": {
+    "en": "Telephone",
+    "hi": "टेलीफोन"
+   },
+   "options": [
+    {
+     "en": "Telephone",
+     "hi": "टेलीफोन"
+    },
+    {
+     "en": "Book",
+     "hi": "पुस्तक"
+    },
+    {
+     "en": "Chair",
+     "hi": "कुर्सी"
+    },
+    {
+     "en": "Pencil",
+     "hi": "पेंसिल"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-2-english-c1-m10",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which of these is a non-verbal way of communication?",
+    "hi": "इनमें से कौन-सा संचार का अशाब्दिक तरीका है?"
+   },
+   "answer": {
+    "en": "Nodding the head",
+    "hi": "सिर हिलाना"
+   },
+   "options": [
+    {
+     "en": "Nodding the head",
+     "hi": "सिर हिलाना"
+    },
+    {
+     "en": "Writing a letter",
+     "hi": "पत्र लिखना"
+    },
+    {
+     "en": "Speaking aloud",
+     "hi": "जोर से बोलना"
+    },
+    {
+     "en": "Talking on the phone",
+     "hi": "फोन पर बात करना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}
