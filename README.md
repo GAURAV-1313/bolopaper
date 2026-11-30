@@ -138,7 +138,12 @@ Add these to Wispr Flow so it hears classroom words right.
 
 ## How we used Wispr Flow to build
 
-_To be written by the team, in your own words. Prompts:_
-- _Which parts did you dictate with Flow instead of typing (prompts to the coding agent, commit messages, this README, the question bank, Hindi strings)?_
-- _Roughly how much of the build was dictated, and what changed in how you worked?_
-- _A short screen recording or Flow usage screenshot to link here._
+We built most of VoiTest by talking. Our prompts to the coding agent were dictated with Wispr Flow, mostly in Hinglish, the way you would explain a problem to a friend next to you. When something broke, we described the bug out loud instead of typing long messages.
+
+- **Testing with real speech.** We spoke the lines a teacher would say, such as "Q3 ko chapter 6 ka numerical bana do" and "Roll 1, Q5 terah", to check that the parser understands spoken Hinglish and not just neat typed text.
+- **Flow's mistakes shaped the product.** Flow once heard our product name as "void test", which taught us that a voice product needs a name that survives speech-to-text. The Flow dictionary above (dedh, saadhe teen, MCQ, haan, marksheet) came from words Flow got wrong at first.
+- **Flow inside the app.** Because we worked this way, every text box in VoiTest takes Flow dictation and Command Mode, and the app tags lines that arrive through Flow.
+
+Our Wispr Flow usage on the build machine, 30 Nov 2026:
+
+![Wispr Flow Insights: 551 words dictated at 199 words per minute, 92 fixes made by Flow, 93% of desktop use on AI prompts](docs/wispr-flow-stats.png)
