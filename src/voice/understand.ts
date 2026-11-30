@@ -3,7 +3,7 @@
 
 import { didNotUnderstand, type State } from '../engine/assistant'
 import { numbered } from '../engine/paper'
-import type { Intent, SpecPartial } from '../engine/parse'
+import { ownQuestions, type Intent, type SpecPartial } from '../engine/parse'
 import { BOOK, CHAPTERS, type QType } from '../data/bank'
 
 export interface LlmCommand {
@@ -18,7 +18,7 @@ export interface LlmCommand {
   paper_lang: 'en' | 'hi' | 'bi' | null
   spec: null | {
     class_level: number | null; subject: string | null; chapters: number[] | null
-    mcq: number | null; short: number | null; numerical: number | null; long: number | null
+    mcq: number | null; fill: number | null; match: number | null; short: number | null; numerical: number | null; long: number | null
     total_marks: number | null; duration_min: number | null; paper_lang: 'en' | 'hi' | 'bi' | null; topic: string | null
   }
 }
@@ -30,7 +30,7 @@ const words = (t: string) => t.trim().split(/\s+/).filter(Boolean).length
 const MENTIONS: Partial<Record<NonNullable<State['awaiting']>, RegExp>> = {
   classSubject: /./,
   chapters: /chapter|chap\b|adhyay|paath|अध्याय|पाठ|wala|wale|wali|topic|force|bal\b|pressure|daab|electric|bijli|magnet|cyclone|toofan/,
-  pattern: /mcq|short|long|numerical|sawal|sawaal|question|prashn|प्रश्न|सवाल|objective|bada|chhota|lamba/,
+  pattern: /mcq|fill|blank|match|rikt|milan|short|long|numerical|sawal|sawaal|question|prashn|प्रश्न|सवाल|objective|bada|chhota|lamba/,
   lang: /english|hindi|angrezi|dono|both|bilingual|हिंदी|अंग्रेज़ी|दोनों/,
 }
 
@@ -43,6 +43,7 @@ const MENTIONS: Partial<Record<NonNullable<State['awaiting']>, RegExp>> = {
  */
 export function needsLlm(before: State, after: State, text: string): boolean {
   if (words(text) > 60) return false // a long ramble is background talk, not a command
+  if (before.paper && ownQuestions(text)) return false // the teacher's own words are kept as they said them
   if (didNotUnderstand(after)) return true
   if (before.mode === 'marks') return false
   if (!before.paper && !after.paper) {
@@ -102,7 +103,7 @@ export function toIntents(cmds: LlmCommand[]): Intent[] {
         const s = c.spec
         if (!s) break
         const counts: SpecPartial['counts'] = {}
-        for (const t of ['mcq', 'short', 'numerical', 'long'] as const) if (s[t] !== null && s[t]! >= 0) counts[t] = s[t]!
+        for (const t of ['mcq', 'fill', 'match', 'short', 'numerical', 'long'] as const) if (s[t] !== null && s[t]! >= 0) counts[t] = s[t]!
         const spec: SpecPartial = {
           classLevel: nn(s.class_level), subject: nn(s.subject) ?? undefined,
           chapters: s.chapters?.length ? s.chapters : undefined,
@@ -120,7 +121,7 @@ export function toIntents(cmds: LlmCommand[]): Intent[] {
       case 'swap': if (ref && c.q2) out.push({ kind: 'swap', a: ref, b: { n: c.q2 } }); break
       case 'add': if (c.type) out.push({ kind: 'add', type: c.type, count: Math.max(1, Math.min(10, c.count ?? 1)), chapter: nn(c.chapter) }); break
       case 'lang': if (c.paper_lang) out.push({ kind: 'lang', lang: c.paper_lang }); break
-      case 'confirm': case 'reject': case 'undo': case 'help': case 'whatChanged': case 'total': case 'restart': case 'toMarks':
+      case 'confirm': case 'reject': case 'undo': case 'help': case 'whatChanged': case 'total': case 'restart': case 'toMarks': case 'sets': case 'board':
         out.push({ kind: c.kind } as Intent); break
     }
   }

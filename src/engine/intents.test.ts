@@ -14,7 +14,7 @@ const paper = (): State => {
 
 describe('LLM commands through the engine', () => {
   it('folds a loose setup sentence into one spec and builds the paper', () => {
-    const intents = toIntents([cmd({ kind: 'spec', spec: { class_level: 8, subject: 'Science', chapters: [5], mcq: 5, short: 2, numerical: null, long: 1, total_marks: null, duration_min: null, paper_lang: 'en', topic: null } })])
+    const intents = toIntents([cmd({ kind: 'spec', spec: { class_level: 8, subject: 'Science', chapters: [5], mcq: 5, fill: null, match: null, short: 2, numerical: null, long: 1, total_marks: null, duration_min: null, paper_lang: 'en', topic: null } })])
     const s = respondIntents(initialState(), 'force wale chapter ka test, paanch MCQ, do short, ek bada', intents)
     expect(s.paper).toBeTruthy()
     expect(numbered(s.paper!).length).toBe(8)
@@ -53,5 +53,15 @@ describe('LLM commands through the engine', () => {
     const p = paper()
     expect(needsLlm(p, respond(p, 'Q3 hatao'), 'Q3 hatao')).toBe(false)
     expect(didNotUnderstand(respond(p, 'blah blah'))).toBe(true)
+  })
+})
+
+describe('own questions stay with the rules', () => {
+  it('never sends a dictated question to the LLM', async () => {
+    const { needsLlm } = await import('../voice/understand')
+    const { initialState, respond } = await import('./assistant')
+    const before = respond(initialState(), 'Class 8 Science, chapter 5, 2 MCQ, 1 short, English')
+    const line = 'My own question: Why do we slip on a wet floor? 2 marks'
+    expect(needsLlm(before, respond(before, line), line)).toBe(false)
   })
 })

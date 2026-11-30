@@ -205,9 +205,15 @@ export function VoiceStage({ st, onSend, mic, micSupported, micLang, speaking, t
 
       {/* The talk bar. The box is always open so Wispr Flow can dictate into it from anywhere. */}
       <div className="talkbar">
-        <p className={`flow-hint ${focused ? 'on' : ''}`}>
-          <b>Wispr Flow ready.</b> Click the box, hold your Flow key and speak. It sends by itself.
-        </p>
+        {(() => {
+          // How much of this session came in by voice rather than the keyboard.
+          const lines = st.turns.filter(t => t.who === 'teacher' && t.via)
+          const n = (v: string) => lines.filter(t => t.via === v).length
+          const free = lines.length ? Math.round(((n('voice') + n('flow')) / lines.length) * 100) : 0
+          return focused || !lines.length
+            ? <p className={`flow-hint ${focused ? 'on' : ''}`}><b>Wispr Flow ready.</b> Click the box, hold your Flow key and speak. It sends by itself.</p>
+            : <p className="flow-hint meter" aria-label="How you gave instructions this session"><b>{free}% hands-free</b> · {n('voice')} spoken · {n('flow')} via Wispr Flow · {n('typed')} typed</p>
+        })()}
         <form className="flowbar" onSubmit={e => { e.preventDefault(); send(draft, fromFlow.current ? 'flow' : 'typed') }}>
           <textarea
             ref={boxRef}

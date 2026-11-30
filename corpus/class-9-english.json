@@ -1,0 +1,1100 @@
+{
+ "classLevel": 9,
+ "subject": "english",
+ "subjectLabel": {
+  "en": "English",
+  "hi": "अंग्रेज़ी"
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "title": {
+    "en": "Environment and Communication",
+    "hi": "पर्यावरण और संचार"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai-9-english-c1-m1",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "What is the main purpose of communication?",
+    "hi": "संचार का मुख्य उद्देश्य क्या है?"
+   },
+   "answer": {
+    "en": "to share information and ideas",
+    "hi": "सूचना और विचार साझा करना"
+   },
+   "options": [
+    {
+     "en": "to share information and ideas",
+     "hi": "सूचना और विचार साझा करना"
+    },
+    {
+     "en": "to waste time",
+     "hi": "समय बर्बाद करना"
+    },
+    {
+     "en": "to hide thoughts from others",
+     "hi": "दूसरों से विचार छिपाना"
+    },
+    {
+     "en": "to avoid all people",
+     "hi": "सभी लोगों से बचना"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-m2",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "easy",
+   "text": {
+    "en": "Which of these is a non-verbal form of communication?",
+    "hi": "इनमें से कौन-सा अशाब्दिक संचार का रूप है?"
+   },
+   "answer": {
+    "en": "a facial expression",
+    "hi": "चेहरे का भाव"
+   },
+   "options": [
+    {
+     "en": "a letter",
+     "hi": "एक पत्र"
+    },
+    {
+     "en": "a facial expression",
+     "hi": "चेहरे का भाव"
+    },
+    {
+     "en": "a phone call",
+     "hi": "फोन कॉल"
+    },
+    {
+     "en": "a speech",
+     "hi": "भाषण"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-m3",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Why is protecting the environment important for human communication and life?",
+    "hi": "मानव जीवन और संचार के लिए पर्यावरण की रक्षा करना क्यों महत्वपूर्ण है?"
+   },
+   "answer": {
+    "en": "It makes the air and water cleaner and supports healthy living",
+    "hi": "यह हवा और पानी को साफ़ करता है और स्वस्थ जीवन में मदद करता है"
+   },
+   "options": [
+    {
+     "en": "It makes the air and water cleaner and supports healthy living",
+     "hi": "यह हवा और पानी को साफ़ करता है और स्वस्थ जीवन में मदद करता है"
+    },
+    {
+     "en": "It stops all people from speaking",
+     "hi": "यह सभी लोगों को बोलने से रोकता है"
+    },
+    {
+     "en": "It increases noise in society",
+     "hi": "यह समाज में शोर बढ़ाता है"
+    },
+    {
+     "en": "It reduces the need for learning",
+     "hi": "यह सीखने की ज़रूरत कम करता है"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-m4",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which message is best for an environment awareness poster?",
+    "hi": "पर्यावरण जागरूकता पोस्टर के लिए कौन-सा संदेश सबसे अच्छा है?"
+   },
+   "answer": {
+    "en": "Save water, save life",
+    "hi": "पानी बचाओ, जीवन बचाओ"
+   },
+   "options": [
+    {
+     "en": "Save water, save life",
+     "hi": "पानी बचाओ, जीवन बचाओ"
+    },
+    {
+     "en": "Use more plastic bags",
+     "hi": "अधिक प्लास्टिक बैग का उपयोग करो"
+    },
+    {
+     "en": "Cut all trees quickly",
+     "hi": "सभी पेड़ जल्दी काटो"
+    },
+    {
+     "en": "Throw waste anywhere",
+     "hi": "कचरा कहीं भी फेंको"
+    }
+   ],
+   "answerIndex": 0,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-m5",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which choice shows effective communication in a group discussion?",
+    "hi": "समूह चर्चा में प्रभावी संचार का कौन-सा विकल्प है?"
+   },
+   "answer": {
+    "en": "listening carefully and speaking clearly",
+    "hi": "ध्यान से सुनना और स्पष्ट बोलना"
+   },
+   "options": [
+    {
+     "en": "interrupting others often",
+     "hi": "दूसरों को बार-बार बीच में रोकना"
+    },
+    {
+     "en": "listening carefully and speaking clearly",
+     "hi": "ध्यान से सुनना और स्पष्ट बोलना"
+    },
+    {
+     "en": "ignoring the topic",
+     "hi": "विषय को नज़रअंदाज़ करना"
+    },
+    {
+     "en": "using only gestures all the time",
+     "hi": "हर समय केवल इशारों का उपयोग करना"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-m6",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "hard",
+   "text": {
+    "en": "Which of the following is a good habit for keeping the surroundings clean?",
+    "hi": "आसपास के वातावरण को साफ़ रखने की कौन-सी आदत अच्छी है?"
+   },
+   "answer": {
+    "en": "using separate dustbins for waste",
+    "hi": "कचरे के लिए अलग-अलग डस्टबिन का उपयोग करना"
+   },
+   "options": [
+    {
+     "en": "burning garbage in open air",
+     "hi": "कूड़ा खुले में जलाना"
+    },
+    {
+     "en": "throwing wrappers on the road",
+     "hi": "रैपर सड़क पर फेंकना"
+    },
+    {
+     "en": "using separate dustbins for waste",
+     "hi": "कचरे के लिए अलग-अलग डस्टबिन का उपयोग करना"
+    },
+    {
+     "en": "spitting in public places",
+     "hi": "सार्वजनिक स्थानों पर थूकना"
+    }
+   ],
+   "answerIndex": 2,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-m7",
+   "chapter": 1,
+   "type": "mcq",
+   "level": "medium",
+   "text": {
+    "en": "Which medium of communication can reach many people quickly in an emergency?",
+    "hi": "आपात स्थिति में संचार का कौन-सा माध्यम कई लोगों तक जल्दी पहुँच सकता है?"
+   },
+   "answer": {
+    "en": "a public announcement",
+    "hi": "सार्वजनिक घोषणा"
+   },
+   "options": [
+    {
+     "en": "a handwritten diary",
+     "hi": "हस्तलिखित डायरी"
+    },
+    {
+     "en": "a public announcement",
+     "hi": "सार्वजनिक घोषणा"
+    },
+    {
+     "en": "a private notebook",
+     "hi": "निजी नोटबुक"
+    },
+    {
+     "en": "a classroom drawing",
+     "hi": "कक्षा की ड्राइंग"
+    }
+   ],
+   "answerIndex": 1,
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-f1",
+   "chapter": 1,
+   "type": "fill",
+   "level": "easy",
+   "text": {
+    "en": "A clear message helps people understand the ________ quickly.",
+    "hi": "स्पष्ट संदेश लोगों को ________ को जल्दी समझने में मदद करता है।"
+   },
+   "answer": {
+    "en": "meaning",
+    "hi": "अर्थ"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Write the word that completes the sentence correctly.",
+      "hi": "वाक्य को सही ढंग से पूरा करने वाला शब्द लिखिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-f2",
+   "chapter": 1,
+   "type": "fill",
+   "level": "medium",
+   "text": {
+    "en": "Trees are important because they keep the environment ________.",
+    "hi": "पेड़ महत्वपूर्ण हैं क्योंकि वे पर्यावरण को ________ रखते हैं।"
+   },
+   "answer": {
+    "en": "clean",
+    "hi": "स्वच्छ"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Fill in the blank with a suitable describing word.",
+      "hi": "रिक्त स्थान में उपयुक्त विशेषण भरिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-t1",
+   "chapter": 1,
+   "type": "match",
+   "level": "easy",
+   "text": {
+    "en": "Match Column A with Column B.",
+    "hi": "स्तंभ A का स्तंभ B से मिलान कीजिए।"
+   },
+   "answer": {
+    "en": "Verbal—speaking and listening; Non-verbal—gestures and facial expressions; Environment—surroundings around us; Pollution—harmful contamination of air, water, or land",
+    "hi": "मौखिक संचार—बोलना और सुनना; अशाब्दिक संचार—इशारे और चेहरे के भाव; पर्यावरण—हमारे आसपास का वातावरण; प्रदूषण—हवा, पानी या भूमि का हानिकारक प्रदूषण"
+   },
+   "pairs": [
+    {
+     "left": {
+      "en": "Verbal communication",
+      "hi": "मौखिक संचार"
+     },
+     "right": {
+      "en": "Speaking and listening",
+      "hi": "बोलना और सुनना"
+     }
+    },
+    {
+     "left": {
+      "en": "Non-verbal communication",
+      "hi": "अशाब्दिक संचार"
+     },
+     "right": {
+      "en": "Gestures and facial expressions",
+      "hi": "इशारे और चेहरे के भाव"
+     }
+    },
+    {
+     "left": {
+      "en": "Environment",
+      "hi": "पर्यावरण"
+     },
+     "right": {
+      "en": "Surroundings around us",
+      "hi": "हमारे आसपास का वातावरण"
+     }
+    },
+    {
+     "left": {
+      "en": "Pollution",
+      "hi": "प्रदूषण"
+     },
+     "right": {
+      "en": "Harmful contamination of air, water, or land",
+      "hi": "हवा, पानी या भूमि का हानिकारक प्रदूषण"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "text": {
+      "en": "Verbal communication",
+      "hi": "मौखिक संचार"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Non-verbal communication",
+      "hi": "अशाब्दिक संचार"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Environment",
+      "hi": "पर्यावरण"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Pollution",
+      "hi": "प्रदूषण"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-t2",
+   "chapter": 1,
+   "type": "match",
+   "level": "medium",
+   "text": {
+    "en": "Match the communication tool with its use.",
+    "hi": "संचार उपकरण को उसके उपयोग से मिलाइए।"
+   },
+   "answer": {
+    "en": "Letter, Mobile phone, Notice board, Poster and their uses",
+    "hi": "पत्र, मोबाइल फोन, सूचना पट्ट, पोस्टर और उनके उपयोग"
+   },
+   "pairs": [
+    {
+     "left": {
+      "en": "Letter",
+      "hi": "पत्र"
+     },
+     "right": {
+      "en": "Written message to someone",
+      "hi": "किसी को लिखित संदेश"
+     }
+    },
+    {
+     "left": {
+      "en": "Mobile phone",
+      "hi": "मोबाइल फोन"
+     },
+     "right": {
+      "en": "Quick personal contact",
+      "hi": "तेज़ व्यक्तिगत संपर्क"
+     }
+    },
+    {
+     "left": {
+      "en": "Notice board",
+      "hi": "सूचना पट्ट"
+     },
+     "right": {
+      "en": "Public information display",
+      "hi": "सार्वजनिक सूचना प्रदर्शित करना"
+     }
+    },
+    {
+     "left": {
+      "en": "Poster",
+      "hi": "पोस्टर"
+     },
+     "right": {
+      "en": "Short awareness message",
+      "hi": "संक्षिप्त जागरूकता संदेश"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "text": {
+      "en": "Letter",
+      "hi": "पत्र"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Mobile phone",
+      "hi": "मोबाइल फोन"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Notice board",
+      "hi": "सूचना पट्ट"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Poster",
+      "hi": "पोस्टर"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-s1",
+   "chapter": 1,
+   "type": "short",
+   "level": "easy",
+   "text": {
+    "en": "Why should we keep our surroundings clean?",
+    "hi": "हमें अपने आसपास के वातावरण को साफ़ क्यों रखना चाहिए?"
+   },
+   "answer": {
+    "en": "We should keep our surroundings clean because it helps prevent disease and keeps the air and water healthy. A clean place also gives us comfort and a better quality of life.",
+    "hi": "हमें अपने आसपास के वातावरण को साफ़ रखना चाहिए क्योंकि इससे बीमारियाँ फैलने से रुकती हैं और हवा तथा पानी स्वस्थ रहते हैं। साफ़ जगह हमें आराम और बेहतर जीवन देती है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Give one reason related to health or cleanliness.",
+      "hi": "स्वास्थ्य या स्वच्छता से जुड़ा एक कारण दीजिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Add a second sentence showing a benefit of cleanliness.",
+      "hi": "स्वच्छता का एक और लाभ बताते हुए दूसरा वाक्य लिखिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-s2",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "What is the difference between verbal and non-verbal communication?",
+    "hi": "मौखिक और अशाब्दिक संचार में क्या अंतर है?"
+   },
+   "answer": {
+    "en": "Verbal communication uses words spoken or written to send a message. Non-verbal communication uses gestures, facial expressions, body language, or symbols instead of words.",
+    "hi": "मौखिक संचार में संदेश देने के लिए बोले या लिखे गए शब्दों का उपयोग होता है। अशाब्दिक संचार में शब्दों के बजाय इशारे, चेहरे के भाव, शारीरिक भाषा या प्रतीकों का उपयोग होता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Define verbal communication.",
+      "hi": "मौखिक संचार की परिभाषा दीजिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Explain non-verbal communication with one example.",
+      "hi": "एक उदाहरण के साथ अशाब्दिक संचार समझाइए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-s3",
+   "chapter": 1,
+   "type": "short",
+   "level": "medium",
+   "text": {
+    "en": "How can students help protect the environment in school?",
+    "hi": "छात्र स्कूल में पर्यावरण की रक्षा कैसे कर सकते हैं?"
+   },
+   "answer": {
+    "en": "Students can protect the environment by not wasting water, using dustbins, and avoiding plastic waste. They can also plant trees and keep classrooms and playgrounds clean.",
+    "hi": "छात्र पानी की बर्बादी न करके, डस्टबिन का उपयोग करके और प्लास्टिक कचरे से बचकर पर्यावरण की रक्षा कर सकते हैं। वे पेड़ भी लगा सकते हैं और कक्षा तथा खेल के मैदान को साफ़ रख सकते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Mention one or two eco-friendly actions.",
+      "hi": "एक या दो पर्यावरण-अनुकूल कार्य लिखिए।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Add how these actions help the school environment.",
+      "hi": "बताइए कि ये कार्य स्कूल के वातावरण को कैसे बेहतर बनाते हैं।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-s4",
+   "chapter": 1,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "Why is listening an important part of communication?",
+    "hi": "सुनना संचार का एक महत्वपूर्ण भाग क्यों है?"
+   },
+   "answer": {
+    "en": "Listening is important because it helps us understand the speaker's message correctly. Good listening also avoids misunderstandings and makes a conversation more effective and respectful.",
+    "hi": "सुनना महत्वपूर्ण है क्योंकि इससे हम वक्ता के संदेश को सही ढंग से समझते हैं। अच्छा सुनना गलतफहमियों से बचाता है और बातचीत को अधिक प्रभावी तथा सम्मानजनक बनाता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "State how listening helps understand the message.",
+      "hi": "बताइए कि सुनना संदेश समझने में कैसे मदद करता है।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "State one more benefit of good listening.",
+      "hi": "अच्छे सुनने का एक और लाभ लिखिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-s5",
+   "chapter": 1,
+   "type": "short",
+   "level": "hard",
+   "text": {
+    "en": "What is the role of posters in spreading environmental awareness?",
+    "hi": "पर्यावरण जागरूकता फैलाने में पोस्टरों की क्या भूमिका होती है?"
+   },
+   "answer": {
+    "en": "Posters spread awareness by giving short and attractive messages that people can understand quickly. They can encourage people to save water, plant trees, and reduce pollution.",
+    "hi": "पोस्टर छोटे और आकर्षक संदेश देकर जागरूकता फैलाते हैं जिन्हें लोग जल्दी समझ लेते हैं। वे लोगों को पानी बचाने, पेड़ लगाने और प्रदूषण कम करने के लिए प्रेरित कर सकते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Explain why posters are effective.",
+      "hi": "बताइए कि पोस्टर प्रभावी क्यों होते हैं।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Write one example of an environmental message used in a poster.",
+      "hi": "पोस्टर में इस्तेमाल होने वाले पर्यावरण संदेश का एक उदाहरण दीजिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-n1",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "easy",
+   "text": {
+    "en": "A class plants 6 saplings in each of 4 sections of the school. How many saplings are planted in total?",
+    "hi": "एक कक्षा स्कूल के 4 अनुभागों में से प्रत्येक में 6 पौधे लगाती है। कुल कितने पौधे लगाए गए?"
+   },
+   "answer": {
+    "en": "Total saplings = 6 × 4 = 24 saplings.",
+    "hi": "कुल पौधे = 6 × 4 = 24 पौधे।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use the multiplication formula: total = number in each section × number of sections.",
+      "hi": "सूत्र का उपयोग कीजिए: कुल = प्रत्येक अनुभाग में संख्या × अनुभागों की संख्या।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute the values: 6 × 4.",
+      "hi": "मान रखिए: 6 × 4।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 24 saplings.",
+      "hi": "उत्तर: 24 पौधे।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-n2",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A campaign distributes 45 posters equally among 5 schools. How many posters does each school get?",
+    "hi": "एक अभियान 45 पोस्टर 5 स्कूलों में बराबर बाँटता है। प्रत्येक स्कूल को कितने पोस्टर मिलेंगे?"
+   },
+   "answer": {
+    "en": "Each school gets 9 posters.",
+    "hi": "प्रत्येक स्कूल को 9 पोस्टर मिलेंगे।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use division: posters per school = total posters ÷ number of schools.",
+      "hi": "भाग का उपयोग कीजिए: प्रति स्कूल पोस्टर = कुल पोस्टर ÷ स्कूलों की संख्या।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute: 45 ÷ 5 = 9.",
+      "hi": "मान रखिए: 45 ÷ 5 = 9।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 9 posters.",
+      "hi": "उत्तर: 9 पोस्टर।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-n3",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "medium",
+   "text": {
+    "en": "A group collects 18 kg of waste paper on Monday and 27 kg on Tuesday. What is the total waste paper collected?",
+    "hi": "एक समूह ने सोमवार को 18 kg और मंगलवार को 27 kg बेकार कागज़ एकत्र किया। कुल कितने kg बेकार कागज़ एकत्र हुआ?"
+   },
+   "answer": {
+    "en": "Total waste paper collected = 45 kg.",
+    "hi": "कुल बेकार कागज़ = 45 kg।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use addition: total = first day + second day.",
+      "hi": "योग का उपयोग कीजिए: कुल = पहले दिन + दूसरे दिन।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute: 18 + 27.",
+      "hi": "मान रखिए: 18 + 27।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 45 kg.",
+      "hi": "उत्तर: 45 kg।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-n4",
+   "chapter": 1,
+   "type": "numerical",
+   "level": "hard",
+   "text": {
+    "en": "A school announces that each student should save 2 litres of water per day. If 30 students follow this for 1 day, how much water is saved in total?",
+    "hi": "एक स्कूल घोषणा करता है कि प्रत्येक छात्र को प्रति दिन 2 litres पानी बचाना चाहिए। यदि 30 छात्र 1 दिन तक ऐसा करते हैं, तो कुल कितना पानी बचाया जाएगा?"
+   },
+   "answer": {
+    "en": "Total water saved = 60 litres.",
+    "hi": "कुल पानी बचाया जाएगा = 60 litres।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use multiplication: total saved = water saved by one student × number of students.",
+      "hi": "गुणा का उपयोग कीजिए: कुल बचत = एक छात्र द्वारा बचाया पानी × छात्रों की संख्या।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Substitute: 2 × 30.",
+      "hi": "मान रखिए: 2 × 30।"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "Answer: 60 litres.",
+      "hi": "उत्तर: 60 litres।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-l1",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "Write a paragraph on how communication helps people take action to protect the environment.",
+    "hi": "संचार लोगों को पर्यावरण की रक्षा के लिए कदम उठाने में कैसे मदद करता है, इस पर एक अनुच्छेद लिखिए।"
+   },
+   "answer": {
+    "en": "Communication helps people understand environmental problems and the steps needed to solve them. Through speeches, posters, notices, and social media, people can share ideas about saving water, reducing plastic use, planting trees, and keeping the surroundings clean. Clear communication also motivates others to join awareness campaigns. In this way, communication creates responsibility and encourages collective action for a healthier environment.",
+    "hi": "संचार लोगों को पर्यावरण की समस्याएँ और उनके समाधान के लिए आवश्यक कदम समझने में मदद करता है। भाषण, पोस्टर, सूचना और सोशल मीडिया के माध्यम से लोग पानी बचाने, प्लास्टिक का कम उपयोग करने, पेड़ लगाने और आसपास की सफ़ाई रखने के विचार साझा कर सकते हैं। स्पष्ट संचार दूसरों को जागरूकता अभियानों में शामिल होने के लिए प्रेरित भी करता है। इस प्रकार संचार ज़िम्मेदारी की भावना पैदा करता है और स्वस्थ पर्यावरण के लिए सामूहिक कार्य को बढ़ावा देता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Explain how communication spreads environmental awareness.",
+      "hi": "समझाइए कि संचार पर्यावरण जागरूकता कैसे फैलाता है।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Write at least two ways communication can motivate people.",
+      "hi": "बताइए कि संचार लोगों को प्रेरित करने के कम-से-कम दो तरीके कैसे देता है।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Conclude with the effect on the environment or society.",
+      "hi": "पर्यावरण या समाज पर इसके प्रभाव के साथ निष्कर्ष लिखिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-l2",
+   "chapter": 1,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "Describe the importance of clean surroundings and effective communication in a school campaign for cleanliness.",
+    "hi": "स्वच्छता अभियान में स्वच्छ परिवेश और प्रभावी संचार के महत्व का वर्णन कीजिए।"
+   },
+   "answer": {
+    "en": "Clean surroundings are important because they reduce disease, improve comfort, and make the school a pleasant place to learn. Effective communication is equally important because it helps students understand the aim of the cleanliness campaign. By using notices, posters, slogans, and announcements, the school can share clear instructions. When students listen carefully and respond responsibly, the campaign becomes successful and lasting. Together, cleanliness and communication build discipline and community spirit.",
+    "hi": "स्वच्छ परिवेश महत्वपूर्ण है क्योंकि यह बीमारियों को कम करता है, आराम बढ़ाता है और स्कूल को सीखने के लिए सुखद स्थान बनाता है। प्रभावी संचार भी उतना ही महत्वपूर्ण है क्योंकि इससे छात्रों को स्वच्छता अभियान का उद्देश्य समझ में आता है। सूचना, पोस्टर, नारे और घोषणाओं के माध्यम से स्कूल स्पष्ट निर्देश दे सकता है। जब छात्र ध्यान से सुनते हैं और ज़िम्मेदारी से प्रतिक्रिया देते हैं, तब अभियान सफल और स्थायी बनता है। स्वच्छता और संचार मिलकर अनुशासन और सामुदायिक भावना विकसित करते हैं।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Explain the importance of a clean school environment.",
+      "hi": "साफ़ स्कूल वातावरण का महत्व समझाइए।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Explain how communication supports the campaign.",
+      "hi": "बताइए कि संचार अभियान को कैसे सहारा देता है।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Write the combined result of both in school life.",
+      "hi": "दोनों के मिलकर स्कूल जीवन पर होने वाले प्रभाव को लिखिए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-l3",
+   "chapter": 1,
+   "type": "long",
+   "level": "medium",
+   "text": {
+    "en": "How can students use both words and actions to protect the environment? Give examples.",
+    "hi": "छात्र पर्यावरण की रक्षा के लिए शब्दों और कार्यों दोनों का उपयोग कैसे कर सकते हैं? उदाहरण दीजिए।"
+   },
+   "answer": {
+    "en": "Students can protect the environment by speaking about it and also practising good habits. Through words, they can make posters, give short speeches, write slogans, and share messages about saving water and trees. Through actions, they can use dustbins, save electricity, avoid plastic, and keep classrooms clean. When words and actions go together, the message becomes stronger and inspires others to follow. This creates a responsible school culture.",
+    "hi": "छात्र पर्यावरण की रक्षा के लिए इसके बारे में बोल भी सकते हैं और अच्छी आदतों का पालन भी कर सकते हैं। शब्दों के माध्यम से वे पोस्टर बना सकते हैं, छोटे भाषण दे सकते हैं, नारे लिख सकते हैं और पानी तथा पेड़ बचाने के संदेश साझा कर सकते हैं। कार्यों के माध्यम से वे डस्टबिन का उपयोग कर सकते हैं, बिजली बचा सकते हैं, प्लास्टिक से बच सकते हैं और कक्षा को साफ़ रख सकते हैं। जब शब्द और कार्य साथ चलते हैं, तो संदेश अधिक प्रभावी बनता है और दूसरों को प्रेरित करता है। इससे एक ज़िम्मेदार स्कूल संस्कृति बनती है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Describe at least two verbal ways to spread the message.",
+      "hi": "संदेश फैलाने के कम-से-कम दो मौखिक या लिखित तरीकों का वर्णन कीजिए।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Describe at least two practical actions students can do.",
+      "hi": "छात्रों द्वारा किए जाने वाले कम-से-कम दो व्यावहारिक कार्य लिखिए।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Explain why words and actions together are powerful.",
+      "hi": "समझाइए कि शब्द और कार्य मिलकर क्यों प्रभावी होते हैं।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-l4",
+   "chapter": 1,
+   "type": "long",
+   "level": "hard",
+   "text": {
+    "en": "Explain the role of communication in solving environmental problems in your community.",
+    "hi": "अपने समुदाय में पर्यावरणीय समस्याओं को हल करने में संचार की भूमिका समझाइए।"
+   },
+   "answer": {
+    "en": "Communication plays a major role in solving environmental problems in a community. First, it helps people know what the problem is, such as waste, pollution, or water shortage. Second, it spreads awareness through meetings, posters, news, and social media. Third, it encourages people to work together by following rules, joining clean-up drives, and reporting problems. Good communication also makes leaders and citizens exchange ideas and plans. Therefore, communication turns awareness into action and helps build a cleaner and healthier community.",
+    "hi": "संचार समुदाय में पर्यावरणीय समस्याओं को हल करने में बड़ी भूमिका निभाता है। सबसे पहले, यह लोगों को बताता है कि समस्या क्या है, जैसे कचरा, प्रदूषण या पानी की कमी। दूसरे, यह बैठक, पोस्टर, समाचार और सोशल मीडिया के माध्यम से जागरूकता फैलाता है। तीसरे, यह लोगों को नियमों का पालन करने, सफ़ाई अभियानों में शामिल होने और समस्याएँ बताने के लिए प्रेरित करता है। अच्छा संचार नेताओं और नागरिकों को विचारों और योजनाओं का आदान-प्रदान करने में भी मदद करता है। इसलिए संचार जागरूकता को कार्य में बदलता है और एक स्वच्छ तथा स्वस्थ समुदाय बनाने में मदद करता है।"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Identify the environmental problem(s) communication can address.",
+      "hi": "बताइए कि संचार किन पर्यावरणीय समस्याओं को संबोधित कर सकता है।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "Explain two ways communication spreads awareness.",
+      "hi": "जागरूकता फैलाने के संचार के दो तरीकों को समझाइए।"
+     },
+     "marks": 2
+    },
+    {
+     "text": {
+      "en": "State the final result for the community.",
+      "hi": "समुदाय के लिए अंतिम परिणाम बताइए।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-f3",
+   "chapter": 1,
+   "type": "fill",
+   "level": "easy",
+   "text": {
+    "en": "We should use polite words to make communication ________ and respectful.",
+    "hi": "संचार को ________ और सम्मानजनक बनाने के लिए हमें विनम्र शब्दों का उपयोग करना चाहिए।"
+   },
+   "answer": {
+    "en": "clear",
+    "hi": "clear"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Use a word that describes good and understandable communication.",
+      "hi": "ऐसा शब्द लिखें जो अच्छे और समझने योग्य संचार को दर्शाता हो।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-f4",
+   "chapter": 1,
+   "type": "fill",
+   "level": "medium",
+   "text": {
+    "en": "A clean environment helps people stay ________ and work better.",
+    "hi": "एक स्वच्छ पर्यावरण लोगों को ________ रहने और बेहतर काम करने में मदद करता है।"
+   },
+   "answer": {
+    "en": "healthy",
+    "hi": "healthy"
+   },
+   "steps": [
+    {
+     "text": {
+      "en": "Choose the word that fits the idea of physical well-being.",
+      "hi": "शारीरिक स्वास्थ्य के अर्थ वाला शब्द चुनें।"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  },
+  {
+   "id": "ai-9-english-c1-t3",
+   "chapter": 1,
+   "type": "match",
+   "level": "medium",
+   "text": {
+    "en": "Match Column A with Column B.",
+    "hi": "स्तंभ A का मिलान स्तंभ B से कीजिए।"
+   },
+   "answer": {
+    "en": "1-a, 2-b, 3-c, 4-d",
+    "hi": "1-a, 2-b, 3-c, 4-d"
+   },
+   "pairs": [
+    {
+     "left": {
+      "en": "1. Spoken words",
+      "hi": "1. बोले गए शब्द"
+     },
+     "right": {
+      "en": "a. Verbal communication",
+      "hi": "a. मौखिक संचार"
+     }
+    },
+    {
+     "left": {
+      "en": "2. Hand signs",
+      "hi": "2. हाथ के संकेत"
+     },
+     "right": {
+      "en": "b. Non-verbal communication",
+      "hi": "b. गैर-मौखिक संचार"
+     }
+    },
+    {
+     "left": {
+      "en": "3. Recycling waste",
+      "hi": "3. कचरे का पुनर्चक्रण"
+     },
+     "right": {
+      "en": "c. Protects the environment",
+      "hi": "c. पर्यावरण की रक्षा करता है"
+     }
+    },
+    {
+     "left": {
+      "en": "4. Loudspeaker announcement",
+      "hi": "4. लाउडस्पीकर घोषणा"
+     },
+     "right": {
+      "en": "d. Mass communication",
+      "hi": "d. जन संचार"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "text": {
+      "en": "1. Spoken words",
+      "hi": "1. बोले गए शब्द"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "2. Hand signs",
+      "hi": "2. हाथ के संकेत"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "3. Recycling waste",
+      "hi": "3. कचरे का पुनर्चक्रण"
+     },
+     "marks": 1
+    },
+    {
+     "text": {
+      "en": "4. Loudspeaker announcement",
+      "hi": "4. लाउडस्पीकर घोषणा"
+     },
+     "marks": 1
+    }
+   ],
+   "verified": false,
+   "source": "ai"
+  }
+ ]
+}

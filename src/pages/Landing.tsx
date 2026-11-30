@@ -266,7 +266,9 @@ export function Landing() {
           <li><span>Talk box</span><q>Class 7 maths, fractions wala chapter, 20 marks ka paper</q><p>Always open. Hold your Flow key and speak; it sends by itself when you stop.</p></li>
           <li><span>Class list</span><q>Roll 1 Aman Gupta, roll 2 Riya Sharma, roll 3 Kabir Khan…</q><p>Dictate the whole class in one go. Roll numbers follow the order you say.</p></li>
           <li><span>Note to parents</span><q>Class mein dhyaan deta hai, bas likhne ki speed badhani hai.</q><p>Your own words in every WhatsApp message, without typing on a phone.</p></li>
-          <li><span>The paper itself</span><q>Half-yearly exam, 12 December</q><p>Click the school name, exam name or date on the paper and dictate the change.</p></li>
+          <li><span>Any question, with Command Mode</span><q>Make this simpler for class 3</q><p>Highlight a question on the paper and say how to change it. The new words replace it; undo brings the old ones back.</p></li>
+          <li><span>Your own questions</span><q>My own questions: 1. What is friction? 2 marks. 2. Define force. 1 mark.</q><p>Dictate a whole list. Each lands in the right section, in red pen, for one “haan”.</p></li>
+          <li><span>The paper header</span><q>Half-yearly exam, 12 December</q><p>Click the school name, exam name or date and dictate the change.</p></li>
         </ol>
       </section>
 

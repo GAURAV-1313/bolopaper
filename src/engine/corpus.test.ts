@@ -62,7 +62,7 @@ describe('a bank that grows', () => {
     expect(s3.fetch).toBeUndefined()
     expect(s3.paper).toBeTruthy()
     expect(s3.turns.some(t => /could only get/.test(t.text))).toBe(true)
-    expect(BANK.length).toBe(40)
+    expect(BANK.length).toBe(49) // 40 written questions plus 6 fill in the blanks and 3 match the following
   })
 
   it('reads English and Hindi as the subject, not only as the paper language', () => {

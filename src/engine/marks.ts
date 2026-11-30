@@ -135,7 +135,7 @@ export function parseMarks(raw: string): MarksIntent {
   const seq = (...p: string[]) => p.some(x => new RegExp(`(^| )${x}( |$)`).test(s))
 
   if (seq('back to paper', 'paper pe wapas', 'paper par wapas', 'paper dikhao', 'edit paper', 'paper mode')) { out.cmd = 'toPaper'; return out }
-  if (seq('class report', 'class ka haal', 'weak questions', 'weakest', 'sabse kamzor', 'kamzor sawaal', 'kaun sa sawaal', 'report do', 'report dikhao')) { out.cmd = 'report'; return out }
+  if (seq('class report', 'class ka haal', 'principal', 'summary', 'saransh', 'result batao', 'result kaisa', 'weak questions', 'weakest', 'sabse kamzor', 'kamzor sawaal', 'kaun sa sawaal', 'report do', 'report dikhao')) { out.cmd = 'report'; return out }
   if (seq('help', 'madad', 'kya bolu', 'kya bol sakti', 'what can i say')) { out.cmd = 'help'; return out }
   if (seq('undo', 'wapas karo', 'wapas', 'pichla hatao', 'galti hui')) { out.cmd = 'undo'; return out }
 
@@ -424,6 +424,52 @@ export function marksRespond(ms0: MarksState, paper: Paper, raw: string): MarksR
   return { ms, msg: b(`Got it: ${heard}. ${rangeText(left, 'en')} left.`, `ठीक है: ${heard}। ${rangeText(left, 'hi')} बाकी।`), tone: 'normal' }
 }
 
+// ───────────── Grades and the class summary ─────────────
+
+/** CBSE-style nine-point grades by percentage (A1 91–100 … E2 20 and below). 33% is the pass mark. */
+export const GRADES: { g: string; min: number }[] = [
+  { g: 'A1', min: 91 }, { g: 'A2', min: 81 }, { g: 'B1', min: 71 }, { g: 'B2', min: 61 }, { g: 'C1', min: 51 },
+  { g: 'C2', min: 41 }, { g: 'D', min: 33 }, { g: 'E1', min: 21 }, { g: 'E2', min: 0 },
+]
+export const PASS_PCT = 33
+export function gradeOf(got: number, max: number): string {
+  const pct = max > 0 ? Math.round((got / max) * 100) : 0
+  return GRADES.find(x => pct >= x.min)!.g
+}
+
+export interface ClassSummary {
+  saved: number
+  of: number
+  max: number
+  avg: number
+  high: { roll: number; name: string; total: number }
+  low: { roll: number; name: string; total: number }
+  passed: number
+  grades: { g: string; count: number }[]
+  weak: { n: number; chapter: number; pct: number }[]
+  needHelp: { roll: number; name: string; total: number }[]
+}
+
+/** Everything a head teacher asks for after a test, from saved copies only. */
+export function classSummary(ms: MarksState, paper: Paper): ClassSummary | null {
+  const rows = ROSTER.map(s => ({ roll: s.roll, name: s.name, total: ms.copies[s.roll]?.saved?.total })).filter((r): r is { roll: number; name: string; total: number } => r.total !== undefined)
+  if (!rows.length) return null
+  const max = qList(paper).reduce((s, x) => s + x.item.marks, 0)
+  const sorted = [...rows].sort((a, b) => b.total - a.total)
+  const counts = new Map<string, number>()
+  for (const r of rows) { const g = gradeOf(r.total, max); counts.set(g, (counts.get(g) ?? 0) + 1) }
+  const passMark = (max * PASS_PCT) / 100
+  return {
+    saved: rows.length, of: ROSTER.length, max,
+    avg: rows.reduce((s, r) => s + r.total, 0) / rows.length,
+    high: sorted[0], low: sorted[sorted.length - 1],
+    passed: rows.filter(r => r.total >= passMark).length,
+    grades: GRADES.filter(x => counts.has(x.g)).map(x => ({ g: x.g, count: counts.get(x.g)! })),
+    weak: questionStats(ms, paper).filter(s => s.pct < 100).sort((a, b) => a.pct - b.pct).slice(0, 2).map(s => ({ n: s.n, chapter: s.chapter, pct: s.pct })),
+    needHelp: rows.filter(r => r.total < passMark).sort((a, b) => a.total - b.total),
+  }
+}
+
 export function classReport(ms: MarksState, paper: Paper): { msg: Bilingual; tone: 'normal' | 'warn' } {
   const saved = Object.values(ms.copies).filter(c => c.saved)
   if (!saved.length) return { msg: b("No copies are saved yet, so there's nothing to report. Let's start with roll 1.", 'अभी कोई कॉपी सेव नहीं हुई, तो रिपोर्ट नहीं बन सकती। रोल 1 से शुरू करते हैं।'), tone: 'warn' }
@@ -433,10 +479,13 @@ export function classReport(ms: MarksState, paper: Paper): { msg: Bilingual; ton
   const avg = saved.reduce((s, c) => s + c.saved!.total, 0) / saved.length
   const max = qList(paper).reduce((s, x) => s + x.item.marks, 0)
   const copies = (n: number) => (n === 1 ? '1 copy' : `${n} copies`)
+  const sum = classSummary(ms, paper)!
+  const top = sum.grades.filter(g => g.g.startsWith('A')).reduce((s, g) => s + g.count, 0)
+  const pass = b(` ${sum.passed} of ${sum.saved} passed${top ? `, and ${top} got an A grade` : ''}.`, ` ${sum.saved} में से ${sum.passed} पास${top ? `, ${top} को A ग्रेड` : ''}।`)
   return {
     msg: b(
-      `${copies(saved.length)} saved, class average ${avg.toFixed(1)} out of ${max}. ${weak.length ? `The class found ${weak.map(w => `Q${w.n} (${Math.round(w.pct)}%, chapter ${w.chapter})`).join(' and ')} hardest, so those may need another go in class.` : 'Everyone got full marks on every question. Great work!'}`,
-      `${saved.length} कॉपियाँ सेव, क्लास का औसत ${max} में से ${avg.toFixed(1)}। ${weak.length ? `सबसे ज़्यादा दिक्कत ${weak.map(w => `Q${w.n} (${Math.round(w.pct)}%, चैप्टर ${w.chapter})`).join(' और ')} में हुई, इन्हें क्लास में एक बार और करवा सकते हैं।` : 'हर सवाल में सबको पूरे मार्क्स मिले। बहुत बढ़िया!'}`),
+      `${copies(saved.length)} saved, class average ${avg.toFixed(1)} out of ${max}.${pass.en} ${weak.length ? `The class found ${weak.map(w => `Q${w.n} (${Math.round(w.pct)}%, chapter ${w.chapter})`).join(' and ')} hardest, so those may need another go in class.` : 'Everyone got full marks on every question. Great work!'}`,
+      `${saved.length} कॉपियाँ सेव, क्लास का औसत ${max} में से ${avg.toFixed(1)}।${pass.hi} ${weak.length ? `सबसे ज़्यादा दिक्कत ${weak.map(w => `Q${w.n} (${Math.round(w.pct)}%, चैप्टर ${w.chapter})`).join(' और ')} में हुई, इन्हें क्लास में एक बार और करवा सकते हैं।` : 'हर सवाल में सबको पूरे मार्क्स मिले। बहुत बढ़िया!'}`),
     tone: 'normal',
   }
 }

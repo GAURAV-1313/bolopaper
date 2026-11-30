@@ -23,7 +23,7 @@ export async function readSheet(file: File, paper: Paper): Promise<SheetReading 
   try { image = await toJpeg(file) } catch { return { ok: false, error: 'That file is not a photo I can open. Use a JPG or PNG.' } }
   const questions = numbered(paper).map(x => ({
     n: x.n, type: x.q.type, marks: x.item.marks, text: x.q.text.en,
-    options: x.q.options?.map(o => o.en), answer: x.q.answer.en,
+    options: x.q.options?.map(o => o.en), answer: x.q.pairs ? `Correct matches: ${x.q.pairs.map(p => `${p.left.en} → ${p.right.en}`).join('; ')}` : x.q.answer.en,
     steps: x.q.steps?.map(s => ({ marks: s.marks, text: s.text.en })),
   }))
   try {

@@ -31,6 +31,9 @@ export type Intent =
   | { kind: 'lang'; lang: PaperLang }
   | { kind: 'toMarks' }
   | { kind: 'delegate' }
+  | { kind: 'sets' }
+  | { kind: 'board' }
+  | { kind: 'addOwn'; items: { text: string; marks?: number }[] }
   | { kind: 'unknown' }
 
 export interface SpecPartial {
@@ -49,6 +52,8 @@ export interface SpecPartial {
 
 const TYPE_WORDS: [string[], QType][] = [
   [['mcq', 'mcqs', 'mcqz', 'objective', 'objectives', 'bahuvikalpiy', 'choice', 'multiple'], 'mcq'],
+  [['fill', 'fills', 'fillup', 'fillups', 'blank', 'blanks', 'rikt'], 'fill'],
+  [['match', 'matching', 'milan', 'sumelit'], 'match'],
   [['short', 'shorts', 'chhote', 'chota', 'chhota', 'laghu', 'saa', 'sa'], 'short'],
   [['numerical', 'numericals', 'numeric', 'numerics', 'sankhyatmak', 'calculation', 'calculations', 'sum', 'sums'], 'numerical'],
   [['long', 'longs', 'bade', 'bada', 'deergh', 'dirgh', 'laa', 'la'], 'long'],
@@ -72,7 +77,7 @@ export function findRefs(t: string[]): { ref: Ref; at: number }[] {
   for (let i = 0; i < t.length; i++) {
     const w = t[i]
     // section b ... q 2 / section b ka doosra
-    if (w === 'section' && t[i + 1] && /^[a-d]$/.test(t[i + 1])) {
+    if (w === 'section' && t[i + 1] && /^[a-f]$/.test(t[i + 1])) {
       const section = t[i + 1].toUpperCase()
       for (let j = i + 2; j < Math.min(t.length, i + 7); j++) {
         const ord = ordinalValue(t[j])
@@ -234,9 +239,47 @@ const ADD_VERBS = ['add', 'jodo', 'jod', 'jodiye', 'daalo', 'daal', 'dalo', 'inc
 const ADD_PHRASES = ['ek aur', 'aur ek', 'one more', 'aur do', 'aur 1', 'aur 2', 'aur 3']
 const SWAP_VERBS = ['swap', 'exchange', 'adla', 'adla-badli', 'interchange']
 
+// "My own question: What is friction? 2 marks" / "apna sawaal hai, ..." / "मेरा सवाल: ..."
+// Needs a separator (colon, comma, dash) or "hai/likho/jodo" after the opening words, so ordinary edits never match.
+const OWN_HEAD = /^\s*(?:please\s+)?(?:add\s+)?(?:my own question|my question|own question|add this question|apna\s+(?:khud\s+ka\s+)?(?:sawaa?l|savaal|question|prashn)|mera\s+(?:apna\s+)?(?:sawaa?l|savaal|question|prashn)|khud\s+ka\s+(?:sawaa?l|question)|(?:मेरा|अपना)\s+(?:अपना\s+)?(?:सवाल|प्रश्न))(?:\s*[:：,\-–—]\s*|\s+(?:hai|है|likho|लिखो|jodo|जोड़ो|add karo)\s*[:：,]?\s*)(.{8,})$/is
+const OWN_MARKS = /[\s,;(]*(\d+(?:\.5)?|ek|do|teen|char|chaar|paanch|one|two|three|four|five|एक|दो|तीन|चार|पाँच|पांच)\s*(?:marks?|ank|अंक|मार्क्स|मार्क)(?:\s+(?:ka|ke|का|के|wala|वाला))?[\s).]*$/i
+const NUM_WORD: Record<string, number> = { ek: 1, one: 1, 'एक': 1, do: 2, two: 2, 'दो': 2, teen: 3, three: 3, 'तीन': 3, char: 4, chaar: 4, four: 4, 'चार': 4, paanch: 5, five: 5, 'पाँच': 5, 'पांच': 5 }
+const OWN_MANY = /^\s*(?:please\s+)?(?:add\s+)?(?:my own questions|my questions|own questions|these questions|apne\s+(?:sawaa?l|savaal|questions|prashn)|mere\s+(?:sawaa?l|savaal|questions|prashn)|ye\s+(?:sawaa?l|questions)|(?:मेरे|अपने|ये)\s+(?:सवाल|प्रश्न))(?:\s*[:：,\-–—]\s*|\s+(?:hain|hai|हैं|है|likho|लिखो|jodo|जोड़ो|add karo)\s*[:：,]?\s*)(.{8,})$/is
+
+/**
+ * One or more of the teacher's own questions. Several come as a numbered list, the way Wispr Flow
+ * writes one out: "My own questions: 1. What is friction? 2 marks. 2. Define force. 1 mark".
+ */
+export function ownQuestions(raw: string): { text: string; marks?: number }[] | null {
+  const many = OWN_MANY.exec(raw)
+  if (many) {
+    const parts = many[1].split(/(?:^|\s|\n)(?:q(?:uestion)?\s*)?\d{1,2}\s*[.)]\s+/i).map(x => x.trim()).filter(Boolean)
+    const out = parts.map(x => ownQuestion(`my own question: ${x}`)).filter((x): x is { text: string; marks?: number } => !!x)
+    return out.length ? out.slice(0, 20) : null
+  }
+  const one = ownQuestion(raw)
+  return one ? [one] : null
+}
+
+export function ownQuestion(raw: string): { text: string; marks?: number } | null {
+  const m = OWN_HEAD.exec(raw)
+  if (!m) return null
+  let text = m[1].trim()
+  let marks: number | undefined
+  const mk = OWN_MARKS.exec(text)
+  if (mk) { marks = NUM_WORD[mk[1].toLowerCase()] ?? Number(mk[1]); text = text.slice(0, mk.index).trim() }
+  text = text.replace(/^["“']|["”']$/g, '').replace(/[,;]$/, '').replace(/\s+(?:and|aur|और)$/i, '').trim()
+  if (text.length < 8) return null
+  return { text: text[0].toUpperCase() + text.slice(1), marks: marks && marks > 0 && marks <= 10 ? marks : undefined }
+}
+
 export function parse(raw: string, ctx: { hasPaper: boolean } = { hasPaper: true }): Intent {
+  if (ctx.hasPaper) { const own = ownQuestions(raw); if (own) return { kind: 'addOwn', items: own } }
   // "ek chhota sa test" describes the test, it is not "one short question".
   const s = normalize(raw).replace(/\b(ek |one |a )?(chh?ot[aie]|small|short|bad[aie]|lamb[aie]|long|big)( s[aie])? (test|paper|pepar|quiz|exam)\b/g, '$4')
+    // multi-word question types become one word: "fill in the blanks" → fill, "match the following" → match
+    .replace(/\bfill (in )?(the )?blanks?\b|\bfill ups?\b|\b(rikt|khali|khaali) (sthan|sthaan|jagah)\b/g, 'fill')
+    .replace(/\bmatch (the )?(following|columns?|pairs?)\b|\b(milan|sumelit|jodi) (karo|kijiye|karna|milao|wala|wale|vala|vale)\b|\bcolumn milao\b/g, 'match')
   const t = tokens(s)
   if (!t.length) return { kind: 'unknown' }
 
@@ -253,6 +296,8 @@ export function parse(raw: string, ctx: { hasPaper: boolean } = { hasPaper: true
   if (hasSeq(s, 'help', 'madad', 'kya kya bol', 'what can i say', 'what can you do')) return { kind: 'help' }
   if (hasSeq(s, 'what changed', 'kya badla', 'kya change', 'what did you change', 'last change')) return { kind: 'whatChanged' }
   if (ctx.hasPaper && hasSeq(s, 'marks entry', 'enter marks', 'start marking', 'check copies', 'copies check', 'copy check', 'marks dalne', 'marks bharne', 'marks daalne', 'ank bharne', 'checking shuru', 'marking shuru', 'marks mode')) return { kind: 'toMarks' }
+  if (ctx.hasPaper && hasSeq(s, 'board pe', 'board par', 'board mode', 'on the board', 'blackboard', 'black board', 'smart board', 'smartboard', 'projector', 'screen pe dikhao', 'bade screen', 'big screen', 'class ko dikhao', 'show the class')) return { kind: 'board' }
+  if (ctx.hasPaper && hasSeq(s, 'set b', 'set a', 'do set', '2 set', '2 sets', 'two sets', 'dusra set', 'doosra set', 'alag set', 'sets bana', 'sets banao', 'shuffle', 'jumble')) return { kind: 'sets' }
   if (hasSeq(s, 'start over', 'new paper', 'naya paper', 'fresh paper', 'restart', 'shuru se', 'phir se shuru')) return { kind: 'restart' }
 
   const refs = ctx.hasPaper ? findRefs(t) : []

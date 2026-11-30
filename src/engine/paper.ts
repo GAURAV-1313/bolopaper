@@ -20,6 +20,8 @@ export interface PaperMeta {
   date?: string
   /** Set when the teacher renamed the paper, so the title is the same in both languages. */
   titleEdited?: boolean
+  /** Printed as Set A or Set B. Set B has the same questions in another order, with MCQ options shuffled. */
+  set?: 'A' | 'B'
   title: string
   durationMin: number
   lang: PaperLang
@@ -34,6 +36,8 @@ export interface Paper {
 
 export interface Counts {
   mcq: number
+  fill: number
+  match: number
   short: number
   numerical: number
   long: number
@@ -57,7 +61,7 @@ export interface Numbered {
   q: Question
 }
 
-export const TYPE_ORDER: QType[] = ['mcq', 'short', 'numerical', 'long']
+export const TYPE_ORDER: QType[] = ['mcq', 'fill', 'match', 'short', 'numerical', 'long']
 export const getQ = (id: string) => ALL.get(id)!
 
 let uidCounter = 0
@@ -273,12 +277,12 @@ export function setLang(p: Paper, lang: PaperLang): EditResult {
 /** Suggest a pattern that adds up exactly to the requested total, close to a typical school test mix. */
 export function suggestPattern(totalMarks: number, allowNumerical = true): Counts | null {
   let best: { c: Counts; score: number } | null = null
-  const target = { mcq: 0.25, short: 0.3, numerical: allowNumerical ? 0.15 : 0, long: allowNumerical ? 0.3 : 0.45 }
+  const target: Counts = { fill: 0, match: 0, mcq: 0.25, short: 0.3, numerical: allowNumerical ? 0.15 : 0, long: allowNumerical ? 0.3 : 0.45 }
   for (let mcq = 0; mcq <= 12; mcq++)
     for (let short = 0; short <= 8; short++)
       for (let numerical = 0; numerical <= (allowNumerical ? 4 : 0); numerical++)
         for (let long = 0; long <= 4; long++) {
-          const c = { mcq, short, numerical, long }
+          const c = { mcq, fill: 0, match: 0, short, numerical, long }
           if (sumCounts(c) !== totalMarks) continue
           const score = TYPE_ORDER.reduce((s, t) => s + Math.abs((c[t] * DEFAULT_MARKS[t]) / totalMarks - target[t]), 0)
           if (!best || score < best.score) best = { c, score }
@@ -288,7 +292,99 @@ export function suggestPattern(totalMarks: number, allowNumerical = true): Count
 
 /** How many questions of each type the demo bank can give for these chapters. */
 export function available(chapters: number[]): Counts {
-  const c: Counts = { mcq: 0, short: 0, numerical: 0, long: 0 }
+  const c: Counts = { mcq: 0, fill: 0, match: 0, short: 0, numerical: 0, long: 0 }
   for (const q of BANK) if (chapters.includes(q.chapter)) c[q.type]++
   return c
+}
+
+/** The teacher's own dictated question. Its section comes from its marks and wording. */
+export function ownType(text: string, marks?: number): QType {
+  if (/_{3,}|\bblank\b|रिक्त/i.test(text)) return 'fill'
+  if (marks !== undefined && marks >= 4) return 'long'
+  if (marks === 3 && /\d/.test(text)) return 'numerical'
+  return 'short'
+}
+
+export function addOwnQ(p: Paper, text: string, marks?: number, seed = Date.now()): EditResult {
+  return addOwnQs(p, [{ text, marks }], seed)
+}
+
+/** Several of the teacher's own questions, dictated together ("1. … 2. … 3. …"), added as one change. */
+export function addOwnQs(p: Paper, list: { text: string; marks?: number }[], seed = Date.now()): EditResult {
+  const items: Item[] = []
+  for (const [k, { text, marks }] of list.entries()) {
+  const type = ownType(text, marks)
+  const m = marks ?? DEFAULT_MARKS[type]
+  if (!(m > 0 && m <= 10) || Math.round(m * 2) !== m * 2) return { ok: false, error: { code: 'marks_range', marks: m } }
+  const q: Question = {
+    id: `own-${seed.toString(36)}${k ? `-${k}` : ''}`, chapter: p.meta.chapters[0], type, level: 'medium',
+    text: { en: text, hi: text },
+    answer: { en: 'Your own question: write the answer you expect here.', hi: 'आपका अपना सवाल: अपेक्षित उत्तर यहाँ लिखें।' },
+    verified: false, source: 'teacher',
+  }
+  ALL.set(q.id, q)
+  if (BOOK.slug === p.meta.subject && BOOK.classLevel === p.meta.classLevel) BANK.push(q) // into the bank, so later papers can use it too
+  items.push({ uid: uid(), qid: q.id, marks: m })
+  }
+  const np = bump(p, [...p.items, ...items])
+  return { ok: true, paper: np, diff: { kind: 'add', after: items.map(i => findN(np, i.uid)!), totalBefore: total(p), totalAfter: total(np), touchedUid: items[items.length - 1].uid } }
+}
+
+/**
+ * The teacher changed a question's wording on the paper itself (typed, dictated with Wispr Flow, or
+ * rewritten with Flow's Command Mode). The question gets a new copy with the new words; the bank's
+ * original stays as it was, and undo brings the old wording back.
+ */
+export function rewordQ(p: Paper, uidOf: string, lang: 'en' | 'hi', text: string): EditResult {
+  const cur = findN(p, uidOf)
+  if (!cur) return { ok: false, error: { code: 'no_such_question', n: 0, count: p.items.length } }
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (clean.length < 3 || clean === cur.q.text[lang]) return { ok: false, error: { code: 'no_such_question', n: cur.n, count: p.items.length } }
+  const base = cur.q.id.replace(/~w\d+$/, '')
+  const id = `${base}~w${p.version + 1}`
+  // A question written in one language only keeps both fields the same, so it shows once.
+  const same = cur.q.text.en === cur.q.text.hi
+  ALL.set(id, { ...cur.q, id, text: same ? { en: clean, hi: clean } : { ...cur.q.text, [lang]: clean } })
+  const np = bump(p, p.items.map(i => (i.uid === uidOf ? { ...i, qid: id } : i)))
+  return { ok: true, paper: np, diff: { kind: 'replace', before: [cur], after: [findN(np, uidOf)!], totalBefore: total(p), totalAfter: total(np), touchedUid: uidOf } }
+}
+
+// ───────────── Set A and Set B ─────────────
+
+/**
+ * Set B of a paper: the same questions and marks, so both sets are equally hard, but in another
+ * order inside each section, with MCQ options and match columns shuffled. Children sitting
+ * next to each other then cannot copy answers. Questions keep their sections, so totals match.
+ */
+export function setB(p: Paper): Paper {
+  let h = p.version
+  for (const i of p.items) for (const ch of i.qid) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  const r = rng(h)
+  const items: Item[] = []
+  for (const type of TYPE_ORDER) {
+    const group = p.items.filter(i => getQ(i.qid).type === type)
+    const shuffled = [...group]
+    for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]] }
+    // make sure the order really changed
+    if (shuffled.length > 1 && shuffled.every((x, i) => x === group[i])) shuffled.push(shuffled.shift()!)
+    for (const it of shuffled) items.push({ ...it, qid: variantB(getQ(it.qid), r) })
+  }
+  return { ...p, items, meta: { ...p.meta, set: 'B' } }
+}
+
+/** The Set B copy of a question: MCQ options in another order (answer moves too), match columns re-shuffled. */
+function variantB(q: Question, r: () => number): string {
+  if (!q.options && !q.pairs) return q.id
+  const id = `${q.id}~B`
+  if (ALL.has(id)) return id
+  if (q.options && q.answerIndex !== undefined) {
+    const idx = q.options.map((_, i) => i)
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]] }
+    let answerIndex = idx.indexOf(q.answerIndex)
+    if (answerIndex === q.answerIndex) { idx.push(idx.shift()!); answerIndex = idx.indexOf(q.answerIndex) }
+    ALL.set(id, { ...q, id, options: idx.map(i => q.options![i]), answerIndex, answer: q.options[q.answerIndex] })
+  } else {
+    ALL.set(id, { ...q, id }) // a new id gives the match columns another shuffle
+  }
+  return id
 }

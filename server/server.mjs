@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto'
 import { extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SYSTEM_PROMPT, SCHEMA, contextBlock } from './understand.mjs'
-import { ensure, readPack } from './corpus.mjs'
+import { ensure, readPack, storeOwn } from './corpus.mjs'
 
 // Read ../.env if it exists. Variables already set in the shell win.
 try { process.loadEnvFile(fileURLToPath(new URL('../.env', import.meta.url))) } catch { /* no .env: fine */ }
@@ -356,6 +356,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname === '/api/tts' && req.method === 'POST') return await tts(req, res)
     if (url.pathname === '/api/understand' && req.method === 'POST') return await understand(req, res)
     if (url.pathname === '/api/corpus' && req.method === 'POST') return await corpus(req, res)
+    if (url.pathname === '/api/own' && req.method === 'POST') { const ok = await storeOwn(await readJson(req)); return json(res, ok ? 200 : 400, { ok }) }
     if (url.pathname === '/api/evaluate' && req.method === 'POST') return await evaluate(req, res)
     if (url.pathname === '/api/health') return json(res, 200, { ok: true })
     if (url.pathname.startsWith('/api/')) return json(res, 404, { error: 'No such endpoint.' })

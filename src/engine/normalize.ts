@@ -8,7 +8,7 @@ const DEVANAGARI_DIGITS: Record<string, string> = {
 // Devanagari words the parser cares about → Latin spelling used everywhere else.
 // Longest first so "पाँचवाँ" wins over "पाँच".
 const DEVANAGARI_WORDS: [string, string][] = ([
-  ['बहुविकल्पीय', 'mcq'], ['संख्यात्मक', 'numerical'], ['न्यूमेरिकल', 'numerical'], ['लघु', 'short'], ['दीर्घ', 'long'],
+  ['बहुविकल्पीय', 'mcq'], ['रिक्त', 'rikt'], ['स्थान', 'sthan'], ['खाली', 'khali'], ['जगह', 'jagah'], ['मिलान', 'milan'], ['सुमेलित', 'sumelit'], ['फिल', 'fill'], ['ब्लैंक्स', 'blanks'], ['ब्लैंक', 'blank'], ['मैच', 'match'], ['कीजिए', 'kijiye'], ['करो', 'karo'], ['संख्यात्मक', 'numerical'], ['न्यूमेरिकल', 'numerical'], ['लघु', 'short'], ['दीर्घ', 'long'],
   ['प्रश्नपत्र', 'paper'], ['प्रश्न', 'prashn'], ['सवाल', 'sawaal'], ['पेपर', 'paper'], ['अध्याय', 'chapter'], ['चैप्टर', 'chapter'],
   ['कक्षा', 'class'], ['क्लास', 'class'], ['विज्ञान', 'science'], ['साइंस', 'science'], ['अंक', 'ank'], ['नंबर', 'number'], ['मार्क्स', 'marks'],
   ['हटाओ', 'hatao'], ['हटा', 'hata'], ['बदलो', 'badlo'], ['बदल', 'badal'], ['जोड़ो', 'jodo'], ['जोड़', 'jod'], ['डालो', 'daalo'], ['डाल', 'daal'],

@@ -50,7 +50,13 @@ See [JUDGES.md](JUDGES.md) for a 3-minute walkthrough. Sample printouts made by 
 | `Marks entry` | Opens marks for class 8-B (12 made-up students) |
 | `Roll 1, Q1 ek, Q2 zero, Q3 do, Q4 dedh, Q5 terah` | Asks "Q5: did you say 3 or 13? Its maximum is 3." |
 | `copy pe 9 likha hai` | Checks the total written on the copy against the questions |
-| `class report` | Reads out the class average and the weakest questions |
+| `Chapter 5, 4 MCQ, 3 fill in the blanks, 1 match the following` | Fill in the blanks and match the following get their own sections; the match columns are shuffled and never line up |
+| `My own question: Why do we slip on a wet floor? 2 marks` | Adds the teacher's own question in red pen (a natural fit for Wispr Flow dictation) and stores it in the bank for later papers |
+| `Set B banao` | Points to Set B in the Print menu: same questions, another order, MCQ options shuffled. Set A and Set B also print side by side on one sheet, half A4 each |
+| `board pe dikhao` | Shows the paper one question at a time, large, for a projector or smart board, with the answer on A and read-aloud |
+| `class report` | Reads out the class average, how many passed, A grades and the weakest questions |
+
+In marks, the marksheet shows CBSE-style grades (A1 to E2, 33% to pass), "Summary for the principal" drafts the class result for WhatsApp, and "Check many copies" takes several photos at once and checks each when its roll comes up.
 
 ## How it works
 
@@ -107,8 +113,13 @@ Teachers talk all day, so every place in BoloPaper where you would type also tak
 | Class list (Marks tab) | “Roll 1 Aman Gupta, roll 2 Riya Sharma, roll 3 Kabir Khan…” | The whole class in one breath. Roll numbers follow the order spoken. |
 | Note to a parent (Marks tab, after saving a copy) | “Class mein dhyaan deta hai, bas likhne ki speed badhani hai.” | Your words go into the WhatsApp message with the child’s marks and what to practise. |
 | The paper header | “Half-yearly exam”, “12 December” | Click the school name, exam name or date on the paper and dictate the change. |
+| Any question on the paper | Click a question and dictate new wording, or highlight it and use **Flow Command Mode**: “make this simpler for class 3”, “translate this to Hindi” | The new words replace the question right on the paper; options, marks and answer stay. The change is saved as a new version (say “undo” to go back), and the conversation shows “Q2 now reads the way you wrote it with Wispr Flow”. The bank’s original is untouched. |
+| Your own questions, many at once | “My own questions: 1. What is friction? 2 marks. 2. Define force. 1 mark. 3. Explain how a cyclone forms. 5 marks.” | Flow writes the numbered list; BoloPaper splits it into questions, places each in the right section by its marks, and shows them in red pen for one “haan”. Works in Hindi too (“मेरे सवाल: 1. … 2. …”). |
+| Summary for the principal, parent notes | Your remark, in your words | Copied into the WhatsApp message as you said it. |
 
-Detection is in `src/components/VoiceStage.tsx` (`onBeforeInput`: a paste, or one large insert, marks the line as coming from Flow).
+Under the talk box, a meter shows how this session’s instructions came in: **“92% hands-free · 7 spoken · 5 via Wispr Flow · 1 typed”**.
+
+How Flow is detected: Flow types into whatever box has focus, so BoloPaper watches how text arrives. A paste, a replacement, or a big insert with almost no keystrokes marks the input as Flow (`onBeforeInput` in `src/components/VoiceStage.tsx` for the talk box, `Words` in `src/components/Paper.tsx` for questions on the paper). Wispr Flow’s public developer API is closed to new customers, so BoloPaper works with the Flow desktop app the teacher already has rather than calling an API.
 
 ### Flow kit for teachers
 

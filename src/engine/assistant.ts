@@ -6,7 +6,7 @@ import { guessLang } from './normalize'
 import { classLabel, initialMarks, marksRespond, ROSTER, studentName, type MarksState } from './marks'
 import { parse, type Intent, type Ref, type SpecPartial } from './parse'
 import {
-  addQ, available, buildPaper, countTotal, numbered, removeQ, replaceQ, setLang, setMarks, suggestPattern, sumCounts, swapQ, total,
+  addOwnQs, addQ, rewordQ, available, buildPaper, TYPE_ORDER, countTotal, numbered, removeQ, replaceQ, setLang, setMarks, suggestPattern, sumCounts, swapQ, total,
   type Counts, type Diff, type EditError, type EditResult, type Paper, type PaperLang, type Spec,
 } from './paper'
 
@@ -53,6 +53,8 @@ export interface State {
   retried?: boolean
   /** How many times in a row the current question was asked without an answer. */
   askedTimes?: number
+  /** Board mode was asked for by voice; the app opens it and clears this. */
+  showBoard?: boolean
   /** The teacher said "you decide": fill whatever is missing with sensible choices. */
   delegated?: boolean
   /** Choices made on the teacher's behalf, said together when the paper is ready. */
@@ -93,11 +95,11 @@ let turnId = 0
 /** After restoring saved work, new lines continue numbering from the saved ones. */
 export function continueTurnIds(turns: Turn[]) { turnId = Math.max(turnId, ...turns.map(t => t.id)) }
 
-const EN_TYPE: Record<QType, [string, string]> = { mcq: ['MCQ', 'MCQs'], short: ['short answer', 'short answers'], numerical: ['numerical', 'numericals'], long: ['long answer', 'long answers'] }
+const EN_TYPE: Record<QType, [string, string]> = { mcq: ['MCQ', 'MCQs'], fill: ['fill in the blank', 'fill in the blanks'], match: ['match the following', 'match the following'], short: ['short answer', 'short answers'], numerical: ['numerical', 'numericals'], long: ['long answer', 'long answers'] }
 const typeName = (t: QType, n: number, l: ReplyLang) => (l === 'hi' ? `${n} ${HI_TYPE[t][n === 1 ? 0 : 1]}` : `${n} ${EN_TYPE[t][n === 1 ? 0 : 1]}`)
 const andList = (xs: string[], l: ReplyLang) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} ${l === 'hi' ? 'और' : 'and'} ${xs[xs.length - 1]}` : xs[0] ?? '')
 const patternText = (c: Counts, l: ReplyLang) =>
-  andList((['mcq', 'short', 'numerical', 'long'] as QType[]).filter(t => c[t] > 0).map(t => typeName(t, c[t], l)), l)
+  andList(TYPE_ORDER.filter(t => c[t] > 0).map(t => typeName(t, c[t], l)), l)
 const chapterList = (chs: number[], l: ReplyLang) => {
   const list = chs.length > 1 ? `${chs.slice(0, -1).join(', ')} ${l === 'hi' ? 'और' : 'and'} ${chs[chs.length - 1]}` : `${chs[0]}`
   return l === 'hi' ? `चैप्टर ${list}` : `chapter${chs.length > 1 ? 's' : ''} ${list}`
@@ -105,7 +107,7 @@ const chapterList = (chs: number[], l: ReplyLang) => {
 const marksWord = (n: number, l: ReplyLang) => (l === 'hi' ? `${n} मार्क${n === 1 ? '' : 'स'}` : `${n} mark${n === 1 ? '' : 's'}`)
 /** A few ways to say the same short thing, so it does not sound like a recording. */
 const vary = <T,>(xs: T[]): T => xs[turnId % xs.length]
-const HI_TYPE: Record<QType, [string, string]> = { mcq: ['MCQ', 'MCQ'], short: ['छोटा सवाल', 'छोटे सवाल'], numerical: ['न्यूमेरिकल', 'न्यूमेरिकल'], long: ['लंबा सवाल', 'लंबे सवाल'] }
+const HI_TYPE: Record<QType, [string, string]> = { mcq: ['MCQ', 'MCQ'], fill: ['रिक्त स्थान', 'रिक्त स्थान'], match: ['मिलान वाला सवाल', 'मिलान वाले सवाल'], short: ['छोटा सवाल', 'छोटे सवाल'], numerical: ['न्यूमेरिकल', 'न्यूमेरिकल'], long: ['लंबा सवाल', 'लंबे सवाल'] }
 
 function say(st: State, msg: Bilingual, tone: Turn['tone'] = 'normal'): State {
   return { ...st, turns: [...st.turns, { id: ++turnId, who: 'assistant', text: msg[st.replyLang], lang: st.replyLang, tone }] }
@@ -117,7 +119,7 @@ function mergeSpec(a: SpecPartial, x: SpecPartial): SpecPartial {
   return { ...a, ...x, counts: x.counts ? { ...(a.counts ?? {}), ...x.counts } : a.counts }
 }
 
-const DEFAULT_WANT: Counts = { mcq: 5, short: 3, numerical: 2, long: 2 }
+const DEFAULT_WANT: Counts = { mcq: 5, fill: 0, match: 0, short: 3, numerical: 2, long: 2 }
 const packName = (cls: number, subj: string, l: ReplyLang) => {
   const name = subj.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase())
   return l === 'hi' ? `कक्षा ${cls} ${name}` : `Class ${cls} ${name}`
@@ -182,7 +184,7 @@ function nextQuestion(st: State): State {
       : b(`Class ${sp.classLevel}, got it. Which subject?`, `क्लास ${sp.classLevel}, ठीक है। कौन-सा विषय?`)
     return ask('classSubject', q)
   }
-  const want: Counts = { mcq: sp.counts?.mcq ?? DEFAULT_WANT.mcq, short: sp.counts?.short ?? DEFAULT_WANT.short, numerical: sp.counts?.numerical ?? DEFAULT_WANT.numerical, long: sp.counts?.long ?? DEFAULT_WANT.long }
+  const want: Counts = { fill: sp.counts?.fill ?? 0, match: sp.counts?.match ?? 0, mcq: sp.counts?.mcq ?? DEFAULT_WANT.mcq, short: sp.counts?.short ?? DEFAULT_WANT.short, numerical: sp.counts?.numerical ?? DEFAULT_WANT.numerical, long: sp.counts?.long ?? DEFAULT_WANT.long }
   if (other && !canWrite) {
     const why = st.fetchFailed ? b("I couldn't write new questions just now", 'अभी नए सवाल नहीं लिख पाया') : b("I can't write new questions right now (no key, or the budget is used up)", 'अभी नए सवाल नहीं लिख सकता (key नहीं है या बजट खत्म है)')
     notes.push(b(`${why.en}, so I'm using ${packName(BOOK.classLevel, BOOK.slug, 'en')}.`, `${why.hi}, इसलिए ${packName(BOOK.classLevel, BOOK.slug, 'hi')} ले रहा हूँ।`))
@@ -258,7 +260,7 @@ function nextQuestion(st: State): State {
       ]))
     }
   } else {
-    counts = { mcq: c!.mcq ?? 0, short: c!.short ?? 0, numerical: c!.numerical ?? 0, long: c!.long ?? 0 }
+    counts = { mcq: c!.mcq ?? 0, fill: c!.fill ?? 0, match: c!.match ?? 0, short: c!.short ?? 0, numerical: c!.numerical ?? 0, long: c!.long ?? 0 }
   }
   st = { ...st, spec: { ...st.spec, counts } }
 
@@ -277,7 +279,7 @@ function nextQuestion(st: State): State {
 
   // availability
   const av = available(chapters)
-  const short = (['mcq', 'short', 'numerical', 'long'] as QType[]).filter(t => counts[t] > av[t])
+  const short = TYPE_ORDER.filter(t => counts[t] > av[t])
   if (short.length) {
     const f = askFetch(st, { classLevel: BOOK.classLevel, subject: BOOK.slug, chapters, topic: sp.topic, want: counts })
     if (f) return f
@@ -448,16 +450,16 @@ function writeForEdit(st: State, it: Intent, raw: string, e: EditError): State |
   const target = it.kind === 'replace' && it.ref.n ? list.find(x => x.n === it.ref.n) : undefined
   const type: QType = (it.kind === 'add' || it.kind === 'replace') && it.type ? it.type : e.code === 'none_left' ? e.type : target?.q.type ?? 'mcq'
   const chapter = (it.kind === 'add' || it.kind === 'replace') && it.chapter ? it.chapter : target?.q.chapter ?? st.paper.meta.chapters[0]
-  const want: Counts = { mcq: 0, short: 0, numerical: 0, long: 0 }
+  const want: Counts = { mcq: 0, fill: 0, match: 0, short: 0, numerical: 0, long: 0 }
   want[type] = Math.max(2, it.kind === 'add' ? it.count + 1 : 2)
   const level = e.code === 'no_level' ? (e.dir === 'easier' ? 'easy' : 'hard') : undefined
   const f = askFetch({ ...st, fetchTries: 0 }, { classLevel: st.paper.meta.classLevel, subject: st.paper.meta.subject, chapters: [chapter], want, fresh: true, level })
   return f ? { ...f, retry: { intent: it, raw } } : null
 }
 
-function stageOrApply(st: State, r: EditResult): State {
+function stageOrApply(st: State, r: EditResult, said?: Bilingual): State {
   if (!r.ok) return say(st, errorMsg(r.error), 'warn')
-  const summary = summarize(r.diff, r.paper)
+  const summary = said ?? summarize(r.diff, r.paper)
   if (st.confirmEdits && r.diff.kind !== 'lang') {
     const ask = vary([b(' Shall I keep it?', ' यह रख लूँ?'), b(' Keep this change?', ' यह बदलाव रखें?')])
     return say({ ...st, pending: { paper: r.paper, diff: r.diff, summary } }, b(summary.en + ask.en, summary.hi + ask.hi), 'ask')
@@ -506,6 +508,27 @@ function handleEdit(st: State, it: Intent, raw: string): State {
       const r = addQ(p, it.type, it.count, { chapter: it.chapter }, seed)
       return (!r.ok && writeForEdit(st, it, raw, r.error)) || stageOrApply(st, r)
     }
+    case 'addOwn': {
+      const r = addOwnQs(p, it.items, seed)
+      if (!r.ok) return stageOrApply(st, r)
+      const x = r.diff.after![0]
+      const totLine = b(` The paper is now ${r.diff.totalAfter} marks.`, ` पेपर अब ${r.diff.totalAfter} मार्क्स का है।`)
+      if (r.diff.after!.length > 1) {
+        const ns = r.diff.after!.map(a => `Q${a.n}`)
+        return stageOrApply(st, r, b(
+          `I've added your ${ns.length} questions as ${andList(ns, 'en')}.${totLine.en} They have no model answers yet, so the key leaves lines for you.`,
+          `आपके ${ns.length} सवाल ${andList(ns, 'hi')} बनकर जुड़ गए।${totLine.hi} इनके मॉडल उत्तर अभी नहीं हैं, उत्तर कुंजी में आपके लिए जगह छोड़ी है।`))
+      }
+      return stageOrApply(st, r, b(
+        `I've added your question as Q${x.n}, a ${EN_TYPE[x.q.type][0]} worth ${marksWord(x.item.marks, 'en')}.${totLine.en} There's no model answer yet, so the key leaves a line for you.`,
+        `आपका सवाल Q${x.n} बनकर जुड़ गया, ${HI_TYPE[x.q.type][0]}, ${marksWord(x.item.marks, 'hi')}।${totLine.hi} इसका मॉडल उत्तर अभी नहीं है, तो उत्तर कुंजी में आपके लिए जगह छोड़ी है।`))
+    }
+    case 'board': return say({ ...st, showBoard: true }, b(
+      'Here it is on the board, one question at a time. Use the arrow keys to move, A to show the answer, and Esc to close.',
+      'बोर्ड पर खोल दिया, एक-एक सवाल। आगे-पीछे के लिए तीर वाली कुंजियाँ, उत्तर के लिए A, और बंद करने के लिए Esc।'), 'done')
+    case 'sets': return say(st, b(
+      'Set B is ready in the Print menu: the same questions in another order, with the MCQ options shuffled, so both sets are equally hard. You can also print Set A and Set B side by side on one sheet, half A4 each.',
+      'सेट B प्रिंट मेनू में तैयार है: वही सवाल, दूसरे क्रम में, MCQ के विकल्प भी बदले हुए, तो दोनों सेट बराबर कठिन हैं। सेट A और सेट B को एक ही शीट पर आधे-आधे A4 में भी छाप सकते हैं।'), 'done')
     case 'swap': {
       const a = resolveRef(p, it.a, st.lastTouchedUid), c = resolveRef(p, it.b, st.lastTouchedUid)
       if (typeof a !== 'number') return say(st, a.error, 'ask')
@@ -561,8 +584,8 @@ const HELP_SETUP = b(
   "Just tell me what you need, the way you'd tell a colleague. For example: “class 5 maths, fractions wala chapter, 20 marks”. If you don't want to choose the mix, say “you decide”.",
   'जैसे किसी साथी को बताते हैं, वैसे ही बोल दीजिए। जैसे: “क्लास 5 गणित, भिन्न वाला चैप्टर, 20 मार्क्स”। सवालों का मिक्स न चुनना हो तो बोलिए “आप ही तय कर लो”।')
 const HELP_EDIT = b(
-  "You can change anything by saying it. For example: “make Q2 easier”, “Q3 ko chapter 4 ka bana do”, “add two more MCQs”, “remove Q5”, “Q4 ko 3 marks ka kar do”, or “read Q3”. When the copies come in, say “marks entry”.",
-  'जो बदलना हो, बस बोल दीजिए। जैसे: “Q2 आसान कर दो”, “Q3 को चैप्टर 4 का बना दो”, “दो MCQ और डालो”, “Q5 हटा दो”, “Q4 को 3 मार्क्स का कर दो”, या “Q3 पढ़ो”। कॉपियाँ आ जाएँ तो बोलिए “मार्क्स एंट्री”।')
+  "You can change anything by saying it. For example: “make Q2 easier”, “Q3 ko chapter 4 ka bana do”, “add two more MCQs”, “remove Q5”, “Q4 ko 3 marks ka kar do”, “add one match the following”, or “read Q3”. To add a question of your own, say “My own question:” and then the question. “Set B banao” gives a second set, and “board pe dikhao” shows the paper large for the class. When the copies come in, say “marks entry”.",
+  'जो बदलना हो, बस बोल दीजिए। जैसे: “Q2 आसान कर दो”, “Q3 को चैप्टर 4 का बना दो”, “दो MCQ और डालो”, “Q5 हटा दो”, “Q4 को 3 मार्क्स का कर दो”, “एक मिलान वाला सवाल जोड़ो”, या “Q3 पढ़ो”। अपना सवाल जोड़ना हो तो बोलिए “मेरा सवाल:” और फिर सवाल। “सेट B बनाओ” से दूसरा सेट मिलेगा, और “बोर्ड पे दिखाओ” से पेपर बड़ा करके क्लास को दिखा सकते हैं। कॉपियाँ आ जाएँ तो बोलिए “मार्क्स एंट्री”।')
 
 /** Adds the teacher's line to the conversation and picks the reply language. */
 function hear(prev: State, text: string): State {
@@ -686,3 +709,19 @@ export const greeting = (st: State): State =>
   say(st, b('Namaste! Which class and subject should we make a test for today?', 'नमस्ते! आज किस क्लास और किस विषय का टेस्ट बनाएँ?'), 'normal')
 
 export type { PaperLang }
+
+/**
+ * The teacher changed a question's words right on the paper: typed, dictated with Wispr Flow, or
+ * rewritten with Flow's Command Mode. Saved straight away (they wrote it themselves), undoable.
+ */
+export function rewordOnPaper(st: State, uid: string, lang: 'en' | 'hi', text: string, via: 'flow' | 'typed'): State {
+  if (!st.paper || st.pending) return st
+  const r = rewordQ(st.paper, uid, lang, text)
+  if (!r.ok) return st
+  const n = r.diff.after![0].n
+  const how = via === 'flow' ? b(' with Wispr Flow', ' Wispr Flow से') : b('', '')
+  const summary = b(`Q${n}'s wording changed${how.en}.`, `Q${n} के शब्द बदले${how.hi}।`)
+  const teacher: Turn = { id: ++turnId, who: 'teacher', text: `✎ Q${n}: ${text.trim().slice(0, 140)}`, lang: st.replyLang, via }
+  return say({ ...commit(st, r.paper, r.diff, summary), turns: [...st.turns, teacher] },
+    b(`Done, Q${n} now reads the way you wrote it${how.en}. Say “undo” to bring back the old wording.`, `हो गया, Q${n} अब वैसा है जैसा आपने लिखा${how.hi}। पुराना चाहिए तो “वापस” बोलिए।`), 'done')
+}

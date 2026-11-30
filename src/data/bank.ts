@@ -2,7 +2,7 @@
 // Every question here was written by hand for the demo. Chapter titles match the NCERT book;
 // question wording still needs a teacher's review before real use (verified: false).
 
-export type QType = 'mcq' | 'short' | 'numerical' | 'long'
+export type QType = 'mcq' | 'fill' | 'match' | 'short' | 'numerical' | 'long'
 export type Level = 'easy' | 'medium' | 'hard'
 
 export interface Bilingual {
@@ -22,11 +22,13 @@ export interface Question {
   level: Level
   text: Bilingual
   options?: Bilingual[] // MCQ only
+  /** Match the following: each left item with its right item, in the correct order. Printed with the right column shuffled. */
+  pairs?: { left: Bilingual; right: Bilingual }[]
   answer: Bilingual
   answerIndex?: number // MCQ only
   steps?: Step[] // marking scheme for 2+ mark questions
   verified: false
-  source?: 'ai' // written by the language model on a teacher's request, then stored
+  source?: 'ai' | 'teacher' // written by the language model on request, or dictated by the teacher; then stored
 }
 
 export interface Chapter {
@@ -49,16 +51,19 @@ export const CHAPTERS: Chapter[] = [
   { n: 6, title: { en: 'Pressure, Winds, Storms, and Cyclones', hi: 'दाब, पवन, तूफ़ान और चक्रवात' } },
 ]
 
-export const DEFAULT_MARKS: Record<QType, number> = { mcq: 1, short: 2, numerical: 3, long: 5 }
+export const DEFAULT_MARKS: Record<QType, number> = { mcq: 1, fill: 1, match: 4, short: 2, numerical: 3, long: 5 }
 
 export const TYPE_LABEL: Record<QType, Bilingual> = {
   mcq: { en: 'Multiple choice', hi: 'बहुविकल्पीय' },
+  fill: { en: 'Fill in the blank', hi: 'रिक्त स्थान' },
+  match: { en: 'Match the following', hi: 'सही मिलान' },
   short: { en: 'Short answer', hi: 'लघु उत्तरीय' },
   numerical: { en: 'Numerical', hi: 'संख्यात्मक' },
   long: { en: 'Long answer', hi: 'दीर्घ उत्तरीय' },
 }
 
-const q = (x: Omit<Question, 'verified'>): Question => ({ ...x, verified: false })
+const q = (x: Omit<Question, 'verified'>): Question =>
+  x.pairs ? { ...x, steps: x.pairs.map(p => ({ text: p.left, marks: 1 })), verified: false } : { ...x, verified: false }
 const o = (en: string, hi: string): Bilingual => ({ en, hi })
 
 export const BANK: Question[] = [
@@ -227,6 +232,52 @@ export const BANK: Question[] = [
     text: o('Describe an activity to show that liquids exert pressure on the walls of their container.', 'एक क्रियाकलाप का वर्णन कीजिए जिससे पता चले कि द्रव अपने पात्र की दीवारों पर दाब डालते हैं।'),
     answer: o('Make holes at the same height around a plastic bottle and fill it with water. Water comes out of every hole sideways, showing that water presses on the walls in all directions.', 'एक प्लास्टिक की बोतल में चारों ओर समान ऊँचाई पर छेद करें और उसमें पानी भरें। हर छेद से पानी बग़ल में निकलता है, जो दिखाता है कि पानी दीवारों पर सभी दिशाओं में दाब डालता है।'),
     steps: [{ text: o('Setup with holes at same height', 'समान ऊँचाई पर छेद की व्यवस्था'), marks: 2 }, { text: o('Observation', 'प्रेक्षण'), marks: 2 }, { text: o('Conclusion', 'निष्कर्ष'), marks: 1 }] }),
+  // ───────────── Fill in the blanks and match the following ─────────────
+  q({ id: 'c4-f1', chapter: 4, type: 'fill', level: 'easy',
+    text: o('An electric bell works on the ________ effect of electric current.', 'विद्युत घंटी विद्युत धारा के ________ प्रभाव पर काम करती है।'),
+    answer: o('magnetic', 'चुंबकीय'), steps: [{ text: o('magnetic', 'चुंबकीय'), marks: 1 }] }),
+  q({ id: 'c4-f2', chapter: 4, type: 'fill', level: 'medium',
+    text: o('A fuse wire melts and breaks the circuit when too much ________ flows through it.', 'जब बहुत अधिक ________ बहती है तो फ़्यूज़ का तार पिघलकर परिपथ तोड़ देता है।'),
+    answer: o('current', 'धारा'), steps: [{ text: o('current', 'धारा'), marks: 1 }] }),
+  q({ id: 'c4-t1', chapter: 4, type: 'match', level: 'easy',
+    text: o('Match the items in Column A with Column B.', 'स्तंभ A को स्तंभ B से सही मिलाइए।'),
+    pairs: [
+      { left: o('Electric iron', 'विद्युत इस्त्री'), right: o('Heating effect of current', 'धारा का ऊष्मीय प्रभाव') },
+      { left: o('Electromagnet', 'विद्युत चुंबक'), right: o('Magnetism only while current flows', 'धारा बहने तक ही चुंबकत्व') },
+      { left: o('Fuse', 'फ़्यूज़'), right: o('Melts when current is too high', 'अधिक धारा पर पिघल जाता है') },
+      { left: o('Compass needle', 'कंपास की सुई'), right: o('Deflects near a current-carrying wire', 'धारावाही तार के पास विक्षेपित होती है') },
+    ],
+    answer: o('Each item matched with its pair', 'हर पद का सही मिलान'), steps: [] }),
+  q({ id: 'c5-f1', chapter: 5, type: 'fill', level: 'easy',
+    text: o('A push or a pull on an object is called a ________.', 'किसी वस्तु पर धक्का या खिंचाव ________ कहलाता है।'),
+    answer: o('force', 'बल'), steps: [{ text: o('force', 'बल'), marks: 1 }] }),
+  q({ id: 'c5-f2', chapter: 5, type: 'fill', level: 'medium',
+    text: o('The force that opposes motion between two surfaces in contact is called ________.', 'संपर्क में आई दो सतहों के बीच गति का विरोध करने वाला बल ________ कहलाता है।'),
+    answer: o('friction', 'घर्षण'), steps: [{ text: o('friction', 'घर्षण'), marks: 1 }] }),
+  q({ id: 'c5-t1', chapter: 5, type: 'match', level: 'easy',
+    text: o('Match the force in Column A with the example in Column B.', 'स्तंभ A के बल को स्तंभ B के उदाहरण से मिलाइए।'),
+    pairs: [
+      { left: o('Magnetic force', 'चुंबकीय बल'), right: o('A magnet pulls an iron nail', 'चुंबक लोहे की कील को खींचता है') },
+      { left: o('Friction', 'घर्षण'), right: o('A rolling ball slows down on grass', 'घास पर लुढ़कती गेंद धीमी हो जाती है') },
+      { left: o('Gravitational force', 'गुरुत्वाकर्षण बल'), right: o('A fruit falls from a tree', 'पेड़ से फल गिरता है') },
+      { left: o('Muscular force', 'पेशीय बल'), right: o('Lifting a school bag', 'स्कूल का बस्ता उठाना') },
+    ],
+    answer: o('Each force matched with its example', 'हर बल का सही उदाहरण'), steps: [] }),
+  q({ id: 'c6-f1', chapter: 6, type: 'fill', level: 'easy',
+    text: o('Pressure is the force acting per unit ________.', 'प्रति इकाई ________ पर लगने वाले बल को दाब कहते हैं।'),
+    answer: o('area', 'क्षेत्रफल'), steps: [{ text: o('area', 'क्षेत्रफल'), marks: 1 }] }),
+  q({ id: 'c6-f2', chapter: 6, type: 'fill', level: 'easy',
+    text: o('The SI unit of pressure is the ________.', 'दाब का SI मात्रक ________ है।'),
+    answer: o('pascal (Pa)', 'पास्कल (Pa)'), steps: [{ text: o('pascal', 'पास्कल'), marks: 1 }] }),
+  q({ id: 'c6-t1', chapter: 6, type: 'match', level: 'medium',
+    text: o('Match the items in Column A with Column B.', 'स्तंभ A को स्तंभ B से सही मिलाइए।'),
+    pairs: [
+      { left: o('Cyclone', 'चक्रवात'), right: o('Low-pressure centre with spinning winds', 'घूमती हवाओं वाला कम दाब का केंद्र') },
+      { left: o('Anemometer', 'पवनवेगमापी'), right: o('Measures wind speed', 'पवन की गति मापता है') },
+      { left: o('Pascal', 'पास्कल'), right: o('Unit of pressure', 'दाब का मात्रक') },
+      { left: o('Wind', 'पवन'), right: o('Moving air', 'गतिशील वायु') },
+    ],
+    answer: o('Each item matched with its pair', 'हर पद का सही मिलान'), steps: [] }),
 ]
 
 export const chapterTitle = (n: number) => CHAPTERS.find(c => c.n === n)?.title
@@ -266,7 +317,7 @@ export function subjectSlug(s: string): string {
 export const packKey = (classLevel: number, subject: string) => `${classLevel}-${subject}`
 export const builtinCounts = () => {
   const out: Record<number, Record<QType, number>> = {}
-  for (const q of BUILTIN.questions) (out[q.chapter] ??= { mcq: 0, short: 0, numerical: 0, long: 0 })[q.type]++
+  for (const q of BUILTIN.questions) (out[q.chapter] ??= { mcq: 0, fill: 0, match: 0, short: 0, numerical: 0, long: 0 })[q.type]++
   return out
 }
 
@@ -286,3 +337,15 @@ export function loadPack(p: Pack) {
 
 /** Back to the starting bank (used by tests). */
 export const resetBank = () => loadPack({ ...BUILTIN, questions: [], chapters: [] })
+
+/** The right column of a match question in the order it is printed: shuffled, but the same every time for that question. */
+export function matchOrder(q: Question): number[] {
+  const n = q.pairs?.length ?? 0
+  const idx = Array.from({ length: n }, (_, i) => i)
+  let h = 0
+  for (const ch of q.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  for (let i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]] }
+  // never print a pair straight across: that gives the answer away
+  if (n > 1 && idx.some((v, i) => v === i)) { const r = idx.map((_, i) => idx[(i + 1) % n]); if (!r.some((v, i) => v === i)) return r; return idx.map((_, i) => (i + 1) % n) }
+  return idx
+}

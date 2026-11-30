@@ -1,19 +1,21 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { VoiceStage } from './components/VoiceStage'
 import { PaperSheet } from './components/Paper'
+import { Board } from './components/Board'
 import { CHAPTERS } from './data/bank'
-import { continueTurnIds, didNotUnderstand, enterMarks, greetBack, greeting, initialState, leaveMarks, respond, respondAs, respondIntents, resumeFetch, type State } from './engine/assistant'
+import { continueTurnIds, didNotUnderstand, rewordOnPaper, enterMarks, greetBack, greeting, initialState, leaveMarks, respond, respondAs, respondIntents, resumeFetch, type State } from './engine/assistant'
 import { MarksDesk, MarksheetPrint } from './components/Marks'
-import { numbered, total } from './engine/paper'
+import { numbered, setB, total, type Paper } from './engine/paper'
 import { BrandMark, GearIcon, PrintIcon, UndoIcon } from './components/Icons'
 import { fetchStatus, speak, speechInputSupported, speechOutputSupported, stopSpeaking, useMic, useServerMic, type MicLang, type ServerStatus } from './voice/speech'
 import { askLlm, needsLlm, toIntents } from './voice/understand'
 import { fetchPack } from './voice/corpus'
 import { clearWork, loadWork, saveWork } from './data/saved'
 import { asMarksLine, readSheet, sheetReply, type Suggestion } from './voice/evaluate'
-import { classLabel, setRoster, studentName } from './engine/marks'
+import { classLabel, ROSTER, setRoster, studentName } from './engine/marks'
 
-type PrintDoc = 'paper' | 'key' | 'marks'
+/** What to print. twoUp puts two half-A4 papers on one landscape sheet, to cut in half. */
+type PrintDoc = { doc: 'paper' | 'key' | 'marks'; set?: 'A' | 'B'; twoUp?: 'AB' | 'AA' }
 
 /** Mark the teacher lines added since `before` with how they came in. */
 function tagVia(n: State, before: State, via: 'voice' | 'flow' | 'typed'): State {
@@ -67,7 +69,11 @@ export default function App() {
   const [speaking, setSpeaking] = useState(false)
   const [server, setServer] = useState<ServerStatus>({ reachable: false, sarvam: false, tts: false, llm: false, evaluate: false })
   const [printDoc, setPrintDoc] = useState<PrintDoc | null>(null)
+  // Once a Set B is printed, the plain paper prints as Set A so the two can be told apart.
+  const [usedSets, setUsedSets] = useState(false)
+  const print = (p: PrintDoc) => { if (p.set === 'B' || p.twoUp === 'AB') setUsedSets(true); setPrintDoc(p) }
   const [thinking, setThinking] = useState<string | null>(null)
+  const [board, setBoard] = useState(false)
   const spokenId = useRef(st.turns[st.turns.length - 1]?.id)
   const stRef = useRef(st)
   stRef.current = st
@@ -131,11 +137,47 @@ export default function App() {
       return { ...n, turns: [...n.turns.slice(0, -1), { ...last, text }] }
     })
   }
+  // Many photos at once: the first is for this roll, the rest for the next rolls without marks, in order.
+  // Each photo is checked when its roll comes up, so the teacher still says "haan" for every copy.
+  const [queue, setQueue] = useState<{ roll: number; file: File }[]>([])
+  const checkPhotos = (files: File[]) => {
+    const s = stRef.current
+    if (files.length === 1) { checkPhoto(files[0]); return }
+    const cur = s.marks.current
+    const open = ROSTER.map(r => r.roll).filter(r => !s.marks.copies[r]?.saved)
+    const order = [...(s.marks.copies[cur]?.saved ? [] : [cur]), ...open.filter(r => r > cur), ...open.filter(r => r < cur)].filter((r, i, a) => a.indexOf(r) === i)
+    setQueue(files.slice(0, order.length).map((file, i) => ({ roll: order[i], file })))
+  }
+  useEffect(() => {
+    if (!queue.length || sheet.busy || st.mode !== 'marks' || st.marks.awaiting) return
+    const next = queue.find(x => x.roll === st.marks.current)
+    if (!next || st.marks.copies[next.roll]?.saved) return
+    setQueue(q => q.filter(x => x !== next))
+    checkPhoto(next.file)
+  }, [queue, sheet.busy, st.mode, st.marks.current, st.marks.awaiting])
   const heard = (text: string) => send(text, 'voice')
   const browserMic = useMic(heard)
   const serverMic = useServerMic(heard)
   const mic = server.sarvam ? serverMic : browserMic
   const micSupported = server.sarvam || speechInputSupported
+
+  // A question the teacher dictated goes into the stored bank once it is kept, so later papers can use it.
+  const storedOwn = useRef(new Set<string>())
+  useEffect(() => {
+    if (!st.paper) return
+    for (const x of numbered(st.paper)) {
+      if (x.q.source !== 'teacher' || storedOwn.current.has(x.q.id)) continue
+      storedOwn.current.add(x.q.id)
+      fetch('/api/own', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ classLevel: st.paper.meta.classLevel, subject: st.paper.meta.subject, subjectLabel: st.paper.meta.subjectLabel, question: x.q }) }).catch(() => {})
+    }
+  }, [st.paper])
+
+  // "Board pe dikhao": the engine asks, the app opens it.
+  useEffect(() => {
+    if (!st.showBoard) return
+    setBoard(true)
+    setSt(s => ({ ...s, showBoard: false }))
+  }, [st.showBoard])
 
   // Keep the work in this browser as it changes.
   useEffect(() => {
@@ -273,9 +315,15 @@ export default function App() {
             <Menu label="Print" icon={<PrintIcon />} className="btn primary">
               {close => (
                 <>
-                  <button role="menuitem" onClick={() => { close(); setPrintDoc('paper') }}>Question paper<small>{st.pending ? 'The saved version, without the red-pen change' : 'With name and roll number lines'}</small></button>
-                  <button role="menuitem" onClick={() => { close(); setPrintDoc('key') }}>Answer key<small>Answers and step marks, for you</small></button>
-                  <button role="menuitem" disabled={!savedCopies} onClick={() => { close(); setPrintDoc('marks') }}>Marksheet<small>{savedCopies ? 'Saved copies, class average, space to sign' : 'Save at least one copy first'}</small></button>
+                  <button role="menuitem" onClick={() => { close(); print({ doc: 'paper' }) }}>Question paper{usedSets ? ', Set A' : ''}<small>{st.pending ? 'The saved version, without the red-pen change' : 'With name and roll number lines'}</small></button>
+                  <button role="menuitem" onClick={() => { close(); print({ doc: 'paper', set: 'B' }) }}>Set B<small>Same questions in another order, MCQ options shuffled</small></button>
+                  <button role="menuitem" onClick={() => { close(); print({ doc: 'paper', twoUp: 'AB' }) }}>Half A4: Set A and Set B<small>Both on one sheet. Cut in half; saves paper and stops copying</small></button>
+                  <button role="menuitem" onClick={() => { close(); print({ doc: 'paper', twoUp: 'AA' }) }}>Half A4: two copies<small>The same paper twice on one sheet</small></button>
+                  <hr />
+                  <button role="menuitem" onClick={() => { close(); print({ doc: 'key' }) }}>Answer key{usedSets ? ', Set A' : ''}<small>Answers and step marks, for you</small></button>
+                  {usedSets && <button role="menuitem" onClick={() => { close(); print({ doc: 'key', set: 'B' }) }}>Answer key, Set B<small>The MCQ answers move with the options</small></button>}
+                  <button role="menuitem" disabled={!savedCopies} onClick={() => { close(); print({ doc: 'marks' }) }}>Marksheet<small>{savedCopies ? 'Grades, class average, space to sign' : 'Save at least one copy first'}</small></button>
+                  <p className="menu-note">To send it on WhatsApp, choose “Save as PDF” in the print window.</p>
                 </>
               )}
             </Menu>
@@ -296,6 +344,7 @@ export default function App() {
               <div className={`total tnum ${target && target !== stats.tot ? 'off' : ''}`}>
                 <b>{stats.tot}</b> marks{target && target !== stats.tot ? <em>you asked for {target}</em> : null}
               </div>
+              <button className="btn quiet" onClick={() => setBoard(true)} title="One question at a time, large, for a projector or smart board">Show on board</button>
               <button className="btn quiet" onClick={() => send('undo')} disabled={!st.history.length}><UndoIcon /><span>Undo</span></button>
             </div>
           )}
@@ -318,7 +367,7 @@ export default function App() {
 
           <div className="desk-scroll">
             {st.paper && st.mode === 'marks'
-              ? <MarksDesk paper={st.paper} ms={st.marks} onPick={r => send(`Roll ${r}`)} onRoster={(names, section) => { setRoster(names, section); setSt(s => ({ ...s, marks: { ...s.marks, roster: names, section } })) }} onRemark={(roll, text) => setSt(s => ({ ...s, marks: { ...s.marks, remarks: { ...(s.marks.remarks ?? {}), [roll]: text } } }))} canCheck={server.evaluate} onCheck={checkPhoto} checking={sheet.busy} checkError={sheet.error} suggestions={sheet.notes[st.marks.current]} />
+              ? <MarksDesk paper={st.paper} ms={st.marks} onPick={r => send(`Roll ${r}`)} onRoster={(names, section) => { setRoster(names, section); setSt(s => ({ ...s, marks: { ...s.marks, roster: names, section } })) }} onRemark={(roll, text) => setSt(s => ({ ...s, marks: { ...s.marks, remarks: { ...(s.marks.remarks ?? {}), [roll]: text } } }))} canCheck={server.evaluate} onCheck={checkPhotos} queued={queue.map(x => x.roll)} onCancelQueue={() => setQueue([])} checking={sheet.busy} checkError={sheet.error} suggestions={sheet.notes[st.marks.current]} />
               : st.paper ? (
                 <>
                   {/* What this paper is made of, in one line (Mobbin 1b, ChatGPT provenance line). */}
@@ -328,7 +377,9 @@ export default function App() {
                       return ai === 0 ? 'picked from the hand-written bank' : ai === stats!.count ? 'written by AI for this bank, please review before use' : `${ai} written by AI, please review before use`
                     })()} · total added by code
                   </p>
-                  <PaperSheet paper={st.paper} pending={st.pending} touchedUid={st.lastTouchedUid} showKey={showKey} onMeta={m => setSt(s => {
+                  <PaperSheet paper={st.paper} pending={st.pending} touchedUid={st.lastTouchedUid} showKey={showKey}
+                    onReword={(uid, lang, text, via) => { lastByVoice.current = false; setSt(s => rewordOnPaper(s, uid, lang, text, via)) }}
+                    onMeta={m => setSt(s => {
                     if (!s.paper) return s
                     const meta = { ...s.paper.meta, ...m, titleEdited: s.paper.meta.titleEdited || m.title !== undefined }
                     return { ...s, paper: { ...s.paper, meta }, pending: s.pending ? { ...s.pending, paper: { ...s.pending.paper, meta: { ...s.pending.paper.meta, ...m, titleEdited: meta.titleEdited } } } : undefined }
@@ -339,13 +390,25 @@ export default function App() {
         </section>}
       </main>
 
-      {printDoc && st.paper && (
-        <div className="print-root">
-          {printDoc === 'marks'
-            ? <MarksheetPrint paper={st.paper} ms={st.marks} />
-            : <PaperSheet paper={st.paper} showKey={printDoc === 'key'} variant={printDoc === 'key' ? 'key' : 'print'} />}
-        </div>
-      )}
+      {board && st.paper && <Board paper={st.paper} serverVoice={server.tts} onClose={() => setBoard(false)} />}
+      {printDoc && st.paper && <PrintRoot job={printDoc} paper={st.paper} st={st} usedSets={usedSets} />}
     </div>
   )
+}
+
+/** Only the chosen document is in the page while printing. */
+function PrintRoot({ job, paper, st, usedSets }: { job: PrintDoc; paper: Paper; st: State; usedSets: boolean }) {
+  const a: Paper = usedSets || job.twoUp === 'AB' ? { ...paper, meta: { ...paper.meta, set: 'A' } } : paper
+  if (job.doc === 'marks') return <div className="print-root"><MarksheetPrint paper={paper} ms={st.marks} /></div>
+  if (job.twoUp) {
+    const right = job.twoUp === 'AB' ? setB(paper) : paper
+    return (
+      <div className="print-root two-up">
+        <PaperSheet paper={job.twoUp === 'AB' ? a : paper} showKey={false} variant="print" />
+        <PaperSheet paper={right} showKey={false} variant="print" />
+      </div>
+    )
+  }
+  const p = job.set === 'B' ? setB(paper) : a
+  return <div className="print-root"><PaperSheet paper={p} showKey={job.doc === 'key'} variant={job.doc === 'key' ? 'key' : 'print'} /></div>
 }

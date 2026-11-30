@@ -7,9 +7,10 @@ import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
 
 const DIR = fileURLToPath(new URL('../corpus/', import.meta.url))
-const TYPES = ['mcq', 'short', 'numerical', 'long']
-const MARKS = { mcq: 1, short: 2, numerical: 3, long: 5 }
-const BASE = { mcq: 5, short: 3, numerical: 2, long: 2 } // a small spare, so edits have something to swap in
+const TYPES = ['mcq', 'fill', 'match', 'short', 'numerical', 'long']
+const MARKS = { mcq: 1, fill: 1, match: 4, short: 2, numerical: 3, long: 5 }
+const BASE = { mcq: 5, fill: 2, match: 1, short: 3, numerical: 2, long: 2 } // a small spare, so edits have something to swap in
+const LETTER = { mcq: 'm', fill: 'f', match: 't', short: 's', numerical: 'n', long: 'l' }
 const MAX_PER_TYPE = 30 // per type, per chapter, per request: a safety limit, not a bank limit
 
 const slug = s => String(s || 'science').toLowerCase().replace(/[^a-z0-9ऀ-ॿ]+/g, '-').replace(/^-|-$/g, '') || 'science'
@@ -31,13 +32,14 @@ const SCHEMA = {
       type: 'array',
       items: {
         type: 'object', additionalProperties: false,
-        required: ['type', 'level', 'text', 'options', 'answer_index', 'answer', 'steps'],
+        required: ['type', 'level', 'text', 'options', 'answer_index', 'pairs', 'answer', 'steps'],
         properties: {
           type: { type: 'string', enum: TYPES },
           level: { type: 'string', enum: ['easy', 'medium', 'hard'] },
           text: bi,
           options: { anyOf: [{ type: 'null' }, { type: 'array', items: bi }] },
           answer_index: { type: ['integer', 'null'] },
+          pairs: { anyOf: [{ type: 'null' }, { type: 'array', items: { type: 'object', additionalProperties: false, required: ['left', 'right'], properties: { left: bi, right: bi } } }] },
           answer: bi,
           steps: { anyOf: [{ type: 'null' }, { type: 'array', items: { type: 'object', additionalProperties: false, required: ['text', 'marks'], properties: { text: bi, marks: { type: 'number' } } } }] },
         },
@@ -52,10 +54,13 @@ Rules:
 - Stay inside the chapter. If a topic is given, the chapter is about that topic. If you are not sure what the chapter covers, use the topic; if there is none, use the most standard NCERT chapter with that number.
 - chapter_title is the chapter's name. subject_label is the subject's name.
 - mcq: 1 mark. Exactly 4 options, one clearly correct; answer_index is its position from 0; answer repeats the correct option. steps is null.
+- fill: 1 mark, one sentence with exactly one blank written as ________ (eight underscores); answer is the missing word or words. steps: 1 step of 1 mark.
+- match: 4 marks. text is the instruction, like "Match Column A with Column B." pairs: exactly 4 pairs, left and right, each right item matching only its own left item; keep each side short. answer sums them up in a few words. steps is null.
 - short: 2 marks, answerable in 2 or 3 sentences. steps: 2 steps of 1 mark each saying what earns each mark.
 - numerical: 3 marks, a calculation with given values and a definite numeric answer with unit. steps: formula 1, substitution 1, answer with unit 1. Only for subjects with calculations; if the subject has none, write a short reasoning or data question that still earns 3 marks in 3 steps.
 - long: 5 marks. steps: 3 to 5 steps whose marks add up to 5.
-- For short, numerical and long: options is null and answer_index is null. answer is a model answer a teacher can mark against.
+- pairs is null for every type except match.
+- For fill, short, numerical and long: options is null and answer_index is null. answer is a model answer a teacher can mark against.
 - Mix easy, medium and hard. Vary what is asked; do not repeat or reword a question from the list of questions that already exist.
 - Check every fact and every calculation before you answer. Plain text only, no markdown.`
 
@@ -101,7 +106,7 @@ export async function ensure(need, call) {
       const good = tidy(q)
       if (!good) continue
       const k = pack.questions.filter(x => x.chapter === ch && x.type === good.type).length + 1
-      pack.questions.push({ id: `ai-${cls}-${subj}-c${ch}-${good.type[0]}${k}`, chapter: ch, ...good, verified: false, source: 'ai' })
+      pack.questions.push({ id: `ai-${cls}-${subj}-c${ch}-${LETTER[good.type]}${k}`, chapter: ch, ...good, verified: false, source: 'ai' })
       written++
     }
   }))
@@ -112,6 +117,21 @@ export async function ensure(need, call) {
   }
   pack.subjectLabel ??= { en: subj.replace(/-/g, ' ').replace(/^./, c => c.toUpperCase()), hi: subj }
   return { pack, written }
+}
+
+/** A question the teacher dictated: stored as they said it, for later papers of this class and subject. */
+export async function storeOwn(body) {
+  const cls = Math.max(1, Math.min(12, Number(body?.classLevel) || 0))
+  const q = body?.question
+  if (!cls || !q || typeof q.text?.en !== 'string' || q.text.en.length < 8 || q.text.en.length > 600 || !TYPES.includes(q.type)) return false
+  const subj = slug(body.subject)
+  const pack = await readPack(cls, subj)
+  if (pack.questions.some(x => x.id === q.id || x.text.en === q.text.en)) return true
+  pack.questions.push({ id: String(q.id).slice(0, 40), chapter: Number(q.chapter) || 1, type: q.type, level: 'medium', text: clean(q.text), answer: clean(q.answer), verified: false, source: 'teacher' })
+  pack.subjectLabel ??= body.subjectLabel ? clean(body.subjectLabel) : null
+  await mkdir(DIR, { recursive: true })
+  await writeFile(fileOf(cls, subj), JSON.stringify(pack, null, 1))
+  return true
 }
 
 const clean = b => ({ en: String(b?.en ?? '').trim(), hi: String(b?.hi ?? '').trim() })
@@ -129,7 +149,14 @@ function tidy(q) {
     if (options.length !== 4 || !options.every(full) || !(i >= 0 && i < 4)) return null
     return { ...base, options, answerIndex: i, answer: options[i] }
   }
+  if (q.type === 'match') {
+    const pairs = (q.pairs ?? []).map(p => ({ left: clean(p.left), right: clean(p.right) })).filter(p => full(p.left) && full(p.right))
+    if (pairs.length < 4) return null
+    pairs.length = 4
+    return { ...base, answer: full(answer) ? answer : { en: 'Each item matched with its pair', hi: 'हर पद का सही मिलान' }, pairs, steps: pairs.map(p => ({ text: p.left, marks: 1 })) }
+  }
   if (!full(answer)) return null
+  if (q.type === 'fill' && !/_{3,}/.test(text.en)) return null
   let steps = (q.steps ?? []).map(s => ({ text: clean(s.text), marks: Number(s.marks) })).filter(s => full(s.text) && s.marks > 0)
   const sum = steps.reduce((a, s) => a + s.marks, 0)
   if (!steps.length || sum !== MARKS[q.type]) steps = [{ text: answer, marks: MARKS[q.type] }] // marks must add up, always

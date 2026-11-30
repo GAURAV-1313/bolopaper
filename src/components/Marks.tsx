@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
-import { classLabel, copyTotal, entryOf, questionStats, ROSTER, studentName, toCSV, verifyLog, type MarksState } from '../engine/marks'
-import { ClassList, ParentMessage } from './ClassTools'
+import { classLabel, classSummary, copyTotal, entryOf, gradeOf, questionStats, ROSTER, studentName, toCSV, verifyLog, type MarksState } from '../engine/marks'
+import { ClassList, ParentMessage, PrincipalSummary } from './ClassTools'
 import { numbered, total, type Paper } from '../engine/paper'
 import { DownloadIcon } from './Icons'
 import type { Suggestion } from '../voice/evaluate'
+import { sampleSheet } from '../voice/sampleSheet'
 
 const fmt = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1))
 
@@ -14,13 +15,16 @@ interface Props {
   onRoster?: (names: string[], section: string) => void
   onRemark?: (roll: number, text: string) => void
   canCheck?: boolean
-  onCheck?: (file: File) => void
+  onCheck?: (files: File[]) => void
+  /** Rolls whose photos are waiting to be checked. */
+  queued?: number[]
+  onCancelQueue?: () => void
   checking?: boolean
   checkError?: string | null
   suggestions?: Suggestion[]
 }
 
-export function MarksDesk({ paper, ms, onPick, onRoster, onRemark, canCheck, onCheck, checking, checkError, suggestions }: Props) {
+export function MarksDesk({ paper, ms, onPick, onRoster, onRemark, canCheck, onCheck, checking, checkError, suggestions, queued = [], onCancelQueue }: Props) {
   const [messageFor, setMessageFor] = useState<number | null>(null)
   const list = numbered(paper)
   const max = total(paper)
@@ -100,11 +104,30 @@ export function MarksDesk({ paper, ms, onPick, onRoster, onRemark, canCheck, onC
           <div className="photo-check">
             <label className={`btn quiet ${!canCheck || checking ? 'disabled' : ''}`}>
               <input type="file" accept="image/*" capture="environment" hidden disabled={!canCheck || checking}
-                onChange={ev => { const f = ev.target.files?.[0]; ev.target.value = ''; if (f) onCheck(f) }} />
+                onChange={ev => { const f = [...(ev.target.files ?? [])]; ev.target.value = ''; if (f.length) onCheck(f) }} />
               <span aria-hidden>📷</span><span>{checking ? 'Reading the handwriting…' : suggestions ? 'Check another photo' : 'Check a photo of this copy'}</span>
             </label>
-            <span className="photo-hint">{canCheck ? 'It suggests marks from the answer key. You decide, and nothing is saved until you say “haan”.' : 'Photo checking is off: the server has no OpenAI or OpenRouter key, or its photo budget is used up. You can still say the marks.'}</span>
+            <label className={`btn quiet ${!canCheck || checking ? 'disabled' : ''}`}>
+              <input type="file" accept="image/*" multiple hidden disabled={!canCheck || checking}
+                onChange={ev => { const f = [...(ev.target.files ?? [])]; ev.target.value = ''; if (f.length) onCheck(f) }} />
+              <span>Check many copies</span>
+            </label>
+            <button className="btn quiet" title="A made-up handwritten answer sheet for this paper, with a few mistakes, to try photo checking" onClick={async () => {
+              const blob = await sampleSheet(paper, cur, studentName(cur))
+              const a = document.createElement('a')
+              a.href = URL.createObjectURL(blob)
+              a.download = `sample-copy-roll-${cur}-${studentName(cur).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`
+              a.click()
+              setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+            }}>Sample copy for {studentName(cur).split(' ')[0]}</button>
+            <span className="photo-hint">{canCheck ? 'Pick several photos in roll order to check copy after copy. It suggests marks from the answer key. You decide, and nothing is saved until you say “haan”.' : 'Photo checking is off: the server has no OpenAI or OpenRouter key, or its photo budget is used up. You can still say the marks.'}</span>
           </div>
+        )}
+        {queued.length > 0 && (
+          <p className="photo-queue" role="status">
+            <span>{queued.length} more {queued.length === 1 ? 'photo' : 'photos'} waiting, for roll {queued.join(', ')}. Each is checked when you reach that roll; say “haan” to save each copy.</span>
+            {onCancelQueue && <button className="btn quiet" onClick={onCancelQueue}>Stop</button>}
+          </p>
         )}
         {checkError && <p className="photo-err" role="alert">{checkError}</p>}
         {suggestions && suggestions.length > 0 && (
@@ -128,6 +151,8 @@ export function MarksDesk({ paper, ms, onPick, onRoster, onRemark, canCheck, onC
         )}
       </section>
 
+      {savedCount > 0 && <PrincipalSummary paper={paper} ms={ms} />}
+
       <section className="sheet roster" aria-label="Marksheet">
         <div className="roster-head">
           <h2>Marksheet, class {classLabel(paper.meta.classLevel)}</h2>
@@ -142,6 +167,7 @@ export function MarksDesk({ paper, ms, onPick, onRoster, onRemark, canCheck, onC
                 <th scope="col" className="col-name">Name</th>
                 {list.map(x => <th key={x.item.uid} scope="col" className={weakest.has(x.item.uid) ? 'weak' : ''}>Q{x.n}<small>/{fmt(x.item.marks)}</small></th>)}
                 <th scope="col">Total<small>/{max}</small></th>
+                <th scope="col" title="CBSE-style grade">Grade</th>
                 <th scope="col" className="msg"><span className="sr-only">Parent message</span></th>
               </tr>
             </thead>
@@ -154,6 +180,7 @@ export function MarksDesk({ paper, ms, onPick, onRoster, onRemark, canCheck, onC
                     <td className="col-name">{s.name}</td>
                     {list.map(x => { const m = ce?.values[x.item.uid]; return <td key={x.item.uid}>{m ? (m.na ? 'NA' : fmt(m.v)) : ''}</td> })}
                     <td className="tot">{ce ? fmt(copyTotal(ce)) : ''}{ce?.saved && <span className="tick" aria-label="saved"> ✓</span>}</td>
+                    <td className="grade">{ce?.saved ? gradeOf(ce.saved.total, max) : ''}</td>
                     <td className="msg">{ce?.saved && onRemark && <button className="row-msg" title="Message the parent" aria-label={`Message ${s.name}'s parent`} onClick={ev => { ev.stopPropagation(); onPick(s.roll); setMessageFor(s.roll) }}>✉</button>}</td>
                   </tr>
                 )
@@ -169,6 +196,7 @@ export function MarksDesk({ paper, ms, onPick, onRoster, onRemark, canCheck, onC
                     </td>
                   ))}
                   <td>{fmt(Object.values(ms.copies).filter(c => c.saved).reduce((a, c) => a + c.saved!.total, 0) / savedCount)}</td>
+                  <td />
                   <td />
                 </tr>
               </tfoot>
@@ -210,6 +238,7 @@ export function MarksheetPrint({ paper, ms }: { paper: Paper; ms: MarksState }) 
   const saved = Object.values(ms.copies).filter(c => c.saved)
   const weakest = new Set(saved.length ? stats.filter(s => s.pct < 100).sort((a, b) => a.pct - b.pct).slice(0, 2).map(s => s.uid) : [])
   const broken = verifyLog(ms.log)
+  const sum = classSummary(ms, paper)
   const lastHash = ms.log[ms.log.length - 1]?.hash
   return (
     <article className="sheet ms-print" aria-label="Marksheet for printing">
@@ -222,6 +251,7 @@ export function MarksheetPrint({ paper, ms }: { paper: Paper; ms: MarksState }) 
               <th scope="col">Roll</th><th scope="col" className="col-name">Name</th>
               {list.map(x => <th key={x.item.uid} scope="col" className={weakest.has(x.item.uid) ? 'weak' : ''}>Q{x.n}<small>/{fmt(x.item.marks)}</small></th>)}
               <th scope="col">Total<small>/{max}</small></th>
+              <th scope="col">Grade</th>
             </tr>
           </thead>
           <tbody>
@@ -232,6 +262,7 @@ export function MarksheetPrint({ paper, ms }: { paper: Paper; ms: MarksState }) 
                   <td>{s.roll}</td><td className="col-name">{s.name}</td>
                   {list.map(x => { const m = ce?.saved ? ce.values[x.item.uid] : undefined; return <td key={x.item.uid}>{m ? (m.na ? 'NA' : fmt(m.v)) : ''}</td> })}
                   <td className="tot">{ce?.saved ? fmt(ce.saved.total) : ''}</td>
+                  <td>{ce?.saved ? gradeOf(ce.saved.total, max) : ''}</td>
                 </tr>
               )
             })}
@@ -242,12 +273,14 @@ export function MarksheetPrint({ paper, ms }: { paper: Paper; ms: MarksState }) 
                 <td colSpan={2}>Class average</td>
                 {stats.map(st => <td key={st.uid} className={weakest.has(st.uid) ? 'weak' : ''}>{Math.round(st.pct)}%</td>)}
                 <td>{fmt(saved.reduce((a, c) => a + c.saved!.total, 0) / saved.length)}</td>
+                <td />
               </tr>
             </tfoot>
           )}
         </table>
       </div>
-      <div className="ms-sign"><span>Checked by</span><span>Date</span></div>
+      {sum && <p className="ms-grades">Passed (33% or more): {sum.passed} of {sum.saved} · Grades: {sum.grades.map(g => `${g.g} ${g.count}`).join(', ')}{sum.needHelp.length ? ` · Need extra help: ${sum.needHelp.map(r => r.name).join(', ')}` : ''}</p>}
+      <div className="ms-sign"><span>Checked by</span><span>Principal</span><span>Date</span></div>
       <p className="ms-note">Only copies saved after the teacher said yes are listed. Marks record: {ms.log.length} entries, {broken === null ? 'intact' : `entry ${broken} was changed`}{lastHash ? `, last fingerprint ${lastHash}` : ''}.</p>
     </article>
   )

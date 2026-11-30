@@ -207,7 +207,7 @@
 .lphoto-foot { margin: 12px 0 0; font: 600 17px/1.4 var(--display); font-variation-settings: 'wdth' 95; }
 
 /* Wispr Flow: four places you can dictate instead of typing */
-.lflowuses { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.lflowuses { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .lflowuses li { display: grid; gap: 8px; align-content: start; padding: 16px 16px 18px; border-radius: 14px; background: var(--grain), var(--sheet); border: 1.5px solid var(--edge); box-shadow: var(--press); }
 .lflowuses span { font: 700 13px/1 var(--ui); color: var(--ink); background: var(--marker); justify-self: start; padding: 4px 8px; border-radius: 6px; }
 .lflowuses q { font-size: 16.5px; font-weight: 650; line-height: 1.4; color: var(--ink); }

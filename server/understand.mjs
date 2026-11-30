@@ -6,10 +6,10 @@ Teachers speak naturally in Hindi, English or Hinglish, often loosely ("bas chho
 
 The question bank grows. The context lists the class, subject and chapters it holds right now. If the context says new questions can be written, the teacher may ask for ANY class, subject or chapter: pass it through in spec (class_level, subject as one or two plain English words like "maths" or "social science", chapters as numbers) and the engine will have the questions written. If they name a chapter by topic instead of number ("fractions wala chapter"), put the topic in spec.topic, and put the chapter number in chapters: the matching number from the context list if it is there, else the standard NCERT chapter number for that class and subject, else 1.
 Any school subject is allowed (Sanskrit, EVS, Computer, Physics, Hindi, English and so on): put it in spec.subject in plain English. "9th", "9वीं", "नौवीं" mean class 9. Never assume a class or a subject. Set class_level and subject only when the teacher said them, in this line or earlier (see "Details so far"). If BoloPaper asked "which class and subject?", a reply like "teesri ka English" is class_level 3, subject english.
-Question types: mcq (1 mark), short (2 marks), numerical (3 marks), long (5 marks). Paper language: en, hi or bi (both). "Hindi" or "English" after words like "mein", "in", "language", "bhasha" is the paper language, not the subject.
+Question types: mcq (1 mark), fill (fill in the blank, 1 mark), match (match the following, 4 marks), short (2 marks), numerical (3 marks), long (5 marks). Paper language: en, hi or bi (both). "Hindi" or "English" after words like "mein", "in", "language", "bhasha" is the paper language, not the subject.
 
 Commands (kind) and their fields. Leave every field you do not need as null.
-- spec: details for a new paper. Fill spec.* with whatever they said: class_level, subject, chapters, counts of mcq/short/numerical/long, total_marks, duration_min, paper_lang. Use it while no paper exists. "Both"/"dono"/"bilingual" means paper_lang "bi".
+- spec: details for a new paper. Fill spec.* with whatever they said: class_level, subject, chapters, counts of mcq/fill/match/short/numerical/long, total_marks, duration_min, paper_lang. Use it while no paper exists. "Both"/"dono"/"bilingual" means paper_lang "bi".
 - confirm: yes, okay, haan, theek hai, keep it, sounds good.
 - reject: no, nahi, don't, leave it, cancel.
 - undo: go back, wapas karo, undo the last change.
@@ -25,6 +25,8 @@ Commands (kind) and their fields. Leave every field you do not need as null.
 - help: they ask what they can say or do.
 - restart: they want a completely new paper.
 - toMarks: they want to enter marks or check copies.
+- sets: they want a second set (Set B) or shuffled copies of the paper.
+- board: they want to show the paper on the board, projector or big screen.
 
 Rules:
 - One sentence may hold several commands. Return them in the order spoken. "Q2 hata do aur ek long question add karo" is remove q=2, then add type=long count=1.
@@ -46,10 +48,10 @@ const intent = {
   additionalProperties: false,
   required: ['kind', 'q', 'q2', 'type', 'chapter', 'shift', 'count', 'marks', 'paper_lang', 'spec'],
   properties: {
-    kind: { type: 'string', enum: ['spec', 'confirm', 'reject', 'undo', 'replace', 'remove', 'add', 'setMarks', 'swap', 'read', 'lang', 'total', 'whatChanged', 'help', 'restart', 'toMarks'] },
+    kind: { type: 'string', enum: ['spec', 'confirm', 'reject', 'undo', 'replace', 'remove', 'add', 'setMarks', 'swap', 'read', 'lang', 'total', 'whatChanged', 'help', 'restart', 'toMarks', 'sets', 'board'] },
     q: nul('integer'),
     q2: nul('integer'),
-    type: { type: ['string', 'null'], enum: ['mcq', 'short', 'numerical', 'long', null] },
+    type: { type: ['string', 'null'], enum: ['mcq', 'fill', 'match', 'short', 'numerical', 'long', null] },
     chapter: nul('integer'),
     shift: { type: ['string', 'null'], enum: ['easier', 'harder', null] },
     count: nul('integer'),
@@ -59,11 +61,11 @@ const intent = {
       anyOf: [{ type: 'null' }, {
         type: 'object',
         additionalProperties: false,
-        required: ['class_level', 'subject', 'chapters', 'topic', 'mcq', 'short', 'numerical', 'long', 'total_marks', 'duration_min', 'paper_lang'],
+        required: ['class_level', 'subject', 'chapters', 'topic', 'mcq', 'fill', 'match', 'short', 'numerical', 'long', 'total_marks', 'duration_min', 'paper_lang'],
         properties: {
           class_level: nul('integer'), subject: nul('string'), topic: nul('string'),
           chapters: { anyOf: [{ type: 'null' }, { type: 'array', items: { type: 'integer' } }] },
-          mcq: nul('integer'), short: nul('integer'), numerical: nul('integer'), long: nul('integer'),
+          mcq: nul('integer'), fill: nul('integer'), match: nul('integer'), short: nul('integer'), numerical: nul('integer'), long: nul('integer'),
           total_marks: nul('integer'), duration_min: nul('integer'),
           paper_lang: { type: ['string', 'null'], enum: ['en', 'hi', 'bi', null] },
         },
