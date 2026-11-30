@@ -1,6 +1,6 @@
 /* The voice stage, printed.
    Grained paper, ink edges, cards that press down. The talk button is a sticker with Panna on it;
-   a halftone ring prints around it and pulses while BoloPaper listens, thinks or writes. */
+   a halftone ring prints around it and pulses while VoiTest listens, thinks or writes. */
 
 .main { grid-template-columns: minmax(340px, 440px) 1fr; }
 .main.solo { grid-template-columns: minmax(0, 1fr); }

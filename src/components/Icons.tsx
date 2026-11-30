@@ -1,4 +1,4 @@
-// BoloPaper's icons: one stroke weight (1.6), drawn on a 20px grid, coloured by currentColor.
+// VoiTest's icons: one stroke weight (1.6), drawn on a 20px grid, coloured by currentColor.
 import type { ReactNode } from 'react'
 
 function I({ size = 18, children }: { size?: number; children: ReactNode }) {

@@ -1,9 +1,9 @@
-// BoloPaper server. Node built-ins only, no packages.
+// VoiTest server. Node built-ins only, no packages.
 //  - Serves the built app from ../dist.
 //  - GET  /api/status      says which optional keys are set (never the keys themselves).
 //  - POST /api/stt         forwards a recorded clip to Sarvam speech-to-text.
 //  - POST /api/tts         turns a reply into speech with Sarvam text-to-speech (mp3).
-//  - POST /api/understand  asks an LLM to turn what the teacher said into BoloPaper commands.
+//  - POST /api/understand  asks an LLM to turn what the teacher said into VoiTest commands.
 //                          The LLM only translates words into commands. The paper itself still
 //                          comes from the question bank, and every total is added by code.
 // With no keys set, the app still works: browser speech, typing, and the rule-based parser.
@@ -184,12 +184,12 @@ async function understand(req, res) {
         model: LLM_MODEL,
         reasoning_effort: 'none',
         max_completion_tokens: 600,
-        prompt_cache_key: 'bolopaper-understand',
+        prompt_cache_key: 'voitest-understand',
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
           { role: 'user', content: `${contextBlock(body?.ctx ?? {})}\n\nTeacher said: ${JSON.stringify(text)}` },
         ],
-        response_format: { type: 'json_schema', json_schema: { name: 'bolopaper_commands', strict: true, schema: SCHEMA } },
+        response_format: { type: 'json_schema', json_schema: { name: 'voitest_commands', strict: true, schema: SCHEMA } },
       }),
     }, 12_000)
     const j = await r.json().catch(() => ({}))
@@ -369,7 +369,7 @@ const server = createServer(async (req, res) => {
 })
 
 server.listen(PORT, () => {
-  console.log(`BoloPaper on http://localhost:${PORT}`)
+  console.log(`VoiTest on http://localhost:${PORT}`)
   console.log(`Sarvam speech in/out: ${SARVAM_KEY ? `on (${STT_MODEL}, ${TTS_MODEL}/${TTS_SPEAKER})` : 'off (browser speech will be used)'}`)
   console.log(`LLM understanding:    ${OPENAI_KEY ? `on (${LLM_MODEL}, only when the rules cannot follow a line)` : 'off (rule-based parser only)'}`)
   console.log(`Used so far: ${usage.sttSeconds}/${CAPS.sttSeconds} s heard, ${usage.ttsChars}/${CAPS.ttsChars} chars spoken, ${usage.llmCalls}/${CAPS.llmCalls} LLM calls`)

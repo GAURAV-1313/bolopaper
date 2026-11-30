@@ -17,7 +17,7 @@ function Root() {
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
-  useEffect(() => { document.title = route === 'app' ? 'BoloPaper: make a test by talking' : 'BoloPaper' }, [route])
+  useEffect(() => { document.title = route === 'app' ? 'VoiTest: make a test by talking' : 'VoiTest' }, [route])
   // Each page starts from the built-in bank: a pack loaded for another subject does not leak across pages.
   useMemo(() => resetBank(), [route])
   const m = window.location.hash.match(/^#\/print-preview\/(\w+)/)

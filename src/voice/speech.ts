@@ -38,7 +38,7 @@ export interface Mic {
   setError: (e: string | null) => void
 }
 
-const BLOCKED = 'The microphone is blocked here. Open BoloPaper in Chrome and allow the mic, or type instead.'
+const BLOCKED = 'The microphone is blocked here. Open VoiTest in Chrome and allow the mic, or type instead.'
 
 export function useMic(onFinal: (text: string) => void): Mic {
   const [listening, setListening] = useState(false)

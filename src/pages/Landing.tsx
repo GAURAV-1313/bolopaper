@@ -1,5 +1,5 @@
 // The page judges and teachers see first. Section order and patterns follow the landing research
-// (see RESEARCH-USED.md); the look is BoloPaper's own. Every reply shown here comes from running the real engine.
+// (see RESEARCH-USED.md); the look is VoiTest's own. Every reply shown here comes from running the real engine.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { PaperSheet } from '../components/Paper'
 import { DEMO_STEPS, demoStateAt, LANG_SAMPLES, MARKS_CHECKS, marksCheckReply } from '../data/demoScript'
@@ -44,7 +44,7 @@ function LiveDemo() {
   const ms = s.marks
 
   return (
-    <div className="ldemo" aria-label="BoloPaper playing a short conversation">
+    <div className="ldemo" aria-label="VoiTest playing a short conversation">
       <div className="ldemo-notes">
         <ol className="ldemo-turns" aria-live="polite">
           {turns.map(t => (
@@ -166,7 +166,7 @@ export function Landing() {
     <div className="landing">
       <div className="ambient" aria-hidden><i /><i /><i /><i /></div>
       <nav className={`lnav ${scrolled ? 'scrolled' : ''}`} aria-label="Page">
-        <a className="brand" href="#/" aria-label="BoloPaper home"><BrandMark /><span>Bolo<b>Paper</b></span></a>
+        <a className="brand" href="#/" aria-label="VoiTest home"><BrandMark /><span>Voi<b>Test</b></span></a>
         <span className="lnav-links">
           <button onClick={() => go('how')}>How it works</button>
           <button onClick={() => go('pen')}>Red pen</button>
@@ -179,14 +179,14 @@ export function Landing() {
 
       <header className="lhero">
         <div className="lhero-copy">
-          <button className="lmascot" onClick={openApp} aria-label="Talk to Panna, BoloPaper's helper">
+          <button className="lmascot" onClick={openApp} aria-label="Talk to Panna, VoiTest's helper">
             <Panna mood="happy" />
             <span className="lbubble" lang="hi">Namaste! Main Panna. Bolo, kaisa test chahiye?</span>
           </button>
           <p className="leyebrow">For school teachers in India. Speak Hindi, Hinglish or English.</p>
           {/* Sans line + italic serif line (Pinterest #8 Beamline; LandingAI) */}
           <h1>Say the test.<br /><em>Print the paper.</em></h1>
-          <p className="lhero-p">Tell BoloPaper what test you need, the way you’d tell a colleague: any class, any subject. It makes the paper, changes any question you name in red pen until you say “haan”, then helps you check the copies and write to every parent.</p>
+          <p className="lhero-p">Tell VoiTest what test you need, the way you’d tell a colleague: any class, any subject. It makes the paper, changes any question you name in red pen until you say “haan”, then helps you check the copies and write to every parent.</p>
           <div className="lctas">
             <button className="btn primary lg" onClick={openApp}>Make a paper</button>
             <button className="btn quiet lg" onClick={() => go('how')}>See how it works</button>
@@ -196,10 +196,10 @@ export function Landing() {
       </header>
 
       {/* Differentiator sentence (landing research ref 5, Crimson), on a brown-paper notebook cover with a school label. */}
-      <section className="lcover reveal" aria-label="What makes BoloPaper different">
+      <section className="lcover reveal" aria-label="What makes VoiTest different">
         <div className="llabel">
-          <span className="llabel-row"><i>Name</i><b>BoloPaper</b></span>
-          <p>Most paper generators hand you a PDF and stop. BoloPaper talks it through with you, shows every change in red pen, and changes nothing until you say <em>“haan”</em>.</p>
+          <span className="llabel-row"><i>Name</i><b>VoiTest</b></span>
+          <p>Most paper generators hand you a PDF and stop. VoiTest talks it through with you, shows every change in red pen, and changes nothing until you say <em>“haan”</em>.</p>
           <span className="llabel-row"><i>Subject</i><b>Any subject</b><i>Class</i><b>1 to 12</b></span>
         </div>
       </section>
@@ -221,19 +221,19 @@ export function Landing() {
           <h2>Every change waits for your “haan”.</h2>
           <p>Say what to change. The old question is struck through in red and the new one is written under it, with the new total. Say “haan” to keep it, “nahi” to drop it, or “undo” at any time.</p>
           <p className="lquote"><span>You said</span> “{DEMO_STEPS[1].lines[0]}”</p>
-          <p className="lquote"><span>BoloPaper said</span> “{penReply}”</p>
+          <p className="lquote"><span>VoiTest said</span> “{penReply}”</p>
         </div>
         <div className="lpen" ref={penRef}><PaperSheet paper={pen.paper!} pending={pen.pending} showKey={false} /></div>
       </section>
 
       <section className="lsec reveal" id="marks">
         <h2>Marks by voice, checked as you go.</h2>
-        <p className="lsec-p">Hold the copy, say the marks. BoloPaper checks each one against the question’s maximum and the total written on the copy, and asks instead of guessing.</p>
+        <p className="lsec-p">Hold the copy, say the marks. VoiTest checks each one against the question’s maximum and the total written on the copy, and asks instead of guessing.</p>
         <ol className="lchecks">
           {checks.map(c => (
             <li key={c.said.join()}>
               <div className="lc-said"><span>You say</span>{c.said.map(l => <q key={l}>{l}</q>)}</div>
-              <div className="lc-reply"><span>BoloPaper says</span><q lang="hi">{c.hi}</q><small>{c.en}</small></div>
+              <div className="lc-reply"><span>VoiTest says</span><q lang="hi">{c.hi}</q><small>{c.en}</small></div>
               <p>{c.why}</p>
             </li>
           ))}
@@ -243,7 +243,7 @@ export function Landing() {
       <section className="lsec lsplit reveal" id="photo">
         <div className="lsec-text">
           <h2>Forty copies on a Sunday night? Snap them.</h2>
-          <p>Take a photo of a student’s answer sheet. BoloPaper reads the handwriting, marks each answer against your answer key and step marks, and tells you why it gave each mark.</p>
+          <p>Take a photo of a student’s answer sheet. VoiTest reads the handwriting, marks each answer against your answer key and step marks, and tells you why it gave each mark.</p>
           <p>Nothing is saved until you agree. Change any mark by saying it, like “Q4 dedh”, then say “haan”. Then send each parent a short note on WhatsApp, with your own remark dictated in.</p>
         </div>
         <div className="lphoto" aria-label="Example: marks suggested from a photo">
@@ -261,7 +261,7 @@ export function Landing() {
 
       <section className="lsec reveal" id="flow">
         <h2>Built for Wispr Flow.</h2>
-        <p className="lsec-p">Teachers already talk all day. With Wispr Flow, anything you can type in BoloPaper you can say instead, in Hindi, Hinglish or English, and every line Flow types is marked “via Wispr Flow”.</p>
+        <p className="lsec-p">Teachers already talk all day. With Wispr Flow, anything you can type in VoiTest you can say instead, in Hindi, Hinglish or English, and every line Flow types is marked “via Wispr Flow”.</p>
         <ol className="lflowuses">
           <li><span>Talk box</span><q>Class 7 maths, fractions wala chapter, 20 marks ka paper</q><p>Always open. Hold your Flow key and speak; it sends by itself when you stop.</p></li>
           <li><span>Class list</span><q>Roll 1 Aman Gupta, roll 2 Riya Sharma, roll 3 Kabir Khan…</q><p>Dictate the whole class in one go. Roll numbers follow the order you say.</p></li>
@@ -309,7 +309,7 @@ export function Landing() {
       </section>
 
       <footer className="lfoot">
-        BoloPaper is a hackathon prototype. Not affiliated with or endorsed by CBSE or NCERT. The class 8-B roster is made up.
+        VoiTest is a hackathon prototype. Not affiliated with or endorsed by CBSE or NCERT. The class 8-B roster is made up.
       </footer>
     </div>
   )

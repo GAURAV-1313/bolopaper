@@ -1,4 +1,4 @@
-# UI research used in BoloPaper
+# UI research used in VoiTest
 
 The research comes from our Hack-a-sol 5.0 notes, which explored Pinterest, Mobbin, Dribbble, Behance and live product sites:
 - `ui_research.md`
@@ -7,9 +7,9 @@ The research comes from our Hack-a-sol 5.0 notes, which explored Pinterest, Mobb
 - `landing_page_research.md`
 - `landing_hero_inspection.md`
 
-Only the **patterns** they found are used here. BoloPaper keeps its own look throughout: chalkboard assistant, white exam paper, teacher's red pen, Mukta and Noto Serif. No code, colours, fonts or assets come from that project.
+Only the **patterns** they found are used here. VoiTest keeps its own look throughout: chalkboard assistant, white exam paper, teacher's red pen, Mukta and Noto Serif. No code, colours, fonts or assets come from that project.
 
-| Pattern seen in the research | Source in the notes | What it became in BoloPaper |
+| Pattern seen in the research | Source in the notes | What it became in VoiTest |
 |---|---|---|
 | Scope chips inside the composer, not on a settings page ("Last week ˄") | Mobbin 5a Granola; 5b NotebookLM; 5c Perplexity | "I speak" and "Replies in" chips sit inside the command box |
 | Step header with a progress bar ("Step 3 of 3", done steps greyed) | Mobbin 4a Rox | Paper set-up shows "Step 2 of 4", with Chapters ✓, Pattern, Language and Paper |
@@ -27,7 +27,7 @@ Only the **patterns** they found are used here. BoloPaper keeps its own look thr
 | Sans headline + italic serif second line | Pinterest #8 Beamline; LandingAI (landing_hero_inspection) | Landing headline in Mukta, second line in Noto Serif italic |
 | Section order: hero → proof → how it works → capabilities → numbers → trust → CTA | landing_page_research §2 (Harvey, Crimson, Linear, Aequa) | Landing section order |
 | Stat row directly under the hero CTA | landing_page_research ref 7 Aequa | Four honest numbers under the hero |
-| Differentiator sentence ("Most X… we…") | landing_page_research ref 5 Crimson | "Most paper generators hand you a PDF. BoloPaper talks it through with you, and changes nothing until you say haan." |
+| Differentiator sentence ("Most X… we…") | landing_page_research ref 5 Crimson | "Most paper generators hand you a PDF. VoiTest talks it through with you, and changes nothing until you say haan." |
 | Product shown framed, not a stock photo | landing_page_research refs 1 (Harvey) and 8 (Clause) | The hero shows the real app engine playing a short scripted conversation |
 | Avoid dark neon, 3D orbs, glass, gradients | Pinterest "anti-palette"; ui_research E | None used |
 | Print or export on every view | ui_research Q4 | Print menu: question paper, answer key, marksheet; CSV export |

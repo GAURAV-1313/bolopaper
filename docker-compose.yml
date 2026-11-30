@@ -1,7 +1,7 @@
 # docker compose up --build   →   http://localhost:8787
 # Starts with no keys. Optional: put SARVAM_API_KEY and OPENAI_API_KEY in a .env file next to this one.
 services:
-  bolopaper:
+  voitest:
     build: .
     ports:
       - "8787:8787"

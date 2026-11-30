@@ -266,7 +266,7 @@ export default function App() {
     <div className="app">
       <div className="ambient" aria-hidden><i /><i /><i /><i /></div>
       <header className="topbar">
-        <a className="brand" href="#/" aria-label="BoloPaper home"><BrandMark /><span>Bolo<b>Paper</b></span></a>
+        <a className="brand" href="#/" aria-label="VoiTest home"><BrandMark /><span>Voi<b>Test</b></span></a>
 
         {st.paper && (
           <nav className="tabs" role="tablist" aria-label="View">

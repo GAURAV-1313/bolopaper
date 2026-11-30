@@ -19,7 +19,7 @@ export interface Turn {
   text: string
   lang: ReplyLang
   tone?: 'normal' | 'ask' | 'warn' | 'done'
-  /** How the teacher's line came in: spoken to BoloPaper, dictated with Wispr Flow, or typed. */
+  /** How the teacher's line came in: spoken to VoiTest, dictated with Wispr Flow, or typed. */
   via?: 'voice' | 'flow' | 'typed'
 }
 
@@ -702,7 +702,7 @@ export function leaveMarks(st: State): State {
   return say({ ...st, mode: 'paper' }, b("Okay, back to the paper.", 'ठीक है, वापस पेपर पर।'), 'normal')
 }
 
-/** A plain line from BoloPaper, used when restoring saved work. */
+/** A plain line from VoiTest, used when restoring saved work. */
 export const greetBack = (st: State, text: string): State => ({ ...st, turns: [...st.turns, { id: ++turnId, who: 'assistant', text, lang: st.replyLang, tone: 'normal' }] })
 
 export const greeting = (st: State): State =>

@@ -157,7 +157,7 @@ export function VoiceStage({ st, onSend, mic, micSupported, micLang, speaking, t
   )
 
   return (
-    <aside className={`stage ${solo ? 'solo' : 'split'} ${fresh ? 'fresh' : ''}`} aria-label="Talk to BoloPaper">
+    <aside className={`stage ${solo ? 'solo' : 'split'} ${fresh ? 'fresh' : ''}`} aria-label="Talk to VoiTest">
       <div className="stage-scroll">
         <div className="stage-inner">
           {fresh && (
@@ -176,7 +176,7 @@ export function VoiceStage({ st, onSend, mic, micSupported, micLang, speaking, t
               {caption && lastT?.via === 'flow' && !mic.interim && !thinking && !held && <span className="via-flow">via Wispr Flow</span>}
               {caption && <p className={`cap-you ${mic.interim || thinking || held ? 'live' : ''}`} lang={/[ऀ-ॿ]/.test(caption) ? 'hi' : 'en'}><span className="sr-only">You said: </span>{caption}</p>}
               {lastA && !thinking && !fresh && !held && (
-                <p className={`cap-reply ${lastA.tone ?? ''}`} lang={lastA.lang === 'hi' ? 'hi' : 'en'}><span className="sr-only">BoloPaper: </span>{lastA.text}</p>
+                <p className={`cap-reply ${lastA.tone ?? ''}`} lang={lastA.lang === 'hi' ? 'hi' : 'en'}><span className="sr-only">VoiTest: </span>{lastA.text}</p>
               )}
             </div>
           )}
@@ -243,7 +243,7 @@ export function VoiceStage({ st, onSend, mic, micSupported, micLang, speaking, t
           <ol className="notes" ref={logRef}>
             {st.turns.map(t => (
               <li key={t.id} className={`note ${t.who} ${t.tone ?? ''}`} lang={t.lang === 'hi' ? 'hi' : 'en'}>
-                <span className="sr-only">{t.who === 'teacher' ? 'You said: ' : 'BoloPaper: '}</span>
+                <span className="sr-only">{t.who === 'teacher' ? 'You said: ' : 'VoiTest: '}</span>
                 {t.via === 'flow' && <span className="via-flow small">Wispr Flow</span>}
                 {t.tone === 'warn' && <span className="note-mark" aria-hidden>!</span>}
                 {t.text}

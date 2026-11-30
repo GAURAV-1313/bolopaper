@@ -1,4 +1,4 @@
-# BoloPaper in 3 minutes
+# VoiTest in 3 minutes
 
 Start it with `docker compose up --build`, then open http://localhost:8787/#/app. Use Chrome or Edge for the mic.
 
@@ -15,7 +15,7 @@ Look for:
 - The reply is spoken in Hindi, because the request was in Hinglish. You can pin replies to English in **Settings**.
 - The line above the paper says where the questions came from and that the total is added by code.
 
-Try the set-up one step at a time instead. Say just **chapter 5 aur 6 se**. The step bar moves to "Pattern" and BoloPaper asks for it.
+Try the set-up one step at a time instead. Say just **chapter 5 aur 6 se**. The step bar moves to "Pattern" and VoiTest asks for it.
 
 With the LLM key set, say it loosely instead: **Force wale chapter ka chhota sa test chahiye, 15 marks ka**. It works out the chapter and suggests a pattern.
 
@@ -41,7 +41,7 @@ Open **Print ▾**. Choose the question paper (with name and roll number lines),
 Say: **marks entry**, then **Roll 1, Q1 ek, Q2 zero, Q3 do, Q4 dedh, Q5 terah**
 
 Look for:
-- Q5 has a maximum of 3, so BoloPaper asks "3 or 13?" instead of saving.
+- Q5 has a maximum of 3, so VoiTest asks "3 or 13?" instead of saving.
 - Say **3**. It reads back the total and asks before saving. Say **haan**.
 - On the next copy, say **ek ek do do teen**, then **copy pe 12 likha hai**. It warns that the copy says 12 but the questions add up to 9.
 
@@ -71,7 +71,7 @@ Go to **Marks** and click **Check a photo of this copy**. Upload a photo of a ha
 
 Look for:
 - Suggested marks for each question, with a one-line reason such as "Subtraction correct, direction wrong".
-- BoloPaper reads back the total and asks before saving.
+- VoiTest reads back the total and asks before saving.
 - Say a correction, for example **Q4 dedh**. The list shows the old mark struck through and "changed by you". Say **haan** to save.
 
 ## What is not real yet

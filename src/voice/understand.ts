@@ -26,7 +26,7 @@ export interface LlmAnswer { commands: LlmCommand[]; marks_line: string | null; 
 
 const words = (t: string) => t.trim().split(/\s+/).filter(Boolean).length
 
-/** Words that show the teacher already answered what BoloPaper is now asking for. */
+/** Words that show the teacher already answered what VoiTest is now asking for. */
 const MENTIONS: Partial<Record<NonNullable<State['awaiting']>, RegExp>> = {
   classSubject: /./,
   chapters: /chapter|chap\b|adhyay|paath|अध्याय|पाठ|wala|wale|wali|topic|force|bal\b|pressure|daab|electric|bijli|magnet|cyclone|toofan/,

@@ -1,4 +1,4 @@
-// Panna (पन्ना, "a page"): BoloPaper's mascot. A chubby school notebook, the "copy" every Indian
+// Panna (पन्ना, "a page"): VoiTest's mascot. A chubby school notebook, the "copy" every Indian
 // teacher checks and every student carries, with a white name-label for a face and a red pencil.
 // Flat shapes, no outlines, big eyes. Panna stands in the middle of the talk orb.
 import { useEffect, useRef } from 'react'

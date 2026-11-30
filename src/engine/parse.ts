@@ -288,7 +288,7 @@ export function parse(raw: string, ctx: { hasPaper: boolean } = { hasPaper: true
     if (t.some(w => REJECT.includes(w)) && !has(t, 'kar', 'karo')) return { kind: 'reject' }
     if (t.every(w => CONFIRM.includes(w) || ['ji', 'hai', 'ho', 'gaya', 'do', 'it', 'please', 'ab', 'save', 'that', 'this'].includes(w)) && t.some(w => CONFIRM.includes(w))) return { kind: 'confirm' }
   }
-  // "aap hi decide karo", "jo theek lage", "you decide": the teacher leaves the choice to BoloPaper
+  // "aap hi decide karo", "jo theek lage", "you decide": the teacher leaves the choice to VoiTest
   if (hasSeq(s, 'aap decide', 'aap hi decide', 'aap hi tay', 'aap tay', 'aapki marzi', 'apki marzi', 'aap dekh lo', 'tum decide', 'tum dekh lo', 'tum hi',
     'jo theek lage', 'jo sahi lage', 'jaisa theek lage', 'jaisa sahi lage', 'apne hisab se', 'apne hisaab se', 'khud decide', 'khud se decide', 'kuch bhi',
     'you decide', 'you choose', 'your choice', 'up to you', 'anything is fine', 'anything works', 'whatever you think', 'default', 'standard pattern', 'normal pattern')) return { kind: 'delegate' }

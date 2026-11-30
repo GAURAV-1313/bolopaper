@@ -1,13 +1,13 @@
-# BoloPaper
+# VoiTest
 
 **Say the test. Print the paper.**
 
-BoloPaper is a two-way voice assistant for school teachers in India. A teacher can speak in Hindi, Hinglish or English. Here is what it does:
+VoiTest is a two-way voice assistant for school teachers in India. A teacher can speak in Hindi, Hinglish or English. Here is what it does:
 
-1. **Builds the paper.** The teacher says the class, chapters and pattern. BoloPaper builds a question paper and reads it back.
+1. **Builds the paper.** The teacher says the class, chapters and pattern. VoiTest builds a question paper and reads it back.
 2. **Changes the paper by voice.** The teacher names any question to change. The change appears in red pen and is saved only when she says "haan".
 3. **Prints.** It prints the paper, the answer key and the marksheet.
-4. **Enters marks by voice.** The teacher holds each checked copy and says the marks. BoloPaper checks every mark against the question's maximum and against the total written on the copy. It reads the total back before saving.
+4. **Enters marks by voice.** The teacher holds each checked copy and says the marks. VoiTest checks every mark against the question's maximum and against the total written on the copy. It reads the total back before saving.
 
 Built for the Scaler × Wispr Flow "India Runs on Voice" hackathon, Round 2.
 
@@ -69,10 +69,10 @@ In marks, the marksheet shows CBSE-style grades (A1 to E2, 33% to pass), "Summar
 - **A bank that grows (optional LLM).** Ask for a class, subject or chapter the bank does not hold, such as "Class 6 social science, chapter 1", and the server has the model write a small set of bilingual questions with answers and step marks (`server/corpus.mjs`). They are checked for shape (four options, marks that add up), saved under `corpus/`, and reused from then on, so nothing is written or paid for twice. The paper says how many of its questions were written by AI and asks the teacher to review them. Without a key the app uses the bank it has and says so.
 - **Checking from a photo (optional LLM).** In marks entry, upload a photo of a student's answer sheet. A vision model reads the handwriting and suggests marks for each question against the answer key and step marks, with a one-line reason (`server/server.mjs`, `src/voice/evaluate.ts`). The suggestions go through the same marks engine as spoken marks, so they are clamped to each question's maximum and nothing is saved until the teacher says "haan". The teacher corrects any mark by voice ("Q4 dedh") and the list shows what was changed. With `OPENROUTER_API_KEY` set it uses a cheaper vision model (`google/gemma-4-26b-a4b-it` by default) and falls back to the OpenAI model. Capped at 100 photos by default (`CAP_EVAL_SHEETS`).
 - **The marks record.** Each saved copy keeps the teacher's exact words and a fingerprint (FNV-1a) linked to the copy before it. A later change to any saved mark shows up as a broken link.
-- **Conversation, not a form.** Replies acknowledge what was said and ask one thing at a time. If an answer does not fit, BoloPaper does not repeat the question: the second time it picks a sensible default, says what it chose, and moves on. “Aap hi decide karo” / “you decide” fills in whatever is missing.
+- **Conversation, not a form.** Replies acknowledge what was said and ask one thing at a time. If an answer does not fit, VoiTest does not repeat the question: the second time it picks a sensible default, says what it chose, and moves on. “Aap hi decide karo” / “you decide” fills in whatever is missing.
 - **Work is kept.** The paper, its history, every mark and the record are saved in the browser and come back after a reload or a dead battery. Settings → Start fresh clears them.
 - **The teacher's own class.** Paste or dictate the class list and section in the Marks tab; the paper header (school, exam name, date) is editable on the paper itself.
-- **Parents.** After a copy is saved, BoloPaper drafts a short Hindi or English WhatsApp message with the marks, what the child did well, what to practise, and the teacher's own note.
+- **Parents.** After a copy is saved, VoiTest drafts a short Hindi or English WhatsApp message with the marks, what the child did well, what to practise, and the teacher's own note.
 - **Speech out.** Replies are spoken in the language the teacher is using, with Sarvam's voice when a key is set and the browser's voices otherwise.
 - **Voice-first screen.** A tap-to-talk orb with Panna, the page mascot, shows listening, thinking and speaking. The last line you said and the reply appear as captions. Typing and the full conversation are one tap away.
 - **Server** (`server/server.mjs`). Node built-ins only. It serves the app, reports which keys are set, forwards recorded audio and reply text to Sarvam, and forwards unclear lines to the LLM, each only when its key is set.
@@ -101,31 +101,31 @@ There is no database and no account. Nothing leaves the browser except, when key
 
 ## UI research
 
-The interface uses patterns found in our earlier UI research on Pinterest, Mobbin, Dribbble and live product sites. [RESEARCH-USED.md](RESEARCH-USED.md) maps each pattern to where it appears in BoloPaper.
+The interface uses patterns found in our earlier UI research on Pinterest, Mobbin, Dribbble and live product sites. [RESEARCH-USED.md](RESEARCH-USED.md) maps each pattern to where it appears in VoiTest.
 
-## Wispr Flow inside BoloPaper
+## Wispr Flow inside VoiTest
 
-Teachers talk all day, so every place in BoloPaper where you would type also takes Wispr Flow dictation, in Hindi, Hinglish or English:
+Teachers talk all day, so every place in VoiTest where you would type also takes Wispr Flow dictation, in Hindi, Hinglish or English:
 
 | Where | What you dictate | What happens |
 |---|---|---|
-| The talk box (always open at the bottom) | “Class 7 maths, fractions wala chapter, 20 marks ka paper” | Flow pastes the sentence; BoloPaper notices a whole sentence arriving at once and sends it by itself. The line is tagged **via Wispr Flow** on screen and in the conversation. |
+| The talk box (always open at the bottom) | “Class 7 maths, fractions wala chapter, 20 marks ka paper” | Flow pastes the sentence; VoiTest notices a whole sentence arriving at once and sends it by itself. The line is tagged **via Wispr Flow** on screen and in the conversation. |
 | Class list (Marks tab) | “Roll 1 Aman Gupta, roll 2 Riya Sharma, roll 3 Kabir Khan…” | The whole class in one breath. Roll numbers follow the order spoken. |
 | Note to a parent (Marks tab, after saving a copy) | “Class mein dhyaan deta hai, bas likhne ki speed badhani hai.” | Your words go into the WhatsApp message with the child’s marks and what to practise. |
 | The paper header | “Half-yearly exam”, “12 December” | Click the school name, exam name or date on the paper and dictate the change. |
 | Any question on the paper | Click a question and dictate new wording, or highlight it and use **Flow Command Mode**: “make this simpler for class 3”, “translate this to Hindi” | The new words replace the question right on the paper; options, marks and answer stay. The change is saved as a new version (say “undo” to go back), and the conversation shows “Q2 now reads the way you wrote it with Wispr Flow”. The bank’s original is untouched. |
-| Your own questions, many at once | “My own questions: 1. What is friction? 2 marks. 2. Define force. 1 mark. 3. Explain how a cyclone forms. 5 marks.” | Flow writes the numbered list; BoloPaper splits it into questions, places each in the right section by its marks, and shows them in red pen for one “haan”. Works in Hindi too (“मेरे सवाल: 1. … 2. …”). |
+| Your own questions, many at once | “My own questions: 1. What is friction? 2 marks. 2. Define force. 1 mark. 3. Explain how a cyclone forms. 5 marks.” | Flow writes the numbered list; VoiTest splits it into questions, places each in the right section by its marks, and shows them in red pen for one “haan”. Works in Hindi too (“मेरे सवाल: 1. … 2. …”). |
 | Summary for the principal, parent notes | Your remark, in your words | Copied into the WhatsApp message as you said it. |
 
 Under the talk box, a meter shows how this session’s instructions came in: **“92% hands-free · 7 spoken · 5 via Wispr Flow · 1 typed”**.
 
-How Flow is detected: Flow types into whatever box has focus, so BoloPaper watches how text arrives. A paste, a replacement, or a big insert with almost no keystrokes marks the input as Flow (`onBeforeInput` in `src/components/VoiceStage.tsx` for the talk box, `Words` in `src/components/Paper.tsx` for questions on the paper). Wispr Flow’s public developer API is closed to new customers, so BoloPaper works with the Flow desktop app the teacher already has rather than calling an API.
+How Flow is detected: Flow types into whatever box has focus, so VoiTest watches how text arrives. A paste, a replacement, or a big insert with almost no keystrokes marks the input as Flow (`onBeforeInput` in `src/components/VoiceStage.tsx` for the talk box, `Words` in `src/components/Paper.tsx` for questions on the paper). Wispr Flow’s public developer API is closed to new customers, so VoiTest works with the Flow desktop app the teacher already has rather than calling an API.
 
 ### Flow kit for teachers
 
 Add these to Wispr Flow so it hears classroom words right.
 
-**Dictionary:** MCQ, numerical, numericals, marksheet, answer key, haan, nahi, dedh, dhai, saadhe teen, saadhe chaar, roll number, chapter, unit test, half-yearly, CBSE, NCERT, BoloPaper, and your students’ names.
+**Dictionary:** MCQ, numerical, numericals, marksheet, answer key, haan, nahi, dedh, dhai, saadhe teen, saadhe chaar, roll number, chapter, unit test, half-yearly, CBSE, NCERT, VoiTest, and your students’ names.
 
 **Snippets** (say the cue, Flow types the text):
 

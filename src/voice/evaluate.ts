@@ -40,7 +40,7 @@ export async function readSheet(file: File, paper: Paper): Promise<SheetReading 
 /** The suggestions as one marks line for the engine: "Q1 1, Q2 0, Q3 1.5". */
 export const asMarksLine = (items: Suggestion[]) => items.map(i => `Q${i.n} ${i.marks}`).join(', ')
 
-/** What BoloPaper says after reading a sheet: the total, where marks were lost, and what to do next. */
+/** What VoiTest says after reading a sheet: the total, where marks were lost, and what to do next. */
 export function sheetReply(items: Suggestion[], roll: number, name: string, max: Record<number, number>, lang: 'en' | 'hi'): string {
   const tot = items.reduce((s, i) => s + i.marks, 0)
   const outOf = Object.values(max).reduce((s, v) => s + v, 0)
